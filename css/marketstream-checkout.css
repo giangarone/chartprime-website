@@ -346,6 +346,10 @@
   border-color: #3983f7;
 }
 
+.ms-n-off-tag-placeholder {
+  visibility: hidden;
+}
+
 .ms-n-checkout-plans .ms-n-off-tag:not(.ms-popular) {
   background-color: #212b12;
   border-color: #a7ff33;
@@ -469,6 +473,29 @@
   justify-content: flex-start;
   align-items: center;
   display: flex;
+}
+
+.ms-most-popular-plan .ms-nn-plan-head {
+  container: ms-elite-plan / inline-size;
+}
+
+@container ms-elite-plan (max-width: 235px) {
+  .ms-n-plan-name-copy {
+    flex-basis: 100%;
+  }
+}
+
+@container ms-elite-plan (max-width: 132px) {
+  .ms-div-block-432 {
+    /* Allow for two stacked badges in either billing view. */
+    min-block-size: 84px;
+    align-content: flex-start;
+  }
+
+  .ms-div-block-434 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .ms-nn-tab-menu {
