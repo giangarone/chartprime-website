@@ -1,0 +1,418 @@
+  <div class="_w-popup-newsletter">
+    <div class="popup-modal chargebee-form">
+      <div class="_w-popup-content flex-vertical">
+        <h4 class="h2 popup-h2"><span class="gradient-span">Get on our mailing list for exclusive deals</span></h4>
+        <div class="newsletter-form w-embed w-script">
+          <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
+          <script>
+  hbspt.forms.create({
+    region: "na1",
+    portalId: "21653408",
+    formId: "64579b31-336c-455d-8e2a-77ed62060520"
+  });
+</script>
+        </div>
+      </div>
+    </div>
+    <div data-w-id="2e4de8f4-5aba-231e-a0ed-b3202ea4dbdf" class="dim-blur"></div>
+  </div>
+  <div class="w-embed w-script">
+    <script>
+document.querySelectorAll('#n-checkout, #subscription-checkout').forEach(checkout => {
+  if (checkout.querySelector(':scope > .bf-checkout-aurora')) return;
+  const layer = document.createElement('div');
+  layer.className = 'bf-checkout-aurora';
+  layer.setAttribute('aria-hidden', 'true');
+  const canvas = document.createElement('canvas');
+  canvas.className = 'cp-checkout-aurora';
+  layer.append(canvas);
+  checkout.prepend(layer);
+  window.cpAurora?.createScene(canvas, {
+    palette: [
+      ['uBackground', '--aurora-background', false],
+      ['uBase', '--aurora-base', true],
+      ['uHighlight', '--aurora-highlight', true],
+      ['uStarsColor', '--aurora-stars', false]
+    ],
+    starGain: 0.22
+  });
+});
+</script>
+    <script>
+  (() => {
+    if (!('IntersectionObserver' in window)) return;
+    const cards = [...document.querySelectorAll('.checkout-plan-border')].map(border => border.parentElement);
+    const visibleCards = new Set();
+    const syncMotion = () => {
+      for (const card of cards) {
+        card.classList.toggle('is-in-view', visibleCards.has(card) && !document.hidden);
+      }
+    };
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visibleCards.add(target);
+        else visibleCards.delete(target);
+      }
+      syncMotion();
+    });
+    cards.forEach(card => observer.observe(card));
+    document.addEventListener('visibilitychange', syncMotion);
+  })();
+</script>
+  </div>
+  <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6259f5372f141a3c0a7a6041" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+  <script src="js/v1-7.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js" type="text/javascript"></script>
+  <script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script><!--  Start of HubSpot Embed Code  -->
+  <script type="text/javascript" id="hs-script-loader" async="" defer="" src="https://js.hs-scripts.com/21653408.js"></script>
+  <!--  End of HubSpot Embed Code  -->
+  <!--  swiper 7 JS  -->
+  <script src="https://unpkg.com/swiper@7/swiper-bundle.min.js"></script>
+  <!--  add arrows & pagination html markup by code  -->
+  <script>
+  var swiperNodes = '<div class=swiper-pagination></div><div class="swiper-button-prev"></div><div class="swiper-button-next"></div>';
+  /* loop throw all swipers on the page */
+  $('.swiper').each(function (index) {
+    $(this).append(swiperNodes);
+  });
+</script>
+  <script>
+  var mySwiper = new Swiper('.first-swiper', {
+    mousewheel: {
+      invert: false,
+      forceToAxis: true,
+    },
+    autoplay: {
+      delay: 3000,
+    },
+    // Optional parameters
+    pauseOnMouseEnter: true,
+    slidesPerView: 1,
+    spaceBetween: 30,
+    loop: true,
+    speed: 500,
+    centeredSlides: true,
+    lazy: true,
+    navigation: {
+      nextEl: '.arrow-next',
+      prevEl: '.arrow-prev',
+    },
+    keyboard: {
+      enabled: false,
+    },
+    breakpoints: {
+      0: {
+        /* when window >=0px - webflow mobile portriat */ slidesPerView: 1.25,
+        spaceBetween: 20,
+      },
+      480: {
+        /* when window >= 478px - webflow mobile landscape */ slidesPerView: 2.25,
+        spaceBetween: 20,
+      },
+      640: {
+        /* when window >= 520px - webflow mobile landscape */ slidesPerView: 2.25,
+        spaceBetween: 20,
+      },
+      768: {
+        /* when window >= 520px - webflow mobile landscape */ slidesPerView: 3.25,
+        spaceBetween: 30,
+      },
+      991: {
+        /* when window >= 767px - webflow tablet */ slidesPerView: 3.75,
+        spaceBetween: 30,
+      },
+      992: {
+        /* when window >= 988px - webflow desktop */ slidesPerView: 3.75,
+        spaceBetween: 30,
+      },
+      1280: {
+        /* when window >= 988px - webflow desktop */ slidesPerView: 4.25,
+        spaceBetween: 30,
+      },
+      1480: {
+        /* when window >= 988px - webflow desktop */ slidesPerView: 5.25,
+        spaceBetween: 30,
+      },
+    },
+    autoplay: {
+      delay: 3000,
+    },
+  });
+</script>
+  <script src="https://api.chartprime.com/chat/widget.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+  <!--  swiper Initialize  -->
+  <script>
+  var mySwiper = new Swiper('.homev2-swiper', {
+    mousewheel: {
+      invert: false,
+      forceToAxis: true,
+    },
+    slidesPerView: 'auto',
+    spaceBetween: 16,
+    centeredSlides: true,
+    loop: true,
+    grabCursor: true,
+    allowTouchMove: true,
+    freemode: true,
+    speed: 4000,
+    lazy: false,
+    keyboard: {
+      enabled: false,
+    },
+    breakpoints: {
+      0: { /* when window >=0px - webflow mobile portrait */
+        slidesPerView: 1.1,
+        spaceBetween: 20,
+      },
+      480: { /* when window >= 478px - webflow mobile landscape */
+        slidesPerView: 1.5,
+        spaceBetween: 20,
+      },
+      767: { /* when window >= 478px - webflow mobile landscape */
+        slidesPerView: 2,
+        spaceBetween: 44,
+      },
+      991: { /* when window >= 478px - webflow mobile landscape */
+        slidesPerView: 3,
+        spaceBetween: 60,
+        pauseOnMouseEnter: true,
+      }
+    },
+    autoplay: {
+      delay: 0,
+      disableOnInteraction: false,
+    },
+  })
+</script>
+  <!--  swiper Initialize  -->
+  <script>
+  var mySwiper = new Swiper('.fade-swiper', {
+    effect: "fade",
+    // Optional parameters
+    slidesPerView: 'auto',
+    spaceBetween: 0,
+    loop: true,
+    centeredSlides: true,
+    speed: 500,
+    lazy: true,
+    allowTouchMove: false,
+    mousewheel: false,
+    navigation: {
+      nextEl: '.arrow-next',
+      prevEl: '.arrow-prev',
+    },
+    keyboard: {
+      enabled: false,
+    },
+    breakpoints: {
+      0: { /* when window >=0px - webflow mobile portriat */
+        slidesPerView: 1,
+        spaceBetween: 0,
+      }
+    },
+    autoplay: {
+      speed: 500,
+      delay: 3000,
+      disableOnInteraction: false,
+    },
+  })
+</script>
+  <!--  ===== Drag + auto-scroll marquees: features, reviews, profits =====  -->
+  <script>
+    (function () {
+      // ---- tracks ----
+      // selector : the flex track that gets transformed
+      // child    : the set repeated twice for a seamless loop
+      // cloneSet : create the repeat from a single set in the markup
+      // dir      : -1 = scrolls left, +1 = scrolls right
+      // speed    : px per second  — use EITHER speed OR duration
+      // duration : seconds for one full set to pass (matches the old CSS timing)
+      var TRACKS = [
+        { selector: '.features-track-left', child: '.features-to-duplicate', dir: -1, speed: 30 },
+        { selector: '.n-reviews-track-right', child: '.n-reviews-to-duplicate', cloneSet: true, dir: 1, duration: 120 },
+        { selector: '.n-reviews-track-left', child: '.n-reviews-to-duplicate', cloneSet: true, dir: -1, duration: 120 },
+        { selector: '.profits-track-left', child: '.bf-profits-to-duplicate', dir: -1, duration: 60 },
+        { selector: '.profits-track-right', child: '.bf-profits-to-duplicate', dir: 1, duration: 60 }
+      ];
+      // ---- shared feel (same numbers as the original features script) ----
+      var FRICTION = 0.94;  // momentum decay after a flick (0–1, higher = longer coast)
+      var MIN_VELOCITY = 0.05;  // below this, momentum stops
+      var DRAG_SLOP = 6;     // px of horizontal movement before we take over the gesture
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function initTrack(cfg) {
+        var track = document.querySelector(cfg.selector);
+        if (!track) return null;
+        var sets = track.querySelectorAll(cfg.child);
+        var firstSet = sets[0];
+        if (sets.length === 1 && cfg.cloneSet) {
+          var duplicate = firstSet.cloneNode(true);
+          duplicate.setAttribute('aria-hidden', 'true');
+          track.appendChild(duplicate);
+        } else if (sets.length < 2) {
+          return null;
+        }
+        var x = 0, setWidth = 0, autoSpeed = 0.5;
+        var dragging = false, moved = false;
+        var velocity = 0;
+        var lastPointerX = 0, lastPointerY = 0, lastMoveTime = 0, startX = 0;
+        // --- setup styles the JS depends on ---
+        track.style.animation = 'none';      // belt-and-braces vs. the old keyframes
+        track.style.willChange = 'transform';
+        track.style.touchAction = 'pan-y';
+        track.style.userSelect = 'none';
+        track.style.cursor = 'grab';
+        function measure() {
+          setWidth = firstSet.getBoundingClientRect().width;
+          // convert to px/frame at 60fps
+          autoSpeed = (cfg.speed != null)
+            ? cfg.speed / 60
+            : (cfg.duration ? (setWidth / cfg.duration) / 60 : 0.5);
+        }
+        measure();
+        // re-measure once images/fonts settle
+        window.addEventListener('load', measure);
+        window.addEventListener('resize', measure);
+        function wrap() {
+          if (setWidth <= 0) return;
+          // keep x in (-setWidth, 0] so translate never runs out of duplicated content
+          while (x <= -setWidth) x += setWidth;
+          while (x > 0) x -= setWidth;
+        }
+        function step(dtFrames) {
+          if (!dragging) {
+            if (Math.abs(velocity) > MIN_VELOCITY) {
+              x += velocity * dtFrames;                          // coast from a flick
+              velocity *= Math.pow(FRICTION, dtFrames);
+            } else {
+              velocity = 0;
+              x += cfg.dir * autoSpeed * dtFrames;               // resume instantly
+            }
+          }
+          wrap();
+          track.style.transform = 'translate3d(' + x + 'px,0,0)';
+        }
+        // --- drag handling (pointer events cover mouse + touch) ---
+        function onDown(e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          dragging = true;
+          moved = false;
+          velocity = 0;
+          startX = lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+          lastMoveTime = e.timeStamp;
+          track.style.cursor = 'grabbing';
+        }
+        function onMove(e) {
+          if (!dragging) return;
+          var dx = e.clientX - lastPointerX;
+          if (!moved) {
+            // let a mostly-vertical gesture scroll the page instead of dragging the track
+            if (Math.abs(e.clientX - startX) < DRAG_SLOP) {
+              if (Math.abs(e.clientY - lastPointerY) > DRAG_SLOP) { onUp(e); return; }
+              lastPointerX = e.clientX;
+              lastMoveTime = e.timeStamp;
+              return;
+            }
+            moved = true;
+            if (track.setPointerCapture && e.pointerId != null) {
+              try { track.setPointerCapture(e.pointerId); } catch (err) { }
+            }
+          }
+          var dt = e.timeStamp - lastMoveTime || 16;
+          x += dx;
+          velocity = dx / dt * 16;           // px/frame, for release momentum
+          lastPointerX = e.clientX;
+          lastMoveTime = e.timeStamp;
+        }
+        function onUp(e) {
+          if (!dragging) return;
+          dragging = false;
+          track.style.cursor = 'grab';
+          if (track.releasePointerCapture && e && e.pointerId != null) {
+            try { track.releasePointerCapture(e.pointerId); } catch (err) { }
+          }
+        }
+        track.addEventListener('pointerdown', onDown);
+        window.addEventListener('pointermove', onMove, { passive: true });
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+        // stop the browser from turning a horizontal drag into a link click / image drag
+        track.addEventListener('dragstart', function (e) { e.preventDefault(); });
+        track.addEventListener('click', function (e) {
+          if (moved) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+        return step;
+      }
+      var steppers = [];
+      TRACKS.forEach(function (cfg) {
+        var s = initTrack(cfg);
+        if (s) steppers.push(s);
+      });
+      if (!steppers.length) return;
+      // one rAF loop for every track
+      var prev = performance.now();
+      function frame(now) {
+        var dtFrames = Math.min((now - prev) / 16.6667, 3); // clamp after tab-switches
+        prev = now;
+        for (var i = 0; i < steppers.length; i++) steppers[i](dtFrames);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+</script>
+  <script>
+  (function () {
+    var SECONDS_PER_DAY = 24 * 60 * 60;
+    var RESET_TIME_UTC = 13 * 3600 + 30 * 60; // 5:30 a.m. PST (UTC-08:00).
+    var hero = document.querySelector('.bf-hero .cp-bf-sale-countdown');
+    var heroDigits = hero ? hero.querySelectorAll('[data-cp-bf-digit]') : [];
+    var bannerTimer = document.getElementById('bf-offer-banner-timer');
+    var motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    var inView = !('IntersectionObserver' in window);
+    function syncMotion() {
+      hero.classList.toggle('cp-bf-sale-visible',
+        inView && !document.hidden && motion.matches);
+    }
+    if (hero) {
+      if (!inView) {
+        var observer = new IntersectionObserver(function (entries) {
+          inView = entries[entries.length - 1].isIntersecting;
+          syncMotion();
+        });
+        observer.observe(hero);
+      }
+      document.addEventListener('visibilitychange', syncMotion);
+    }
+    function pad(n) {
+      return n.toString().padStart(2, '0');
+    }
+    function updateCountdowns() {
+      var nowUTC = Math.floor(Date.now() / 1000);
+      var cycle = Math.floor((nowUTC - RESET_TIME_UTC) / SECONDS_PER_DAY);
+      var nextResetUTC = RESET_TIME_UTC + (cycle + 1) * SECONDS_PER_DAY;
+      var secondsRemaining = nextResetUTC - nowUTC;
+      var days = Math.floor(secondsRemaining / SECONDS_PER_DAY);
+      var hours = Math.floor((secondsRemaining % SECONDS_PER_DAY) / 3600);
+      var minutes = Math.floor((secondsRemaining % 3600) / 60);
+      var seconds = secondsRemaining % 60;
+      var values = [days, hours, minutes, seconds];
+      heroDigits.forEach(function (digit, index) {
+        var value = pad(values[index]);
+        if (digit.textContent !== value) digit.textContent = value;
+      });
+      document.querySelectorAll('.countdown-wrap').forEach(function (countdown) {
+        countdown.querySelector('.cd-days').textContent = pad(days);
+        countdown.querySelector('.cd-hours').textContent = pad(hours);
+        countdown.querySelector('.cd-minutes').textContent = pad(minutes);
+        countdown.querySelector('.cd-seconds').textContent = pad(seconds);
+      });
+      if (bannerTimer) {
+        bannerTimer.innerHTML = pad(days) + '<span class="bf-offer-banner__unit">D</span> ' + pad(hours) + '<span class="bf-offer-banner__unit">H</span> ' + pad(minutes) + '<span class="bf-offer-banner__unit">M</span> ' + pad(seconds) + '<span class="bf-offer-banner__unit">S</span>';
+      }
+      if (hero) syncMotion();
+      setTimeout(updateCountdowns, 1000 - (Date.now() % 1000));
+    }
+    updateCountdowns();
+  })();
+</script>
