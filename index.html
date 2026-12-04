@@ -11,6 +11,8 @@
   <meta content="ChartPrime offers a toolkit that will take your trading game to the next level. Trend Signals, Institutional order blocks, Pattern detection, Reversal signals,  Powerful oscillators,  amongst many other game changing features." name="twitter:description">
   <meta property="og:type" content="website">
   <meta content="summary_large_image" name="twitter:card">
+  <link href="css/marketstream-checkout.css" rel="stylesheet">
+  <script src="js/marketstream-checkout.js" defer></script>
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <link href="css/normalize.css" rel="stylesheet" type="text/css">
   <link href="css/components.css" rel="stylesheet" type="text/css">
@@ -257,936 +259,962 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
 </script>
       </div>
     </div>
-    <section id="n-checkout" aria-labelledby="bundle-checkout-heading" tabindex="-1" class="n-checkout section-grid section-border-top section-border-bottom">
-      <section id="register" class="jump_link jump_link-checkout"></section>
-      <div class="n-checkout-content">
-        <div class="n-checkout-header">
-          <div class="checkout-header">
-            <div class="nn-checkout-header">
-              <div class="section-heading"><strong id="bundle-checkout-heading" class="section-heading" role="heading" aria-level="2">Unlock Your Exclusive<br>Black Friday Bundle</strong></div>
-              <div class="bf-checkout-countdown">
-                <div class="n-plan-desc-copy">Get the offer before it's gone</div>
-                <div class="countdown-wrap">
-                  <div class="countdown-box">
-                    <div class="countdown-item">
-                      <div class="countdown-fill">
-                        <div class="countdown-number"><span class="cd-days">00</span> <span class="countdown-label">DAYS</span></div>
-                      </div>
-                    </div>
-                    <div class="countdown-item">
-                      <div class="countdown-fill">
-                        <div class="countdown-number"><span class="cd-hours">00</span> <span class="countdown-label">HRS</span></div>
-                      </div>
-                    </div>
-                    <div class="countdown-item">
-                      <div class="countdown-fill">
-                        <div class="countdown-number"><span class="cd-minutes">00</span> <span class="countdown-label">MIN</span></div>
-                      </div>
-                    </div>
-                    <div class="countdown-item">
-                      <div class="countdown-fill">
-                        <div class="countdown-number"><span class="cd-seconds">00</span> <span class="countdown-label">SEC</span></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="bf-gold-offer">
-                <p>Bought a bundle last year?</p>
-                <p>Get up to <span class="bf-gold-offer-amount">$1,000 off</span> Gold Bundle.</p>
-              </div>
+    <svg hidden aria-hidden="true">
+      <symbol id="marketstream-plan-level-bolt" viewBox="0 0 8 8">
+        <path d="M5.45.5 1.1 4.55h2.55L2.65 7.5l4.25-4H4.4z"></path>
+      </symbol>
+    </svg>
+    <section id="n-checkout" aria-labelledby="marketstream-checkout-heading" tabindex="-1" class="marketstream-checkout ms-section-grid ms-section-border-top ms-section-border-bottom">
+      <section id="register" class="ms-checkout-jump-link"></section>
+      <div class="ms-n-checkout-content">
+        <div class="ms-n-checkout-header">
+          <div class="ms-checkout-header">
+            <div class="ms-nn-checkout-header">
+              <div class="ms-section-heading"><strong id="marketstream-checkout-heading" role="heading" aria-level="2" class="ms-section-heading">Choose Your Plan</strong></div>
+              <p class="ms-section-subheading">Chart, analyze, and trade in one workspace with MarketStream.</p>
             </div>
           </div>
-          <nav class="nn-tab-menu" aria-label="Checkout options">
-            <a href="#n-checkout" class="nn-tab-link is-active w-inline-block" aria-current="location">
-              <span class="text-block-72">Bundles</span>
+          <div class="ms-nn-tab-menu">
+            <a href="#" class="ms-nn-tab-link ms-is-active ms-w-inline-block">
+              <div class="ms-text-block-72">Monthly</div>
             </a>
-            <a href="#subscription-checkout" class="nn-tab-link w-inline-block">
-              <span class="text-block-72">Monthly</span>
-              <span class="tab-save">70% off</span>
+            <a href="#" class="ms-nn-tab-link ms-w-inline-block">
+              <div class="ms-text-block-72">Yearly</div>
+              <div class="ms-tab-save">Save 50%</div>
             </a>
-          </nav>
-          <div id="monthly-yearly" class="anchor-link monthly-yearly-anchor"></div>
+          </div>
+          <div id="monthly-yearly" class="ms-anchor-link ms-monthly-yearly-anchor"></div>
         </div>
-        <div class="n-checkout-plans">
-          <div class="nn-checkout-plan">
-            <div class="nn-plan-head">
-              <div class="div-block-432">
-                <div class="n-plan-name-copy">Basic</div>
+        <div class="ms-n-checkout-plans ms-n-monthly-plans ms-checkout-with-terminal">
+          <canvas class="ms-checkout-aurora" aria-hidden="true"></canvas>
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Pro
+                  <svg class="ms-plan-level" data-level="1" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
+                </div>
               </div>
-              <div class="div-800">
-                <div class="n-plan-price-old-copy">$3,000.00</div>
-                <div class="n-plan-price-copy-copy">$1,999</div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$67.00</div>
+                <div class="ms-n-plan-price-copy-copy">$20.10<span class="ms-text-span-70">/mo</span></div>
+                <div class="ms-n-billed">first month $20.10, then $67.00/mo</div>
               </div>
-              <p class="n-plan-desc">Lifetime ChartPrime Suite and Bravo Kit, plus MarketStream and Prime Automation.</p>
-              <div class="checkout-payment-actions">
-                <a href="#" class="nn-checkout-button btn-on-plan-head w-inline-block">
-                  <div class="bf-checkout-button-text">Get Basic Bundle</div>
-                </a>
-              </div>
+              <p class="ms-nn-plan-desc">The complete trading foundation</p>
             </div>
-            <div class="nnn-checkout-plan-body">
-              <button type="button" class="bundle-features-toggle plan-text-headline" aria-controls="basic-bundle-features silver-bundle-features gold-bundle-features" hidden>
-                <span class="bundle-features-show">Show all features</span>
-                <span class="bundle-features-hide">Show fewer features</span>
-                <span class="bundle-sr-only"> for all plans</span>
-              </button>
-              <div class="nn-checkout-items" id="basic-bundle-features">
-                <div class="regular-check-items">
-                  <div class="plan-pack first-plan-pack">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">MarketStream</div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">1 year</div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">L1-based  indicators<span class="plan-feature-tag grey">Delayed</span></div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">L1-based indicators</div>
-                          <div class="plan-tooltip-desc">Advanced indicators powered by professional-grade Level 1 market data for deeper market visibility.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Analyze any chart or asset with AI</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Analyze any chart or asset with AI</div>
-                          <div class="plan-tooltip-desc">Leverage intelligent analysis tools designed to surface insights, accelerate research, and support sharper decision-making.</div>
-                        </div>
-                      </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Crypto, forex, futures and US stock charts</div>
+                      <div class="ms-n-plan-text-grey">follow price action across asset classes</div>
                     </div>
                   </div>
-                  <div class="plan-pack">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">ChartPrime Suite </div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">Lifetime</div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">ChartPrime Premium indicators</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">ChartPrime Premium Indicators</div>
-                          <div class="plan-tooltip-desc">Access our full collection of premium indicators, fully unlocked and ready to use across your analysis.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Live strategy sessions and TA Plus classes</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Live strategy sessions and TA Plus classes</div>
-                          <div class="plan-tooltip-desc">Join live weekly sessions covering trading strategies, technical analysis, and practical market insights.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Daily market insights from expert traders</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Daily market insights from expert traders</div>
-                          <div class="plan-tooltip-desc">Get daily market analysis, key observations, and actionable insights from the ChartPrime team.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item"><img loading="lazy" src="images/cross.svg" alt="Not included" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline not-included">ChartPrime T+ pattern engine</div>
-                      </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">208 indicators</div>
+                      <div class="ms-n-plan-text-grey">analyze price action with built-in chart studies</div>
                     </div>
                   </div>
-                                    <div class="plan-pack">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">Prime Automation<span class="plan-feature-tag grey">Basic</span> </div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">1 year</div>
-                      </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Footprint and aggressor bubbles</div>
+                      <div class="ms-n-plan-text-grey">see volume by price and which side initiated trades</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">10 automated crypto strategies</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">10 automated crypto strategies</div>
-                          <div class="plan-tooltip-desc">Unlock 10 ready-to-deploy automated crypto strategies designed to put proven trading logic to work.</div>
-                        </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Live, demo and quick trading</div>
+                      <div class="ms-n-plan-text-grey">trade with BloFin or TradeStation</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Fully customizable trading bots</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Fully customizable trading bots</div>
-                          <div class="plan-tooltip-desc">Create your own strategy settings, execution parameters, and bot behavior to match your trading style.</div>
-                        </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Trading journal</div>
+                      <div class="ms-n-plan-text-grey">record trades and review your performance</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Full historical strategy backtests</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Full historical strategy backtests</div>
-                          <div class="plan-tooltip-desc">Explore detailed historical performance data to evaluate each strategy before deploying it live.</div>
-                        </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Indicator library and marketplace</div>
+                      <div class="ms-n-plan-text-grey">discover indicators to add to your charts</div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="checkout-payment-actions">
-                <a href="#" class="nn-checkout-button w-inline-block">
-                  <div class="bf-checkout-button-text">Get Basic Bundle</div>
-                </a>
-              </div>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Pro</div>
+              </a>
             </div>
           </div>
-          <div class="nn-checkout-plan most-popular-plan silver-plan">
-            <div class="nn-plan-head">
-              <div class="div-block-432">
-                <div class="n-plan-name-copy">Silver</div>
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Plus
+                  <svg class="ms-plan-level" data-level="2" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
+                </div>
               </div>
-              <div class="div-800">
-                <div class="n-plan-price-old-copy">$3,499.00</div>
-                <div class="n-plan-price-copy-copy">$2,499</div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$117.00</div>
+                <div class="ms-n-plan-price-copy-copy">$35.10<span class="ms-text-span-70">/mo</span></div>
+                <div class="ms-n-billed">first month $35.10, then $117.00/mo</div>
               </div>
-              <p class="n-plan-desc">Everything in Basic, plus live Level 1 data and unlimited crypto strategies.</p>
-              <div class="checkout-payment-actions">
-                <a href="#" class="nn-checkout-button most-popular-plan btn-on-plan-head w-inline-block">
-                  <div class="bf-checkout-button-text">Get Silver Bundle</div>
-                </a>
-              </div>
+              <p class="ms-n-plan-desc">More tools for more control</p>
             </div>
-            <div class="nnn-checkout-plan-body popular">
-              <button type="button" class="bundle-features-toggle plan-text-headline" aria-controls="basic-bundle-features silver-bundle-features gold-bundle-features" hidden>
-                <span class="bundle-features-show">Show all features</span>
-                <span class="bundle-features-hide">Show fewer features</span>
-                <span class="bundle-sr-only"> for all plans</span>
-              </button>
-              <div class="nn-checkout-items" id="silver-bundle-features">
-                <div class="regular-check-items">
-                  <div class="plan-pack first-plan-pack">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">MarketStream</div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">1 year</div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/arrow-enter-blue.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline everything-in">Everything in Basic, plus:</div>
-                    </div>
-                    <div class="nn-checkout-item"><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">L1-based  indicators</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">L1-based indicators</div>
-                          <div class="plan-tooltip-desc">Advanced indicators powered by professional-grade Level 1 market data for deeper market visibility.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Real-time Nasdaq market data</div>
-                          <div class="plan-tooltip-desc">2 free months included. Access professional-grade Nasdaq market data for faster analysis and a clearer view of price, liquidity, and market activity.</div>
-                        </div>
-                        <div class="plan-text-headline">Live Nasdaq data <span class="plan-feature-tag">L1 </span><span class="plan-feature-tag grey">2 mo free</span></div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Real-time CME market data</div>
-                          <div class="plan-tooltip-desc">2 free months included. Access professional-grade CME futures data for deeper insight into price action, liquidity, and futures market activity.</div>
-                        </div>
-                        <div class="plan-text-headline">Live CME futures data <span class="plan-feature-tag">L1 </span><span class="plan-feature-tag grey">2 mo free</span></div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Real-time whale tracking</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Real-time whale tracking</div>
-                          <div class="plan-tooltip-desc">Track whale activity in real time and see where large traders are moving their money to uncover potential market opportunities.</div>
-                        </div>
-                      </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Pro</div>
+                      <div class="ms-n-plan-text-grey">all features from the previous tier</div>
                     </div>
                   </div>
-                  <div class="plan-pack popular">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">ChartPrime Suite </div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">Lifetime</div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">ChartPrime Premium indicators</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">ChartPrime Premium Indicators</div>
-                          <div class="plan-tooltip-desc">Access our full collection of premium indicators, fully unlocked and ready to use across your analysis.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Live strategy sessions and TA Plus classes</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Live strategy sessions and TA Plus classes</div>
-                          <div class="plan-tooltip-desc">Join live weekly sessions covering trading strategies, technical analysis, and practical market insights.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Daily market insights from expert traders</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Daily market insights from expert traders</div>
-                          <div class="plan-tooltip-desc">Get daily market analysis, key observations, and actionable insights from the ChartPrime team.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item"><img loading="lazy" src="images/cross.svg" alt="Not included" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline not-included">ChartPrime T+ pattern engine</div>
-                      </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Whale Kit</div>
+                      <div class="ms-n-plan-text-grey">a full lineup of trading indicators built with J Bravo</div>
                     </div>
                   </div>
-                                    <div class="plan-pack popular">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">Prime Automation<span class="plan-feature-tag">Ultimate</span> </div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">1 year</div>
-                      </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Oracle Kit</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator toolkit for deeper chart analysis</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/arrow-enter-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline everything-in">Everything in Prime Automation Basic, plus:</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Everything in Prime Automation Basic, plus:</div>
-                          <div class="plan-tooltip-desc">Includes every feature from the Basic tier, along with the upgrades below.</div>
-                        </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">The Glitch</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator for reading price action</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Unlimited automated crypto strategies</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Unlimited automated crypto strategies</div>
-                          <div class="plan-tooltip-desc">Deploy as many supported automated crypto strategies as you want.</div>
-                        </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Pattern Engine</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator for reading chart patterns</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Exclusive high-return strategy library</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Exclusive high-return strategy library</div>
-                          <div class="plan-tooltip-desc">Unlock a premium library of advanced strategies designed to pursue stronger performance.</div>
-                        </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Prime Oscillators Pro Plus</div>
+                      <div class="ms-n-plan-text-grey">our most powerful oscillator for tracking momentum</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-blue.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Full historical strategy backtests</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Full historical strategy backtests</div>
-                          <div class="plan-tooltip-desc">Explore detailed historical performance data to evaluate each strategy before deploying it live.</div>
-                        </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Chart Hackers Essentials</div>
+                      <div class="ms-n-plan-text-grey">a versatile trading toolkit built with Chart Hackers</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Bravo Kit and Bravo Essentials</div>
+                      <div class="ms-n-plan-text-grey">tools and indicators built with J Bravo</div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="checkout-payment-actions">
-                <a href="#" class="nn-checkout-button most-popular-plan w-inline-block">
-                  <div class="bf-checkout-button-text">Get Silver Bundle</div>
-                </a>
-              </div>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Plus</div>
+              </a>
             </div>
           </div>
-          <div class="nn-checkout-plan gold-plan">
-            <span class="checkout-plan-border" aria-hidden="true"></span>
-            <div class="nn-plan-head">
-              <div class="div-block-432">
-                <div class="n-plan-name-copy">Gold</div>
-                <div class="n-off-tag gold">
-                  <div class="n-off-tag-text">Popular</div>
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Ultra
+                  <svg class="ms-plan-level" data-level="3" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
                 </div>
               </div>
-              <div class="div-800">
-                <div class="n-plan-price-old-copy">$4,499.00</div>
-                <div class="n-plan-price-copy-copy">$2,999</div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$149.00</div>
+                <div class="ms-n-plan-price-copy-copy">$44.70<span class="ms-text-span-70">/mo</span></div>
+                <div class="ms-n-billed">first month $44.70, then $149.00/mo</div>
               </div>
-              <p class="n-plan-desc">Everything in Silver, plus full-depth data, AI automation, and exclusive Bravo tools.</p>
-              <div class="checkout-payment-actions">
-                <a href="#" class="nn-checkout-button btn-on-plan-head gold w-inline-block">
-                  <div class="bf-checkout-button-text">Get Gold Bundle</div>
-                </a>
-              </div>
+              <p class="ms-n-plan-desc">Go deeper into every market move</p>
             </div>
-            <div class="nnn-checkout-plan-body gold">
-              <button type="button" class="bundle-features-toggle plan-text-headline" aria-controls="basic-bundle-features silver-bundle-features gold-bundle-features" hidden>
-                <span class="bundle-features-show">Show all features</span>
-                <span class="bundle-features-hide">Show fewer features</span>
-                <span class="bundle-sr-only"> for all plans</span>
-              </button>
-              <div class="nn-checkout-items" id="gold-bundle-features">
-                <div class="regular-check-items">
-                  <div class="plan-pack first-plan-pack gold">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">MarketStream<span class="plan-feature-tag top-tier-tag">Elite</span></div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">1 year</div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/arrow-enter-grey.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline everything-in">Everything in Silver, plus:</div>
-                    </div>
-                  <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">MarketStream Elite</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">MarketStream Elite</div>
-                        <div class="plan-tooltip-desc">Unlock the highest tier of MarketStream with full-depth data and premium tools.</div>
-                      </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Plus</div>
+                      <div class="ms-n-plan-text-grey">all features from the previous tier</div>
                     </div>
                   </div>
-                    <div class="nn-checkout-item"><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">L2-based  indicators</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">L2-based indicators</div>
-                          <div class="plan-tooltip-desc">Advanced indicators powered by professional-grade Level 2 market data for deeper order book visibility.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Real-time Nasdaq market data</div>
-                          <div class="plan-tooltip-desc">2 free months included. Access professional-grade Nasdaq market data for faster analysis and a clearer view of price, liquidity, and market activity.</div>
-                        </div>
-                        <div class="plan-text-headline">Live Nasdaq data <span class="plan-feature-tag gold-tag">⚡︎ Full depth </span><span class="plan-feature-tag grey">2 mo free</span></div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Real-time CME market data</div>
-                          <div class="plan-tooltip-desc">2 free months included. Access professional-grade CME futures data for deeper insight into price action, liquidity, and futures market activity.</div>
-                        </div>
-                        <div class="plan-text-headline">Live CME futures data <span class="plan-feature-tag top-tier-tag">⚡︎ Full depth </span><span class="plan-feature-tag grey">2 mo free</span></div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item"><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Create &amp; sell your own indicators with AI</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Create &amp; sell your own indicators with AI</div>
-                          <div class="plan-tooltip-desc">Turn your ideas into custom indicators with AI in seconds, no coding required. Then publish and sell them to traders worldwide.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Institutional dark pool activity</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Institutional dark pool activity</div>
-                          <div class="plan-tooltip-desc">Track institutional trading activity and uncover hidden liquidity to identify potential market-moving opportunities before they happen.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item"><img src="images/check-pink.svg" loading="lazy" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Options flow</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Options flow</div>
-                          <div class="plan-tooltip-desc">Track real-time options trades, volume, and unusual market activity.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item"><img src="images/check-pink.svg" loading="lazy" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Put walls, call walls, and gamma flips</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Put walls, call walls, and gamma flips</div>
-                          <div class="plan-tooltip-desc">Track options flow and gamma exposure data, including key levels like put walls, call walls, and gamma flips.</div>
-                        </div>
-                      </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Price, indicator, drawing and watchlist alerts</div>
+                      <div class="ms-n-plan-text-grey">get notified by email, push or webhook</div>
                     </div>
                   </div>
-                                    <div class="plan-pack gold">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">Prime Automation<span class="plan-feature-tag top-tier-tag">Builder</span> </div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">1 year</div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/arrow-enter-grey.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline everything-in">Everything in Prime Automation Ultimate, plus:</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Everything in Prime Automation Ultimate, plus:</div>
-                          <div class="plan-tooltip-desc">Includes everything in Ultimate, along with advanced AI and data features.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Create high-performing strategies with AI</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Create high-performing strategies with AI</div>
-                          <div class="plan-tooltip-desc">Use AI to help create, refine, and configure your own automated trading strategies.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item"><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">1,400,000 AI credits</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">1,400,000 AI credits</div>
-                          <div class="plan-tooltip-desc">Receive 1,400,000 AI credits</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Exclusive Level 2 order flow data</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Exclusive Level 2 order flow data</div>
-                          <div class="plan-tooltip-desc">Access deeper order-flow data to analyze liquidity, depth, and market activity.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Let AI manage your entire portfolio</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Let AI manage your entire portfolio</div>
-                          <div class="plan-tooltip-desc">Connect AI to your portfolio through MCP and let it automatically manage your strategies, monitor performance, and make portfolio decisions for you.</div>
-                        </div>
-                      </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Bar Replay and deep history</div>
+                      <div class="ms-n-plan-text-grey">step through historical price action one bar at a time</div>
                     </div>
                   </div>
-                                    <div class="plan-pack gold">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">VIP Trading Indicators</div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">Lifetime</div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline">X-Ray Vision<span class="plan-feature-tag gold-tag">VIP</span></div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline">Liquidity Heat Map<span class="plan-feature-tag gold-tag">VIP</span></div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline">Flow Print Blocks<span class="plan-feature-tag gold-tag">VIP</span></div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline">Large Trade Detector<span class="plan-feature-tag gold-tag">VIP</span></div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline">Absorption<span class="plan-feature-tag gold-tag">VIP</span></div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline">Exhaustion<span class="plan-feature-tag gold-tag">VIP</span></div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="plan-text-headline">Initiative<span class="plan-feature-tag gold-tag">VIP</span></div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Multi-chart layouts and templates</div>
+                      <div class="ms-n-plan-text-grey">compare charts side by side and reuse your setups</div>
                     </div>
                   </div>
-                  <div class="plan-pack gold">
-                    <div class="plan-pack-head">
-                      <div class="plan-text-headline pack-title">ChartPrime Suite </div>
-                      <div class="bf-time-duration">
-                        <div class="bf-checkout-item-time">Lifetime</div>
-                      </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Drawing tools</div>
+                      <div class="ms-n-plan-text-grey">annotate charts and mark key price levels</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">ChartPrime Premium indicators</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">ChartPrime Premium Indicators</div>
-                          <div class="plan-tooltip-desc">Access our full collection of premium indicators, fully unlocked and ready to use across your analysis.</div>
-                        </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Prism AI and editor</div>
+                      <div class="ms-n-plan-text-grey">create custom indicators with AI using plain language</div>
                     </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Live strategy sessions and TA Plus classes</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Live strategy sessions and TA Plus classes</div>
-                          <div class="plan-tooltip-desc">Join live weekly sessions covering trading strategies, technical analysis, and practical market insights.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item" data-bundle-highlight><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">Daily market insights from expert traders</div>
-                        <div class="plan-tooltip">
-                          <div class="plan-tooltip-heading">Daily market insights from expert traders</div>
-                          <div class="plan-tooltip-desc">Get daily market analysis, key observations, and actionable insights from the ChartPrime team.</div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="nn-checkout-item"><img loading="lazy" src="images/check-pink.svg" alt="" class="bf-check">
-                      <div class="checkout-item-text-div">
-                        <div class="plan-text-headline">ChartPrime T+ pattern engine </div>
-                      </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">News and community chat</div>
+                      <div class="ms-n-plan-text-grey">follow market headlines and talk with other traders</div>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="checkout-payment-actions">
-                <a href="#" class="nn-checkout-button gold w-inline-block">
-                  <div class="bf-checkout-button-text">Get Gold Bundle</div>
-                </a>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Ultra</div>
+              </a>
+            </div>
+          </div>
+          <div class="ms-nn-checkout-plan ms-most-popular-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Elite
+                  <svg class="ms-plan-level" data-level="4" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-div-block-434">
+                  <div class="ms-n-off-tag ms-popular">
+                    <div class="ms-n-off-tag-text">Popular</div>
+                  </div>
+                  <div class="ms-n-off-tag ms-n-off-tag-popular">
+                    <div class="ms-n-off-tag-text">70% Off</div>
+                  </div>
+                </div>
               </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$199.00</div>
+                <div class="ms-n-plan-price-copy-copy">$59.70<span class="ms-text-span-70">/mo</span></div>
+                <div class="ms-n-billed">first month $59.70, then $199.00/mo</div>
+              </div>
+              <p class="ms-n-plan-desc">See the market at full depth</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body ms-popular">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Ultra</div>
+                      <div class="ms-n-plan-text-grey ms-popular">all features from the previous tier</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Real-time CME and Nasdaq data, L1 and L2</div>
+                      <div class="ms-n-plan-text-grey ms-popular">see best bid and ask plus deeper book levels</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">1 free month of market data included</div>
+                      <div class="ms-n-plan-text-grey ms-popular">access real-time CME and Nasdaq data</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Depth of market, heatmap and trade tape</div>
+                      <div class="ms-n-plan-text-grey ms-popular">track resting orders, liquidity shifts and trades</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Run your own scripts with alerts and L2</div>
+                      <div class="ms-n-plan-text-grey ms-popular">use order book data in your own scripts and alerts</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Ask AI anywhere, 1,000,000 AI credits a month</div>
+                      <div class="ms-n-plan-text-grey ms-popular">get AI help as you chart and analyze markets</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Hotlists and seasonals</div>
+                      <div class="ms-n-plan-text-grey ms-popular">find market movers and historical seasonal trends</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-most-popular-plan ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Elite</div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="ms-n-checkout-plans ms-n-yearly-plans ms-checkout-with-terminal">
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Pro
+                  <svg class="ms-plan-level" data-level="1" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
+                </div>
+              </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$489.00</div>
+                <div class="ms-n-plan-price-copy-copy">$146.70<span class="ms-text-span-70">/yr</span></div>
+                <div class="ms-n-billed">first year $146.70, then $489.00/yr</div>
+              </div>
+              <p class="ms-nn-plan-desc">The complete trading foundation</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Crypto, forex, futures and US stock charts</div>
+                      <div class="ms-n-plan-text-grey">follow price action across asset classes</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">208 indicators</div>
+                      <div class="ms-n-plan-text-grey">analyze price action with built-in chart studies</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Footprint and aggressor bubbles</div>
+                      <div class="ms-n-plan-text-grey">see volume by price and which side initiated trades</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Live, demo and quick trading</div>
+                      <div class="ms-n-plan-text-grey">trade with BloFin or TradeStation</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Trading journal</div>
+                      <div class="ms-n-plan-text-grey">record trades and review your performance</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Indicator library and marketplace</div>
+                      <div class="ms-n-plan-text-grey">discover indicators to add to your charts</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Pro</div>
+              </a>
+            </div>
+          </div>
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Plus
+                  <svg class="ms-plan-level" data-level="2" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
+                </div>
+              </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$708.00</div>
+                <div class="ms-n-plan-price-copy-copy">$212.40<span class="ms-text-span-70">/yr</span></div>
+                <div class="ms-n-billed">first year $212.40, then $708.00/yr</div>
+              </div>
+              <p class="ms-n-plan-desc">More tools for more control</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Pro</div>
+                      <div class="ms-n-plan-text-grey">all features from the previous tier</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Whale Kit</div>
+                      <div class="ms-n-plan-text-grey">a full lineup of trading indicators built with J Bravo</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Oracle Kit</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator toolkit for deeper chart analysis</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">The Glitch</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator for reading price action</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Pattern Engine</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator for reading chart patterns</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Prime Oscillators Pro Plus</div>
+                      <div class="ms-n-plan-text-grey">our most powerful oscillator for tracking momentum</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Chart Hackers Essentials</div>
+                      <div class="ms-n-plan-text-grey">a versatile trading toolkit built with Chart Hackers</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Bravo Kit and Bravo Essentials</div>
+                      <div class="ms-n-plan-text-grey">tools and indicators built with J Bravo</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Plus</div>
+              </a>
+            </div>
+          </div>
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Ultra
+                  <svg class="ms-plan-level" data-level="3" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
+                </div>
+              </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$1,428.00</div>
+                <div class="ms-n-plan-price-copy-copy">$428.40<span class="ms-text-span-70">/yr</span></div>
+                <div class="ms-n-billed">first year $428.40, then $1,428.00/yr</div>
+              </div>
+              <p class="ms-n-plan-desc">Go deeper into every market move</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Plus</div>
+                      <div class="ms-n-plan-text-grey">all features from the previous tier</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Price, indicator, drawing and watchlist alerts</div>
+                      <div class="ms-n-plan-text-grey">get notified by email, push or webhook</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Bar Replay and deep history</div>
+                      <div class="ms-n-plan-text-grey">step through historical price action one bar at a time</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Multi-chart layouts and templates</div>
+                      <div class="ms-n-plan-text-grey">compare charts side by side and reuse your setups</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Drawing tools</div>
+                      <div class="ms-n-plan-text-grey">annotate charts and mark key price levels</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Prism AI and editor</div>
+                      <div class="ms-n-plan-text-grey">create custom indicators with AI using plain language</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">News and community chat</div>
+                      <div class="ms-n-plan-text-grey">follow market headlines and talk with other traders</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Ultra</div>
+              </a>
+            </div>
+          </div>
+          <div class="ms-nn-checkout-plan ms-most-popular-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Elite
+                  <svg class="ms-plan-level" data-level="4" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-div-block-434">
+                  <div class="ms-n-off-tag ms-popular">
+                    <div class="ms-n-off-tag-text">Popular</div>
+                  </div>
+                  <div class="ms-n-off-tag ms-n-off-tag-popular">
+                    <div class="ms-n-off-tag-text">70% Off</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$2,028.00</div>
+                <div class="ms-n-plan-price-copy-copy">$608.40<span class="ms-text-span-70">/yr</span></div>
+                <div class="ms-n-billed">first year $608.40, then $2,028.00/yr</div>
+              </div>
+              <p class="ms-n-plan-desc">See the market at full depth</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body ms-popular">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Ultra</div>
+                      <div class="ms-n-plan-text-grey ms-popular">all features from the previous tier</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Real-time CME and Nasdaq data, L1 and L2</div>
+                      <div class="ms-n-plan-text-grey ms-popular">see best bid and ask plus deeper book levels</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">1 free month of market data included</div>
+                      <div class="ms-n-plan-text-grey ms-popular">access real-time CME and Nasdaq data</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Depth of market, heatmap and trade tape</div>
+                      <div class="ms-n-plan-text-grey ms-popular">track resting orders, liquidity shifts and trades</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Run your own scripts with alerts and L2</div>
+                      <div class="ms-n-plan-text-grey ms-popular">use order book data in your own scripts and alerts</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Ask AI anywhere, 1,000,000 AI credits a month</div>
+                      <div class="ms-n-plan-text-grey ms-popular">get AI help as you chart and analyze markets</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Hotlists and seasonals</div>
+                      <div class="ms-n-plan-text-grey ms-popular">find market movers and historical seasonal trends</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-most-popular-plan ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Elite</div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="ms-n-checkout-plans ms-n-yearly-plans ms-checkout-with-terminal">
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Pro
+                  <svg class="ms-plan-level" data-level="1" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
+                </div>
+              </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$489.00</div>
+                <div class="ms-n-plan-price-copy-copy">$146.70<span class="ms-text-span-70">/yr</span></div>
+                <div class="ms-n-billed">first year $146.70, then $489.00/yr</div>
+              </div>
+              <p class="ms-nn-plan-desc">The complete trading foundation</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Crypto, forex, futures and US stock charts</div>
+                      <div class="ms-n-plan-text-grey">follow price action across asset classes</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">208 indicators</div>
+                      <div class="ms-n-plan-text-grey">analyze price action with built-in chart studies</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Footprint and aggressor bubbles</div>
+                      <div class="ms-n-plan-text-grey">see volume by price and which side initiated trades</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Live, demo and quick trading</div>
+                      <div class="ms-n-plan-text-grey">trade with BloFin or TradeStation</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Trading journal</div>
+                      <div class="ms-n-plan-text-grey">record trades and review your performance</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Indicator library and marketplace</div>
+                      <div class="ms-n-plan-text-grey">discover indicators to add to your charts</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Pro</div>
+              </a>
+            </div>
+          </div>
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Plus
+                  <svg class="ms-plan-level" data-level="2" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
+                </div>
+              </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$708.00</div>
+                <div class="ms-n-plan-price-copy-copy">$212.40<span class="ms-text-span-70">/yr</span></div>
+                <div class="ms-n-billed">first year $212.40, then $708.00/yr</div>
+              </div>
+              <p class="ms-n-plan-desc">More tools for more control</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Pro</div>
+                      <div class="ms-n-plan-text-grey">all features from the previous tier</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Whale Kit</div>
+                      <div class="ms-n-plan-text-grey">a full lineup of trading indicators built with J Bravo</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Oracle Kit</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator toolkit for deeper chart analysis</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">The Glitch</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator for reading price action</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Pattern Engine</div>
+                      <div class="ms-n-plan-text-grey">a powerful indicator for reading chart patterns</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Prime Oscillators Pro Plus</div>
+                      <div class="ms-n-plan-text-grey">our most powerful oscillator for tracking momentum</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Chart Hackers Essentials</div>
+                      <div class="ms-n-plan-text-grey">a versatile trading toolkit built with Chart Hackers</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Bravo Kit and Bravo Essentials</div>
+                      <div class="ms-n-plan-text-grey">tools and indicators built with J Bravo</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Plus</div>
+              </a>
+            </div>
+          </div>
+          <div class="ms-nn-checkout-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Ultra
+                  <svg class="ms-plan-level" data-level="3" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-n-off-tag">
+                  <div class="ms-n-off-tag-text">70% Off</div>
+                </div>
+              </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$1,428.00</div>
+                <div class="ms-n-plan-price-copy-copy">$428.40<span class="ms-text-span-70">/yr</span></div>
+                <div class="ms-n-billed">first year $428.40, then $1,428.00/yr</div>
+              </div>
+              <p class="ms-n-plan-desc">Go deeper into every market move</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Plus</div>
+                      <div class="ms-n-plan-text-grey">all features from the previous tier</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Price, indicator, drawing and watchlist alerts</div>
+                      <div class="ms-n-plan-text-grey">get notified by email, push or webhook</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Bar Replay and deep history</div>
+                      <div class="ms-n-plan-text-grey">step through historical price action one bar at a time</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Multi-chart layouts and templates</div>
+                      <div class="ms-n-plan-text-grey">compare charts side by side and reuse your setups</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Drawing tools</div>
+                      <div class="ms-n-plan-text-grey">annotate charts and mark key price levels</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Prism AI and editor</div>
+                      <div class="ms-n-plan-text-grey">create custom indicators with AI using plain language</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/50-check.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">News and community chat</div>
+                      <div class="ms-n-plan-text-grey">follow market headlines and talk with other traders</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Ultra</div>
+              </a>
+            </div>
+          </div>
+          <div class="ms-nn-checkout-plan ms-most-popular-plan">
+            <div class="ms-nn-plan-head">
+              <div class="ms-div-block-432">
+                <div class="ms-n-plan-name-copy">
+                  Elite
+                  <svg class="ms-plan-level" data-level="4" width="50" height="11" viewBox="0 0 50 11" aria-hidden="true">
+                    <use href="#marketstream-plan-level-bolt" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="13" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="26" width="11" height="11"></use>
+                    <use href="#marketstream-plan-level-bolt" x="39" width="11" height="11"></use>
+                  </svg>
+                </div>
+                <div class="ms-div-block-434">
+                  <div class="ms-n-off-tag ms-popular">
+                    <div class="ms-n-off-tag-text">Popular</div>
+                  </div>
+                  <div class="ms-n-off-tag ms-n-off-tag-popular">
+                    <div class="ms-n-off-tag-text">70% Off</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ms-div-800">
+                <div class="ms-n-plan-price-old-copy">$2,028.00</div>
+                <div class="ms-n-plan-price-copy-copy">$608.40<span class="ms-text-span-70">/yr</span></div>
+                <div class="ms-n-billed">first year $608.40, then $2,028.00/yr</div>
+              </div>
+              <p class="ms-n-plan-desc">See the market at full depth</p>
+            </div>
+            <div class="ms-nnn-checkout-plan-body ms-popular">
+              <div class="ms-nn-checkout-items">
+                <div class="ms-regular-check-items">
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Everything in Ultra</div>
+                      <div class="ms-n-plan-text-grey ms-popular">all features from the previous tier</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Real-time CME and Nasdaq data, L1 and L2</div>
+                      <div class="ms-n-plan-text-grey ms-popular">see best bid and ask plus deeper book levels</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">1 free month of market data included</div>
+                      <div class="ms-n-plan-text-grey ms-popular">access real-time CME and Nasdaq data</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Depth of market, heatmap and trade tape</div>
+                      <div class="ms-n-plan-text-grey ms-popular">track resting orders, liquidity shifts and trades</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Run your own scripts with alerts and L2</div>
+                      <div class="ms-n-plan-text-grey ms-popular">use order book data in your own scripts and alerts</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Ask AI anywhere, 1,000,000 AI credits a month</div>
+                      <div class="ms-n-plan-text-grey ms-popular">get AI help as you chart and analyze markets</div>
+                    </div>
+                  </div>
+                  <div class="ms-nn-checkout-item"><img src="images/check-blue.svg" loading="lazy" alt="" class="ms-bf-check">
+                    <div class="ms-checkout-item-text-div">
+                      <div class="ms-plan-text-headline">Hotlists and seasonals</div>
+                      <div class="ms-n-plan-text-grey ms-popular">find market movers and historical seasonal trends</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <a href="#" class="ms-nn-checkout-button ms-most-popular-plan ms-w-inline-block">
+                <div class="ms-bf-checkout-button-text">Get MarketStream Elite</div>
+              </a>
             </div>
           </div>
         </div>
         <div class="n-safe-div">
           <div class="n-ssc-text">Safe &amp; Secure Checkout</div>
-          <div class="_w-safe-secure-imgs-copy"><img loading="lazy" src="images/ssl-secure.svg" alt="" class="bf-safe-icon"><img loading="lazy" src="images/amex.svg" alt="" class="bf-safe-icon"><img loading="lazy" src="images/visa.svg" alt="" class="bf-safe-icon"><img loading="lazy" src="images/mastercard.svg" alt="" class="bf-safe-icon"><img loading="lazy" src="images/paypal.svg" alt="" class="bf-safe-icon"><img loading="lazy" src="images/stripe.svg" alt="" class="bf-safe-icon"></div>
-        </div>
-        <div class="hidden-code w-embed">
-          <script>
-(() => {
-  const toggles = document.querySelectorAll('#n-checkout .bundle-features-toggle');
-  for (const toggle of toggles) {
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'false';
-      for (const planToggle of toggles) {
-        planToggle.setAttribute('aria-expanded', String(expanded));
-      }
-    });
-  }
-})();
-</script>
-        </div>
-      </div>
-    </section>
-    <section id="subscription-checkout" aria-labelledby="subscription-checkout-heading" tabindex="-1" class="n-checkout section-grid section-border-top section-border-bottom">
-      <div class="n-checkout-content">
-        <div class="n-checkout-header">
-          <div class="checkout-header">
-            <div class="nn-checkout-header">
-              <div class="section-heading"><strong id="subscription-checkout-heading" class="section-heading" role="heading" aria-level="2">Exclusive Black Friday Pricing</strong></div>
-              <div class="bf-checkout-countdown">
-                <div class="n-plan-desc-copy">Get the offer before it's gone</div>
-                <div class="countdown-wrap">
-                  <div class="countdown-box" role="timer" aria-label="Black Friday offer countdown">
-                    <div class="countdown-item">
-                      <div class="countdown-fill">
-                        <div class="countdown-number"><span class="cd-days">00</span> <span class="countdown-label">DAYS</span></div>
-                      </div>
-                    </div>
-                    <div class="countdown-item">
-                      <div class="countdown-fill">
-                        <div class="countdown-number"><span class="cd-hours">00</span> <span class="countdown-label">HRS</span></div>
-                      </div>
-                    </div>
-                    <div class="countdown-item">
-                      <div class="countdown-fill">
-                        <div class="countdown-number"><span class="cd-minutes">00</span> <span class="countdown-label">MIN</span></div>
-                      </div>
-                    </div>
-                    <div class="countdown-item">
-                      <div class="countdown-fill">
-                        <div class="countdown-number"><span class="cd-seconds">00</span> <span class="countdown-label">SEC</span></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="_w-safe-secure-imgs-copy">
+            <img loading="lazy" src="images/ssl-secure.svg" alt="" class="bf-safe-icon">
+            <img loading="lazy" src="images/amex.svg" alt="" class="bf-safe-icon">
+            <img loading="lazy" src="images/visa.svg" alt="" class="bf-safe-icon">
+            <img loading="lazy" src="images/mastercard.svg" alt="" class="bf-safe-icon">
           </div>
-          <nav class="nn-tab-menu" aria-label="Checkout options">
-            <a href="#n-checkout" class="nn-tab-link w-inline-block">
-              <span class="text-block-72">Bundles</span>
-            </a>
-            <a href="#subscription-checkout" class="nn-tab-link is-active w-inline-block" aria-current="location">
-              <span class="text-block-72">Monthly</span>
-              <span class="tab-save">70% off</span>
-            </a>
-          </nav>
-        </div>
-        <div class="n-checkout-plans">
-          <div class="nn-checkout-plan" data-plan-border="blue">
-            <span class="checkout-plan-border" aria-hidden="true"></span>
-            <div class="nn-plan-head">
-              <div class="div-block-432 subscription-plan-header">
-                <img src="images/marketstream-logo.svg" width="1897" height="208" alt="MarketStream" class="subscription-plan-logo bf-plan-logo-marketstream">
-                <div class="subscription-plan-tags">
-                  <div class="n-off-tag subscription-tier">
-                    <div class="n-off-tag-text">Elite</div>
-                  </div>
-                  <div class="n-off-tag subscription-discount">
-                    <div class="n-off-tag-text">70% Off</div>
-                  </div>
-                </div>
-              </div>
-              <div class="div-800">
-                <div class="n-plan-price-old-copy">$199.00</div>
-                <div class="n-plan-price-copy-copy">$59.70<span class="text-span-70">/mo</span></div>
-                <div class="n-billed">first month $59.70, then $199.00/mo</div>
-              </div>
-            </div>
-            <div class="nnn-checkout-plan-body">
-              <div class="nn-checkout-items">
-                <div class="regular-check-items">
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Real-time L1 market data</div>
-                      <div class="n-plan-text-grey">real-time top-of-book pricing</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Real-time L1 market data</div>
-                        <div class="plan-tooltip-desc">Access advanced OHLC-based indicators powered by deeper market data for sharper signals and more precise analysis.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="elite-data-feature-heading">
-                        <div class="plan-text-headline">Real-time L2 order book data</div>
-                        <span class="bf-time-duration"><span class="bf-checkout-item-time">1 mo free</span></span>
-                      </div>
-                      <div class="n-plan-text-grey">full depth beyond the best bid &amp; ask</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Real-time L2 order book data</div>
-                        <div class="plan-tooltip-desc">View multiple levels of resting liquidity to understand market depth, pressure, and where orders are concentrated.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="elite-data-feature-heading">
-                        <div class="plan-text-headline">Real-time L3 / MBO data</div>
-                        <span class="bf-time-duration"><span class="bf-checkout-item-time">1 mo free</span></span>
-                      </div>
-                      <div class="n-plan-text-grey">individual orders behind the book</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Real-time L3 / MBO data</div>
-                        <div class="plan-tooltip-desc">See market-by-order data for a deeper view of individual resting orders, queue behavior, and changing liquidity.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Dark Pool activity</div>
-                      <div class="n-plan-text-grey">see off-exchange insitutional activity</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Dark Pool activity</div>
-                        <div class="plan-tooltip-desc">Track off-exchange institutional trading activity to spot large hidden transactions and unusual market interest.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Institutional print tracking</div>
-                      <div class="n-plan-text-grey">follow large trades as they hit the tape</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Institutional print tracking</div>
-                        <div class="plan-tooltip-desc">Follow large trades and institutional-sized transactions as they hit the tape in real time.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Hidden order detection</div>
-                      <div class="n-plan-text-grey">spot icebergs, spoofing &amp; trader traps</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Hidden order detection</div>
-                        <div class="plan-tooltip-desc">Identify potential icebergs, spoofing, and other hidden order behavior that can reveal trader intent.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Market context on your charts</div>
-                      <div class="n-plan-text-grey">sessions and economic events. built in</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Market context on your charts</div>
-                        <div class="plan-tooltip-desc">View market sessions, economic events, and key context directly on your charts as you trade.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">AI trading assistant</div>
-                      <div class="n-plan-text-grey">your on-chart copilot</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">AI trading assistant</div>
-                        <div class="plan-tooltip-desc">Use an on-chart AI copilot to analyze market conditions, answer questions, and support your trading decisions.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Custom signal builder</div>
-                      <div class="n-plan-text-grey">build signals around your own strategy</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Custom signal builder</div>
-                        <div class="plan-tooltip-desc">Create personalized trading signals based on your own conditions, rules, and strategy.</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <a role="link" aria-disabled="true" class="nn-checkout-button w-inline-block">
-                <div class="bf-checkout-button-text">Get MarketStream</div>
-              </a>
-            </div>
-          </div>
-          <div class="nn-checkout-plan" data-plan-border="purple">
-            <span class="checkout-plan-border" aria-hidden="true"></span>
-            <div class="nn-plan-head">
-              <div class="div-block-432 subscription-plan-header">
-                <img src="images/prime-automation-logo.svg" width="164" height="25" alt="Prime Automation" class="subscription-plan-logo">
-                <div class="subscription-plan-tags">
-                  <div class="n-off-tag subscription-tier">
-                    <div class="n-off-tag-text">Builder</div>
-                  </div>
-                  <div class="n-off-tag subscription-discount">
-                    <div class="n-off-tag-text">70% Off</div>
-                  </div>
-                </div>
-              </div>
-              <div class="div-800">
-                <div class="n-plan-price-old-copy">$333.30</div>
-                <div class="n-plan-price-copy-copy">$99.99<span class="text-span-70">/mo</span></div>
-                <div class="n-billed">first month $99.99, then $333.30/mo</div>
-              </div>
-            </div>
-            <div class="nnn-checkout-plan-body">
-              <div class="nn-checkout-items">
-                <div class="regular-check-items">
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Unlimited automated crypto strategies</div>
-                      <div class="n-plan-text-grey">run as many strategies as you need</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Unlimited automated crypto strategies</div>
-                        <div class="plan-tooltip-desc">Deploy multiple automated crypto strategies without a limit on the number of strategies.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Create high-performing strategies with AI</div>
-                      <div class="n-plan-text-grey">turn trade ideas into rules you can test</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Create high-performing strategies with AI</div>
-                        <div class="plan-tooltip-desc">Use AI to draft and refine the rules for an automated trading strategy.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Full historical strategy backtests</div>
-                      <div class="n-plan-text-grey">check past results before going live</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Full historical strategy backtests</div>
-                        <div class="plan-tooltip-desc">Run a strategy against historical market data to see how its rules would have performed.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Fully customizable trading bots</div>
-                      <div class="n-plan-text-grey">set your own entries, exits, and risk rules</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Fully customizable trading bots</div>
-                        <div class="plan-tooltip-desc">Configure when a bot enters and exits trades and how it manages risk.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Exclusive Level 2 order flow data</div>
-                      <div class="n-plan-text-grey">see liquidity beyond the best bid and ask</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Exclusive Level 2 order flow data</div>
-                        <div class="plan-tooltip-desc">See resting orders across multiple price levels to understand market depth and liquidity.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Let AI manage your entire portfolio</div>
-                      <div class="n-plan-text-grey">manage all your strategies from one place</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Let AI manage your entire portfolio</div>
-                        <div class="plan-tooltip-desc">Connect AI to your portfolio to monitor performance and manage strategies across your holdings.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Let AI detect risk and cut losses early</div>
-                      <div class="n-plan-text-grey">watch for downside across open positions</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Let AI detect risk and cut losses early</div>
-                        <div class="plan-tooltip-desc">Use AI to monitor risk and respond when trades move against your strategy.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Hundreds of community-built proven strategies</div>
-                      <div class="n-plan-text-grey">explore setups shared by other traders</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Hundreds of community-built proven strategies</div>
-                        <div class="plan-tooltip-desc">Browse strategies from the trading community and review their approach before trying them.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">Exclusive high-return strategy library</div>
-                      <div class="n-plan-text-grey">browse the strategy collection for Builder</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">Exclusive high-return strategy library</div>
-                        <div class="plan-tooltip-desc">Explore strategies available through Builder and evaluate how they fit your trading approach.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="nn-checkout-item"><img src="images/check-grey.svg" loading="lazy" alt="" class="bf-check">
-                    <div class="checkout-item-text-div">
-                      <div class="plan-text-headline">New strategies added weekly</div>
-                      <div class="n-plan-text-grey">find fresh setups to try each week</div>
-                      <div class="plan-tooltip">
-                        <div class="plan-tooltip-heading">New strategies added weekly</div>
-                        <div class="plan-tooltip-desc">Check the library each week to see the latest strategies available to test.</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <a role="link" aria-disabled="true" class="nn-checkout-button w-inline-block">
-                <div class="bf-checkout-button-text">Get Prime Automation</div>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="n-safe-div">
-          <div class="n-ssc-text">Safe &amp; Secure Checkout</div>
-          <div class="_w-safe-secure-imgs-copy"><img loading="lazy" src="images/ssl-secure.svg" alt="" class="bf-safe-icon"><img loading="lazy" src="images/amex.svg" alt="" class="bf-safe-icon"><img loading="lazy" src="images/visa.svg" alt="" class="bf-safe-icon"><img loading="lazy" src="images/mastercard.svg" alt="" class="bf-safe-icon"></div>
-        </div>
-        <div class="hidden-code w-embed">
-          <script>
-// Keep native anchor scrolling so the sticky header offset is applied.
-document.querySelectorAll(':is(#n-checkout, #subscription-checkout) .nn-tab-link').forEach(link => {
-  link.addEventListener('click', event => event.stopPropagation());
-});
-</script>
         </div>
       </div>
     </section>
@@ -3493,50 +3521,6 @@ head.appendChild(script);
       </div>
     </div>
     <div data-w-id="2e4de8f4-5aba-231e-a0ed-b3202ea4dbdf" class="dim-blur"></div>
-  </div>
-  <div class="w-embed w-script">
-    <script>
-document.querySelectorAll('#n-checkout, #subscription-checkout').forEach(checkout => {
-  if (checkout.querySelector(':scope > .bf-checkout-aurora')) return;
-  const layer = document.createElement('div');
-  layer.className = 'bf-checkout-aurora';
-  layer.setAttribute('aria-hidden', 'true');
-  const canvas = document.createElement('canvas');
-  canvas.className = 'cp-checkout-aurora';
-  layer.append(canvas);
-  checkout.prepend(layer);
-  window.cpAurora?.createScene(canvas, {
-    palette: [
-      ['uBackground', '--aurora-background', false],
-      ['uBase', '--aurora-base', true],
-      ['uHighlight', '--aurora-highlight', true],
-      ['uStarsColor', '--aurora-stars', false]
-    ],
-    starGain: 0.22
-  });
-});
-</script>
-    <script>
-  (() => {
-    if (!('IntersectionObserver' in window)) return;
-    const cards = [...document.querySelectorAll('.checkout-plan-border')].map(border => border.parentElement);
-    const visibleCards = new Set();
-    const syncMotion = () => {
-      for (const card of cards) {
-        card.classList.toggle('is-in-view', visibleCards.has(card) && !document.hidden);
-      }
-    };
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) visibleCards.add(target);
-        else visibleCards.delete(target);
-      }
-      syncMotion();
-    });
-    cards.forEach(card => observer.observe(card));
-    document.addEventListener('visibilitychange', syncMotion);
-  })();
-</script>
   </div>
   <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6259f5372f141a3c0a7a6041" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
   <script src="js/v1-7.js" type="text/javascript"></script>
