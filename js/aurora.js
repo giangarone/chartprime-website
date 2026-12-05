@@ -23,8 +23,9 @@ window.cpAurora = (() => {
     }
   `;
 
-  // Adapted from the supplied CodePen's volumetric aurora shader.
-  const fragmentSource = steps => `#version 300 es
+  // The homepage uses MarketStream's brand palette and full-height framing.
+  const fragmentSource = (steps, brandHero) => `#version 300 es
+    #define BRAND_HERO ${brandHero ? 1 : 0}
     precision highp float;
     precision highp sampler3D;
     in vec2 vUv;
@@ -34,6 +35,8 @@ window.cpAurora = (() => {
     uniform vec3 uBackground;
     uniform vec3 uBase;
     uniform vec3 uHighlight;
+    uniform vec3 uAmber;
+    uniform vec3 uVermilion;
     uniform vec3 uStarsColor;
     uniform float uStarGain;
     uniform sampler3D uNoise;
@@ -77,14 +80,14 @@ window.cpAurora = (() => {
       float radiance = pow(0.3025 / (2.0 * noise * noise + vertical * vertical), 6.0);
       return radiance * max(0.0, cos(0.13 * warped.x));
     }
-    vec3 traceAurora(vec3 direction) {
+    vec2 traceAurora(vec3 direction) {
       vec3 a = (VOLUME_LOW - EYE) / direction;
       vec3 b = (VOLUME_HIGH - EYE) / direction;
       vec3 nearPlane = min(a, b);
       vec3 farPlane = max(a, b);
       float nearDist = max(max(nearPlane.x, nearPlane.y), max(nearPlane.z, 10.0));
       float farDist = min(min(farPlane.x, farPlane.y), farPlane.z);
-      if (farDist <= nearDist) return vec3(0.0);
+      if (farDist <= nearDist) return vec2(0.0);
       float stepSize = (farDist - nearDist) / float(STEPS);
       float offset = 0.35 + 0.3 * hash(vec3(gl_FragCoord.xy, 7.0));
       vec3 point = EYE + direction * (nearDist + offset * stepSize);
@@ -96,7 +99,7 @@ window.cpAurora = (() => {
         light += curtainDensity(point, timeFlow) * vec2(1.0 - height, height);
         point += stepVector;
       }
-      return 0.05 * stepSize * (uBase * light.x + uHighlight * light.y);
+      return 0.05 * stepSize * light;
     }
     vec3 toneMap(vec3 light) {
       return clamp((light * (2.51 * light + 0.03)) / (light * (2.43 * light + 0.59) + 0.14), 0.0, 1.0);
@@ -106,14 +109,26 @@ window.cpAurora = (() => {
       float star = step(0.994, hash(floor(cell)));
       return star * (1.0 - smoothstep(0.06, 0.36, length(fract(cell) - 0.5)));
     }
+    vec3 brandPalette(float hue) {
+      vec3 indigoToPurple = mix(uBase, uHighlight, smoothstep(0.08, 0.35, hue));
+      vec3 amberToVermilion = mix(uAmber, uVermilion, smoothstep(0.65, 0.94, hue));
+      return mix(indigoToPurple, amberToVermilion, smoothstep(0.35, 0.65, hue));
+    }
     void main() {
-      float fade = smoothstep(0.04, 0.40, vUv.y);
+      vec2 sceneUv = vUv;
+      float aspect = uAspect;
+      #if BRAND_HERO
+        const float curtainHeight = 0.70;
+        sceneUv.y = (vUv.y - (1.0 - curtainHeight)) / curtainHeight;
+        aspect /= curtainHeight;
+      #endif
+      float fade = smoothstep(0.04, 0.40, sceneUv.y);
       if (fade <= 0.0) {
         fragColor = vec4(uBackground, 1.0);
         return;
       }
       // Keep the curtains in view as the canvas gets taller relative to its width.
-      float pitch = mix(0.31, 0.45, smoothstep(0.6, 1.6, uAspect));
+      float pitch = mix(0.31, 0.45, smoothstep(0.6, 1.6, aspect));
       vec3 forward = normalize(vec3(
         -0.4 + sin(uTime * 0.1) * 0.1,
         pitch + cos(uTime * 0.05) * 0.05,
@@ -121,12 +136,20 @@ window.cpAurora = (() => {
       ));
       vec3 right = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
       vec3 up = cross(right, forward);
-      vec2 screen = (2.0 * vUv - 1.0) * vec2(uAspect, 1.0);
+      vec2 screen = (2.0 * sceneUv - 1.0) * vec2(aspect, 1.0);
       vec3 direction = normalize(forward * 1.73205 + right * screen.x + up * screen.y);
-      vec3 aurora = pow(toneMap(traceAurora(direction) * fade), vec3(1.0 / 2.2));
       // Give the headline some separation from the brightest parts of the curtains.
-      float exposure = mix(0.55, 0.82, smoothstep(0.0, 0.9, abs(2.0 * vUv.x - 1.0)));
-      vec3 light = aurora * exposure + uStarsColor * (uStarGain * stars(direction) * fade);
+      float exposure = mix(0.55, 0.82, smoothstep(0.0, 0.9, abs(2.0 * sceneUv.x - 1.0)));
+      #if BRAND_HERO
+        vec2 glow = traceAurora(direction) * fade;
+        float hue = sceneUv.x + 0.12 * (sceneUv.y - 0.5) + 0.025 * sin(4.0 * sceneUv.y + uTime * 0.2);
+        vec3 aurora = brandPalette(hue) * toneMap(vec3(glow.x + glow.y));
+        vec3 light = pow(aurora, vec3(1.0 / 2.2)) * exposure;
+      #else
+        vec2 glow = traceAurora(direction);
+        vec3 aurora = pow(toneMap((uBase * glow.x + uHighlight * glow.y) * fade), vec3(1.0 / 2.2));
+        vec3 light = aurora * exposure + uStarsColor * (uStarGain * stars(direction) * fade);
+      #endif
       fragColor = vec4(uBackground + (1.0 - uBackground) * light, 1.0);
     }
   `;
@@ -177,7 +200,7 @@ window.cpAurora = (() => {
 
   /* Bare renderer: program, noise texture and a fullscreen triangle.
    * Returns null when WebGL2 or shader compilation is unavailable. */
-  function createRenderer(canvas, { steps = 44 } = {}) {
+  function createRenderer(canvas, { steps = 44, brandHero = false } = {}) {
     if (!canvas) return null;
     const gl = canvas.getContext('webgl2', {
       alpha: false,
@@ -190,7 +213,7 @@ window.cpAurora = (() => {
     const program = gl.createProgram();
     if (!program) return null;
     const vertex = compileShader(gl, gl.VERTEX_SHADER, vertexSource);
-    const fragment = compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource(steps));
+    const fragment = compileShader(gl, gl.FRAGMENT_SHADER, fragmentSource(steps, brandHero));
     if (vertex && fragment) {
       gl.attachShader(program, vertex);
       gl.attachShader(program, fragment);
@@ -220,7 +243,7 @@ window.cpAurora = (() => {
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const locations = {};
-    for (const name of ['uTime', 'uAspect', 'uBackground', 'uBase', 'uHighlight', 'uStarsColor', 'uStarGain']) {
+    for (const name of ['uTime', 'uAspect', 'uBackground', 'uBase', 'uHighlight', 'uAmber', 'uVermilion', 'uStarsColor', 'uStarGain']) {
       locations[name] = gl.getUniformLocation(program, name);
     }
     gl.uniform3fv(locations.uStarsColor, STAR_COLOR);
@@ -233,7 +256,7 @@ window.cpAurora = (() => {
       setUniform1(name, value) {
         gl.uniform1f(locations[name], value);
       },
-      resize(width, height, aspect) {
+      resize(width, height, aspect = width / height) {
         if (canvas.width !== width || canvas.height !== height) {
           canvas.width = width;
           canvas.height = height;
@@ -251,13 +274,14 @@ window.cpAurora = (() => {
   /* Self-contained animated canvas.
    * options.palette: [[uniformName, cssProperty, linearSpace], ...]
    * options.starGain: 0-1 star brightness (default 0.22).
+   * options.brandHero: use the four-color hero shader with a separate star canvas.
    * Animation pauses offscreen, in hidden tabs and under reduced motion. */
   function createScene(canvas, options = {}) {
-    const { steps = 44, palette = [], starGain = 0.22 } = options;
+    const { steps = 44, palette = [], starGain = 0.22, brandHero = false } = options;
     let renderer = null;
 
     function build() {
-      renderer = createRenderer(canvas, { steps });
+      renderer = createRenderer(canvas, { steps, brandHero });
       if (!renderer) return false;
       const style = getComputedStyle(canvas);
       for (const [uniform, property, linear] of palette) {
@@ -285,10 +309,13 @@ window.cpAurora = (() => {
       const height = canvas.clientHeight;
       if (!width || !height) return;
       // Bound the raymarch cost independently of device pixel ratio.
-      const scale = Math.min(0.6, 640 / width, 360 / height);
+      const scale = brandHero
+        ? Math.min(0.5, 720 / width, 480 / height)
+        : Math.min(0.6, 640 / width, 360 / height);
       const bufferWidth = Math.max(1, Math.round(width * scale));
       const bufferHeight = Math.max(1, Math.round(height * scale));
-      renderer.resize(bufferWidth, bufferHeight, width / height);
+      const aspect = brandHero ? bufferWidth / bufferHeight : width / height;
+      renderer.resize(bufferWidth, bufferHeight, aspect);
       draw();
       canvas.classList.add('is-ready');
     }

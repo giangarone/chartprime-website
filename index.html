@@ -13,6 +13,7 @@
   <meta content="summary_large_image" name="twitter:card">
   <link href="css/marketstream-checkout.css" rel="stylesheet">
   <script src="js/marketstream-checkout.js" defer></script>
+  <script src="js/homepage-hero.js" defer></script>
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <link href="css/normalize.css" rel="stylesheet" type="text/css">
   <link href="css/components.css" rel="stylesheet" type="text/css">
@@ -179,86 +180,53 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
     </div>
   </div>
   <div class="_w-page overflow-hidden">
-    <div class="new-hero bf-hero brand-aurora-hero">
-      <div class="new-hero-content">
-        <div class="bf-countdown-container">
-          <div class="new-tag-content-copy">
-            <div class="new-tag-name">Offer is guaranteed for</div>
-            <div class="w-embed">
-              <div class="cp-bf-sale-countdown">
-                <div class="cp-bf-deadline">
-                  <span class="cp-bf-sale-label">Black Friday</span>
-                  <span class="cp-bf-deadline-label">Offer is guaranteed for</span>
-                </div>
-                <div class="countdown-box cp-bf-timer" role="timer" aria-label="Black Friday deals countdown">
-                  <div class="countdown-item cp-bf-unit">
-                    <span class="countdown-number"><span data-cp-bf-digit="">00</span><span class="countdown-label">Days</span></span>
-                  </div>
-                  <div class="countdown-item cp-bf-unit">
-                    <span class="countdown-number"><span data-cp-bf-digit="">00</span><abbr class="countdown-label" title="hours">Hrs</abbr></span>
-                  </div>
-                  <div class="countdown-item cp-bf-unit">
-                    <span class="countdown-number"><span data-cp-bf-digit="">00</span><abbr class="countdown-label" title="minutes">Min</abbr></span>
-                  </div>
-                  <div class="countdown-item cp-bf-unit">
-                    <span class="countdown-number"><span data-cp-bf-digit="">00</span><abbr class="countdown-label" title="seconds">Sec</abbr></span>
-                  </div>
-                </div>
+    <section class="homepage-hero" aria-labelledby="homepage-title">
+      <div class="hero-aurora" aria-hidden="true"><canvas></canvas></div>
+      <canvas class="hero-stars" aria-hidden="true"></canvas>
+      <div class="hero-stage">
+        <div class="new-tag-frame">
+          <div class="rotating-tag-stroke" aria-hidden="true"></div>
+          <div class="new-tag-content">
+            <span class="new-tag">NEW</span>
+            <span class="new-tag-name">MarketStream App</span>
+          </div>
+        </div>
+        <h1 id="homepage-title" class="new-hero-heading">Uncover hidden liquidity<br class="hero-desktop-break"> as the market moves</h1>
+        <p class="new-hero-subheading">Live NASDAQ and CME futures. L1, L2, and full market depth.<br class="hero-desktop-break"> Powerful AI. Precision execution. All in one terminal.</p>
+        <div class="hero-actions">
+          <a href="#register" class="n-cta-btn w-inline-block">
+            <span class="btn-text black">Get ChartPrime</span><img src="images/arrow-right.svg" alt="" class="cta-btn-arrow">
+          </a>
+        </div>
+        <dl class="hero-stats" aria-label="ChartPrime community at a glance">
+          <div class="hero-stat">
+            <dt>Monthly Users</dt>
+            <dd data-count-to="100000" aria-label="100 thousand plus">100K<span aria-hidden="true">+</span></dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Monthly Volume</dt>
+            <dd data-count-to="50000000" data-count-prefix="$" aria-label="50 million dollars plus">$50M<span aria-hidden="true">+</span></dd>
+          </div>
+          <div class="hero-stat">
+            <dt>Average Rating</dt>
+            <dd data-count-to="4.9" aria-label="4.9 stars">4.9<span class="hero-rating-star" aria-hidden="true">★</span></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="hero-content">
+        <div class="main-hero-video">
+          <div class="n-hero-video-stroke">
+            <div class="n-hero-video-wrapper">
+              <div class="w-embed w-script">
+                <script src="https://fast.wistia.com/player.js" async=""></script>
+                <script src="https://fast.wistia.com/embed/2wb9szurbr.js" async="" type="module"></script>
+                <style>wistia-player[media-id='2wb9szurbr']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/2wb9szurbr/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="2wb9szurbr" aspect="1.7777777777777777"></wistia-player>
               </div>
             </div>
           </div>
         </div>
-        <p class="new-hero-heading bf-heading">The Market, Fully Revealed.</p>
-        <p class="new-hero-subheading">Introducing MarketStream and the all-new Prime Automation — see everything the market does, and let proven bots trade it for you, 24/7.</p>
-        <div class="div-801"><img src="images/prime-automation-logo.svg" loading="eager" alt="" class="logos-hero prime-automation"><img src="images/marketstream-logo.svg" loading="eager" alt="" class="logos-hero marketstream"></div>
-        <a href="#register" class="n-cta-btn w-inline-block">
-          <div class="btn-text black">See Black Friday Deals</div><img src="images/arrow-right.svg" loading="lazy" alt="" class="cta-btn-arrow">
-        </a>
       </div>
-      <div class="main-hero-video">
-        <div class="n-hero-video-stroke">
-          <div class="n-hero-video-wrapper">
-            <div class="w-embed w-script">
-              <script src="https://fast.wistia.com/player.js" async=""></script>
-              <script src="https://fast.wistia.com/embed/2wb9szurbr.js" async="" type="module"></script>
-              <style>wistia-player[media-id='2wb9szurbr']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/2wb9szurbr/swatch'); display: block; filter: blur(5px); padding-top:56.25%; }</style> <wistia-player media-id="2wb9szurbr" aspect="1.7777777777777777"></wistia-player>
-              <script>
-(() => {
-  const frame = document.querySelector('.bf-hero .main-hero-video .n-hero-video-stroke');
-  if (!frame || !('IntersectionObserver' in window)) return;
-  let inView = false;
-  const sync = () => {
-    frame.classList.toggle('cp-video-border-active', inView && !document.hidden);
-  };
-  const observer = new IntersectionObserver(entries => {
-    inView = entries[entries.length - 1].isIntersecting;
-    sync();
-  });
-  observer.observe(frame);
-  document.addEventListener('visibilitychange', sync);
-})();
-</script>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="code-embed-10 w-embed w-script">
-        <canvas class="cp-hero-aurora" aria-hidden="true"></canvas>
-        <script>
-(() => {
-  const canvas = document.querySelector('.new-hero.bf-hero > .code-embed-10 > canvas.cp-hero-aurora');
-  window.cpAurora?.createScene(canvas, {
-    palette: [
-      ['uBackground', '--hero-background', false],
-      ['uBase', '--aurora-violet', true],
-      ['uHighlight', '--aurora-highlight', true]
-    ],
-    starGain: 0.22
-  });
-})();
-</script>
-      </div>
-    </div>
+    </section>
     <svg hidden aria-hidden="true">
       <symbol id="marketstream-plan-level-bolt" viewBox="0 0 8 8">
         <path d="M5.45.5 1.1 4.55h2.55L2.65 7.5l4.25-4H4.4z"></path>
@@ -3817,61 +3785,6 @@ head.appendChild(script);
       }
       requestAnimationFrame(frame);
     })();
-</script>
-  <script>
-  (function () {
-    var SECONDS_PER_DAY = 24 * 60 * 60;
-    var RESET_TIME_UTC = 13 * 3600 + 30 * 60; // 5:30 a.m. PST (UTC-08:00).
-    var hero = document.querySelector('.bf-hero .cp-bf-sale-countdown');
-    var heroDigits = hero ? hero.querySelectorAll('[data-cp-bf-digit]') : [];
-    var bannerTimer = document.getElementById('bf-offer-banner-timer');
-    var motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
-    var inView = !('IntersectionObserver' in window);
-    function syncMotion() {
-      hero.classList.toggle('cp-bf-sale-visible',
-        inView && !document.hidden && motion.matches);
-    }
-    if (hero) {
-      if (!inView) {
-        var observer = new IntersectionObserver(function (entries) {
-          inView = entries[entries.length - 1].isIntersecting;
-          syncMotion();
-        });
-        observer.observe(hero);
-      }
-      document.addEventListener('visibilitychange', syncMotion);
-    }
-    function pad(n) {
-      return n.toString().padStart(2, '0');
-    }
-    function updateCountdowns() {
-      var nowUTC = Math.floor(Date.now() / 1000);
-      var cycle = Math.floor((nowUTC - RESET_TIME_UTC) / SECONDS_PER_DAY);
-      var nextResetUTC = RESET_TIME_UTC + (cycle + 1) * SECONDS_PER_DAY;
-      var secondsRemaining = nextResetUTC - nowUTC;
-      var days = Math.floor(secondsRemaining / SECONDS_PER_DAY);
-      var hours = Math.floor((secondsRemaining % SECONDS_PER_DAY) / 3600);
-      var minutes = Math.floor((secondsRemaining % 3600) / 60);
-      var seconds = secondsRemaining % 60;
-      var values = [days, hours, minutes, seconds];
-      heroDigits.forEach(function (digit, index) {
-        var value = pad(values[index]);
-        if (digit.textContent !== value) digit.textContent = value;
-      });
-      document.querySelectorAll('.countdown-wrap').forEach(function (countdown) {
-        countdown.querySelector('.cd-days').textContent = pad(days);
-        countdown.querySelector('.cd-hours').textContent = pad(hours);
-        countdown.querySelector('.cd-minutes').textContent = pad(minutes);
-        countdown.querySelector('.cd-seconds').textContent = pad(seconds);
-      });
-      if (bannerTimer) {
-        bannerTimer.innerHTML = pad(days) + '<span class="bf-offer-banner__unit">D</span> ' + pad(hours) + '<span class="bf-offer-banner__unit">H</span> ' + pad(minutes) + '<span class="bf-offer-banner__unit">M</span> ' + pad(seconds) + '<span class="bf-offer-banner__unit">S</span>';
-      }
-      if (hero) syncMotion();
-      setTimeout(updateCountdowns, 1000 - (Date.now() % 1000));
-    }
-    updateCountdowns();
-  })();
 </script>
 </body>
 </html>
