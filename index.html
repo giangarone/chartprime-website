@@ -13,7 +13,7 @@
   <meta content="summary_large_image" name="twitter:card">
   <link href="css/marketstream-checkout.css" rel="stylesheet">
   <script src="js/marketstream-checkout.js" defer></script>
-  <script src="js/homepage-hero.js" defer></script>
+  <link rel="preload" href="js/homepage-hero.js" as="script">
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <link href="css/normalize.css" rel="stylesheet" type="text/css">
   <link href="css/components.css" rel="stylesheet" type="text/css">
@@ -227,6 +227,7 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
         </div>
       </div>
     </section>
+    <script src="js/homepage-hero.js"></script>
     <svg hidden aria-hidden="true">
       <symbol id="marketstream-plan-level-bolt" viewBox="0 0 8 8">
         <path d="M5.45.5 1.1 4.55h2.55L2.65 7.5l4.25-4H4.4z"></path>
