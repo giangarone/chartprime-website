@@ -1262,10 +1262,23 @@ text-decoration: underline dotted #b3b3b3;
   position: relative;
   width: min(100%, 1200px);
 }
-/* Set the entrance offset before Webflow initializes. */
 @media (prefers-reduced-motion: no-preference) {
-  #marketstream :is(.marketstream-showcase__row, .marketstream-nasdaq) {
+  .has-marketstream-reveal #marketstream :is(.marketstream-showcase__row, .marketstream-nasdaq):not(.marketstream-revealed, :focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .marketstream-reveal-animated {
+    animation: marketstream-reveal 550ms ease-out;
+  }
+}
+@keyframes marketstream-reveal {
+  from {
+    opacity: 0;
     transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 .product-showcase__row {
