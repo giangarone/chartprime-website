@@ -3480,6 +3480,11 @@ head.appendChild(script);
   <div class="_w-popup-newsletter">
     <div class="popup-modal chargebee-form">
       <div class="_w-popup-content flex-vertical">
+        <button type="button" class="close-btn" aria-label="Close mailing list popup" data-close-newsletter>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </button>
         <h4 class="h2 popup-h2"><span class="gradient-span">Get on our mailing list for exclusive deals</span></h4>
         <div class="newsletter-form w-embed w-script">
           <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
@@ -3495,6 +3500,21 @@ head.appendChild(script);
     </div>
     <div data-w-id="2e4de8f4-5aba-231e-a0ed-b3202ea4dbdf" class="dim-blur"></div>
   </div>
+  <script>
+    (function () {
+      document.querySelectorAll('._w-popup-newsletter [data-close-newsletter]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var popup = button.closest('._w-popup-newsletter');
+          if (!popup) return;
+          popup.style.opacity = '0';
+          setTimeout(function () {
+            popup.style.display = 'none';
+            popup.style.opacity = '';
+          }, 500);
+        });
+      });
+    })();
+  </script>
   <div class="w-embed w-script">
     <script>
 document.querySelectorAll('#n-checkout, #subscription-checkout').forEach(checkout => {

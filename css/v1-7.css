@@ -6706,16 +6706,32 @@ img {
 }
 
 .close-btn {
+  z-index: 2;
+  color: #010916;
+  cursor: pointer;
   background-color: #fff;
+  border: 0;
   border-radius: 999px;
   justify-content: center;
   align-items: center;
   width: 34px;
   height: 34px;
+  padding: 0;
+  transition: transform .2s, background-color .2s;
   display: flex;
   position: absolute;
   top: 24px;
   right: 24px;
+}
+
+.close-btn:hover {
+  transform: scale(1.06);
+  background-color: #e9e9ef;
+}
+
+.close-btn svg {
+  pointer-events: none;
+  flex: none;
 }
 
 .chartprime-oscilator-lottie {
