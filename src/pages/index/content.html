@@ -185,6 +185,38 @@
     </section>
     <script>
 (() => {
+  const videos = document.querySelectorAll('.product-showcase video[data-src]');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncPlayback(video) {
+    video.autoplay = !motion.matches;
+    if (!video.hasAttribute('src')) return;
+    if (motion.matches) {
+      video.pause();
+    } else {
+      video.play().catch(() => {}); // Autoplay may be blocked by browser settings.
+    }
+  }
+  function loadVideo(video) {
+    video.autoplay = !motion.matches;
+    video.src = video.dataset.src;
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        loadVideo(target);
+      }
+    });
+    videos.forEach(video => observer.observe(video));
+  } else {
+    videos.forEach(loadVideo);
+  }
+  motion.addEventListener('change', () => videos.forEach(syncPlayback));
+})();
+    </script>
+    <script>
+(() => {
   const frameIntervalMs = 40;
   function mountShowcaseAuroras() {
     const canvases = document.querySelectorAll('.product-showcase__aurora > canvas');

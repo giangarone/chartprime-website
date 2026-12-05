@@ -1262,11 +1262,10 @@ text-decoration: underline dotted #b3b3b3;
   position: relative;
   width: min(100%, 1200px);
 }
-/* Set the entrance's starting appearance before Webflow initializes. */
+/* Set the entrance offset before Webflow initializes. */
 @media (prefers-reduced-motion: no-preference) {
   #marketstream :is(.marketstream-showcase__row, .marketstream-nasdaq) {
-    opacity: 0.72;
-    transform: translateY(24px);
+    transform: translateY(12px);
   }
 }
 .product-showcase__row {
