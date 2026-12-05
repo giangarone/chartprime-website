@@ -913,6 +913,7 @@ background: linear-gradient(115deg,
 .homepage-hero .main-hero-video {
   --cp-video-radius: clamp(14px, 2.5vw, 26px);
   width: 92%;
+  max-width: 62.5rem;
   margin: 0 auto;
 }
 .homepage-hero .n-hero-video-stroke {
