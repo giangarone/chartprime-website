@@ -757,14 +757,17 @@ background: linear-gradient(115deg,
 }
 
 /* == Homepage hero == */
-.homepage-hero {
-  --hero-inset: 95px;
-  --hero-gutter: 96px;
+.homepage-hero,
+.home-features {
   --aurora-background: var(--soft-black);
   --aurora-base: #6557ff;
   --aurora-highlight: #aa3fff;
   --aurora-amber: #fcaa4a;
   --aurora-vermilion: #f8522e;
+}
+.homepage-hero {
+  --hero-inset: 95px;
+  --hero-gutter: 96px;
   position: relative;
   isolation: isolate;
   padding-bottom: 58px;
@@ -772,14 +775,14 @@ background: linear-gradient(115deg,
   text-align: center;
   font-family: "Plus Jakarta Sans", sans-serif;
 }
-.homepage-hero .hero-aurora,
+.hero-aurora,
 .homepage-hero .hero-stars {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-.homepage-hero .hero-aurora {
+.hero-aurora {
   background:
     radial-gradient(ellipse at 50% 22%, var(--aurora-background), transparent 70%),
     linear-gradient(112deg,
@@ -789,17 +792,17 @@ background: linear-gradient(115deg,
       color-mix(in srgb, var(--aurora-vermilion) 12%, transparent));
   mask-image: linear-gradient(#000 78%, transparent);
 }
-.homepage-hero .hero-aurora canvas,
+.hero-aurora canvas,
 .homepage-hero .hero-stars {
   display: block;
   width: 100%;
   height: 100%;
 }
-.homepage-hero .hero-aurora canvas {
+.hero-aurora canvas {
   visibility: hidden;
   mix-blend-mode: lighten;
 }
-.homepage-hero .hero-aurora canvas.is-ready {
+.hero-aurora canvas.is-ready {
   visibility: visible;
 }
 .homepage-hero .hero-stars {
@@ -1481,6 +1484,26 @@ video.product-showcase__frame {
 .product-showcase__content > .w-embed::before,
 .product-showcase__content > .w-embed::after {
   display: none;
+}
+
+/* == Homepage feature showcase == */
+#marketstream:has(+ #home-features) {
+  padding-bottom: 0;
+}
+.home-features {
+  isolation: isolate;
+}
+.home-features::before {
+  content: none;
+}
+.home-features > .hero-aurora {
+  mask-image: linear-gradient(transparent, #000 12% 72%, transparent);
+}
+@media (max-width: 767px) {
+  .home-features > .hero-aurora {
+    inset: 0 0 auto;
+    height: min(110vw, 410px);
+  }
 }
 
 /* == MarketStream NASDAQ strip == */

@@ -364,5 +364,18 @@ window.cpAurora = (() => {
     return { resize, updateMotion };
   }
 
-  return { createRenderer, createScene, readColor, toLinear, STAR_COLOR };
+  function createBrandScene(canvas) {
+    return createScene(canvas, {
+      brandHero: true,
+      palette: [
+        ['uBackground', '--aurora-background', false],
+        ['uBase', '--aurora-base', true],
+        ['uHighlight', '--aurora-highlight', true],
+        ['uAmber', '--aurora-amber', true],
+        ['uVermilion', '--aurora-vermilion', true]
+      ]
+    });
+  }
+
+  return { createRenderer, createScene, createBrandScene, readColor, toLinear, STAR_COLOR };
 })();

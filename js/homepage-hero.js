@@ -257,16 +257,7 @@
   if (!hero) return;
 
   initHeroEntrance(hero);
-  window.cpAurora?.createScene(hero.querySelector('.hero-aurora canvas'), {
-    brandHero: true,
-    palette: [
-      ['uBackground', '--aurora-background', false],
-      ['uBase', '--aurora-base', true],
-      ['uHighlight', '--aurora-highlight', true],
-      ['uAmber', '--aurora-amber', true],
-      ['uVermilion', '--aurora-vermilion', true]
-    ]
-  });
+  window.cpAurora?.createBrandScene(hero.querySelector('.hero-aurora canvas'));
   initHeroStars(hero.querySelector('.hero-stars'));
   initHeroStats(hero.querySelector('.hero-stats'));
 
