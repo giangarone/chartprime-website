@@ -285,8 +285,8 @@ html {
 /* REVIEWS */
 .home-testimonials {
   --aurora-background: var(--soft-black);
-  --aurora-base: #e19a34;
-  --aurora-highlight: #ffe28a;
+  --aurora-base: #ee9f2e;
+  --aurora-highlight: #ffdf7b;
   isolation: isolate;
   background-color: var(--aurora-background);
 }
@@ -295,7 +295,7 @@ html {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(ellipse 68% 44% at 50% 38%, #8b591f45, transparent);
+  background: radial-gradient(ellipse 68% 44% at 50% 38%, #925d1e45, transparent);
   mask-image: linear-gradient(transparent, #000 23% 70%, transparent);
   opacity: 0.65;
 }
@@ -1552,7 +1552,6 @@ video.product-showcase__frame {
   content: none;
 }
 .home-features > .hero-aurora {
-  inset-block-start: 15%;
   mask-image: linear-gradient(transparent, #000 12% 72%, transparent);
 }
 
