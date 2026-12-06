@@ -809,7 +809,7 @@ background: linear-gradient(115deg,
 .homepage-hero .hero-stage {
   width: min(750px, calc(100% - var(--hero-gutter)));
   margin-inline: auto;
-  padding-block: var(--hero-inset) clamp(26px, 2.5vw, 40px);
+  padding-block: var(--hero-inset) clamp(22px, 2.2vw, 34px);
 }
 .homepage-hero .new-tag-frame {
   width: fit-content;
