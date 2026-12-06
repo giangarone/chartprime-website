@@ -283,6 +283,20 @@ html {
   100% { transform: scale(1.55) translateY(-5%) translateX(2%); opacity: 0.85; }
 }
 /* REVIEWS */
+.testimonial-rating {
+  margin: 0;
+  color: var(--70-grey);
+  font: 700 0.9375rem / 1.5 "Plus Jakarta Sans", sans-serif;
+  text-align: center;
+}
+.testimonial-rating-score {
+  color: var(--soft-white);
+  white-space: nowrap;
+}
+.testimonial-rating-star {
+  margin-inline-start: 0.2em;
+  color: #ffaa18;
+}
 .review-div-line {
   background: hsl(0, 0%, 12%);
   margin: 24px 0;
