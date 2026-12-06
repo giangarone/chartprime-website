@@ -121,6 +121,61 @@
     syncPlayback();
   }
 
+  function initHeroEntrance(hero) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches || !('IntersectionObserver' in window) || !('animate' in Element.prototype)) return;
+
+    const elements = [...hero.querySelectorAll('.hero-stage > *, .main-hero-video')];
+    const animations = new WeakMap();
+    const pending = 'data-hero-entrance-pending';
+    const bottomInset = Math.min(100, window.innerHeight * 0.12);
+
+    function showImmediately(element) {
+      observer.unobserve(element);
+      element.removeAttribute(pending);
+      animations.get(element)?.cancel();
+      animations.delete(element);
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      let stageIndex = 0;
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting || !target.hasAttribute(pending)) continue;
+        if (motion.matches || document.hidden) {
+          showImmediately(target);
+          continue;
+        }
+
+        observer.unobserve(target);
+        const isVideo = target.classList.contains('main-hero-video');
+        const animation = target.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: isVideo ? 900 : 720,
+          delay: isVideo ? 0 : Math.min(stageIndex++ * 75, 225),
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          fill: 'backwards',
+        });
+        target.removeAttribute(pending);
+        animations.set(target, animation);
+      }
+    }, { threshold: 0, rootMargin: `0px 0px -${bottomInset}px 0px` });
+
+    for (const element of elements) {
+      if (element.getBoundingClientRect().bottom <= 0) continue;
+      element.setAttribute(pending, '');
+      observer.observe(element);
+    }
+
+    hero.addEventListener('focusin', ({ target }) => {
+      const element = elements.find(element => element.contains(target));
+      if (element) showImmediately(element);
+    });
+    motion.addEventListener('change', () => {
+      if (!motion.matches) return;
+      observer.disconnect();
+      elements.forEach(showImmediately);
+    });
+  }
+
   function initHeroStats(group) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     if (motion.matches || !('IntersectionObserver' in window)) return;
@@ -201,6 +256,7 @@
   const hero = document.querySelector('.homepage-hero');
   if (!hero) return;
 
+  initHeroEntrance(hero);
   window.cpAurora?.createScene(hero.querySelector('.hero-aurora canvas'), {
     brandHero: true,
     palette: [

@@ -930,6 +930,9 @@ background: linear-gradient(115deg,
   border-radius: calc(var(--cp-video-radius) - 1px);
 }
 @media (prefers-reduced-motion: no-preference) {
+  .homepage-hero [data-hero-entrance-pending] {
+    opacity: 0;
+  }
   .homepage-hero .rotating-tag-stroke::before {
     animation: cp-video-border-orbit 8s linear infinite;
   }
