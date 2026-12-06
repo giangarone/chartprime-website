@@ -937,7 +937,6 @@ background: linear-gradient(115deg,
     animation: cp-video-border-orbit 8s linear infinite;
   }
   .homepage-hero .n-hero-video-stroke::before {
-    --cp-video-highlight: #bfc5cf;
     content: '';
     position: absolute;
     z-index: -1;
@@ -947,13 +946,13 @@ background: linear-gradient(115deg,
     background: conic-gradient(
       from -45deg,
       transparent 0deg,
-      color-mix(in srgb, var(--cp-video-highlight) 26%, transparent) 32deg,
-      color-mix(in srgb, var(--cp-video-highlight) 70%, transparent) 59deg,
-      var(--cp-video-highlight) 73deg,
+      color-mix(in srgb, var(--aurora-base) 26%, transparent) 32deg,
+      color-mix(in srgb, var(--aurora-base) 70%, transparent) 59deg,
+      var(--aurora-highlight) 73deg,
       transparent 77deg 180deg,
-      color-mix(in srgb, var(--cp-video-highlight) 16%, transparent) 212deg,
-      color-mix(in srgb, var(--cp-video-highlight) 60%, transparent) 239deg,
-      color-mix(in srgb, var(--cp-video-highlight) 90%, transparent) 253deg,
+      color-mix(in srgb, var(--aurora-vermilion) 16%, transparent) 212deg,
+      color-mix(in srgb, var(--aurora-vermilion) 60%, transparent) 239deg,
+      color-mix(in srgb, var(--aurora-amber) 90%, transparent) 253deg,
       transparent 257deg 360deg
     );
     pointer-events: none;
