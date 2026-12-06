@@ -1270,7 +1270,7 @@ text-decoration: underline dotted #b3b3b3;
   width: min(100%, 1200px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .has-marketstream-reveal #marketstream :is(.marketstream-showcase__row, .marketstream-nasdaq):not(.marketstream-revealed, :focus-within) {
+  .has-marketstream-reveal :is(#marketstream .marketstream-showcase__row, .marketstream-nasdaq):not(.marketstream-revealed, :focus-within) {
     opacity: 0;
     pointer-events: none;
   }
@@ -1492,6 +1492,7 @@ video.product-showcase__frame {
   isolation: isolate;
   overflow: clip;
   padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 64px);
+  color: var(--soft-white);
   font-family: "Plus Jakarta Sans", sans-serif;
   scroll-margin-top: 72px;
 }

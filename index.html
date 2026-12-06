@@ -338,32 +338,6 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
       </div>
       <div class="w-embed">
       </div>
-      <div class="w-embed">
-        <section id="marketstream-nasdaq" class="marketstream-nasdaq" aria-labelledby="marketstream-nasdaq-title">
-          <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
-          <div class="marketstream-nasdaq__layout">
-            <div>
-              <div class="marketstream-nasdaq__logos">
-                <img class="marketstream-nasdaq__logo" src="https://cdn.prod.website-files.com/6259f5372f141a3c0a7a6041/6b021fef233b59eaa1ff5b58_marketstream-nasdaq-wordmark.svg" width="155" height="44" loading="lazy" decoding="async" alt="">
-                <img class="marketstream-nasdaq__logo marketstream-nasdaq__logo--cme" src="https://cdn.prod.website-files.com/6259f5372f141a3c0a7a6041/6b0234c41a95b5b6a9b587cb_CME_Group_Logo.svg" width="279" height="42" loading="lazy" decoding="async" alt="">
-              </div>
-              <h2 id="marketstream-nasdaq-title" class="section-heading">Live market data for stocks and futures</h2>
-              <p class="section-subheading">Our Nasdaq and CME Group licenses bring real-time stock and futures data into the same MarketStream workspace where you chart and trade.</p>
-              <dl class="marketstream-nasdaq__details">
-                <div>
-                  <dt>Nasdaq stock data</dt>
-                  <dd>Track stock prices and trading activity throughout the session.</dd>
-                </div>
-                <div>
-                  <dt>CME futures data</dt>
-                  <dd>Follow futures prices and monitor liquidity as it changes.</dd>
-                </div>
-              </dl>
-            </div>
-            <img class="marketstream-nasdaq__photo" src="https://cdn.prod.website-files.com/6259f5372f141a3c0a7a6041/6b021ff043a49ff72d9f92ef_marketstream-team-nasdaq.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Four MarketStream team members standing behind the Nasdaq desk">
-          </div>
-        </section>
-      </div>
     </section>
     <script>
 (() => {
@@ -489,7 +463,7 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
       updateMotion();
     });
   }
-  mountShowcaseAuroras();
+  document.addEventListener('DOMContentLoaded', mountShowcaseAuroras, { once: true });
 })();
 (() => {
   const frames = document.querySelectorAll('#marketstream iframe[data-marketstream-scene]');
@@ -3131,6 +3105,32 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
         </div>
       </div>
     </section>
+    <div class="w-embed">
+      <section id="marketstream-nasdaq" class="marketstream-nasdaq" aria-labelledby="marketstream-nasdaq-title">
+        <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
+        <div class="marketstream-nasdaq__layout">
+          <div>
+            <div class="marketstream-nasdaq__logos">
+              <img class="marketstream-nasdaq__logo" src="https://cdn.prod.website-files.com/6259f5372f141a3c0a7a6041/6b021fef233b59eaa1ff5b58_marketstream-nasdaq-wordmark.svg" width="155" height="44" loading="lazy" decoding="async" alt="">
+              <img class="marketstream-nasdaq__logo marketstream-nasdaq__logo--cme" src="https://cdn.prod.website-files.com/6259f5372f141a3c0a7a6041/6b0234c41a95b5b6a9b587cb_CME_Group_Logo.svg" width="279" height="42" loading="lazy" decoding="async" alt="">
+            </div>
+            <h2 id="marketstream-nasdaq-title" class="section-heading">Live market data for stocks and futures</h2>
+            <p class="section-subheading">Our Nasdaq and CME Group licenses bring real-time stock and futures data into the same MarketStream workspace where you chart and trade.</p>
+            <dl class="marketstream-nasdaq__details">
+              <div>
+                <dt>Nasdaq stock data</dt>
+                <dd>Track stock prices and trading activity throughout the session.</dd>
+              </div>
+              <div>
+                <dt>CME futures data</dt>
+                <dd>Follow futures prices and monitor liquidity as it changes.</dd>
+              </div>
+            </dl>
+          </div>
+          <img class="marketstream-nasdaq__photo" src="https://cdn.prod.website-files.com/6259f5372f141a3c0a7a6041/6b021ff043a49ff72d9f92ef_marketstream-team-nasdaq.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Four MarketStream team members standing behind the Nasdaq desk">
+        </div>
+      </section>
+    </div>
     <section class="new-section section-grid section-border-top">
       <div class="faq-section">
         <div class="div-block-405">

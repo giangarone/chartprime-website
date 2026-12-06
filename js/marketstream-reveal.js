@@ -22,7 +22,7 @@
 
   document.documentElement.classList.add('has-marketstream-reveal');
   document.addEventListener('DOMContentLoaded', () => {
-    const rows = document.querySelectorAll('#marketstream :is(.marketstream-showcase__row, .marketstream-nasdaq)');
+    const rows = document.querySelectorAll('#marketstream .marketstream-showcase__row, .marketstream-nasdaq');
     for (const row of rows) {
       row.addEventListener('focusin', () => reveal(row, false), { once: true });
       observer.observe(row);
