@@ -1380,16 +1380,22 @@ text-decoration: underline dotted #b3b3b3;
 }
 .product-showcase__copy h2 {
   margin: 0 0 16px;
+}
+.product-showcase__copy h2,
+.showcase-heading {
+  color: var(--soft-white);
   font: 700 clamp(30px, 3.35vw, 46px) / 1.12 "Plus Jakarta Sans", sans-serif;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
-.product-showcase__copy p {
+.product-showcase__copy p,
+.showcase-subheading:is(.section-subheading, .small-section-subheading) {
   color: var(--70-grey);
-  font-size: clamp(15px, 1.4vw, 17px);
-  font-weight: 500;
-  line-height: 1.7;
+  font: 500 clamp(15px, 1.4vw, 17px) / 1.7 "Plus Jakarta Sans", sans-serif;
   text-wrap: pretty;
+}
+.section-header > h2.showcase-heading {
+  margin: 0;
 }
 .product-showcase__details {
   display: grid;
