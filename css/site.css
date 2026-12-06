@@ -819,7 +819,7 @@ background: linear-gradient(115deg,
   --aurora-vermilion: #f8522e;
 }
 .homepage-hero {
-  --hero-inset: 95px;
+  --hero-inset: 79px;
   --hero-gutter: 96px;
   position: relative;
   isolation: isolate;
@@ -1040,7 +1040,7 @@ background: linear-gradient(115deg,
 }
 @media (min-width: 1600px) {
   .homepage-hero {
-    --hero-inset: 98px;
+    --hero-inset: 82px;
     padding-bottom: 95px;
   }
   .homepage-hero .new-hero-subheading {
@@ -1059,7 +1059,7 @@ background: linear-gradient(115deg,
 }
 @media (max-width: 850px) {
   .homepage-hero {
-    --hero-inset: 72px;
+    --hero-inset: 56px;
     padding-bottom: 72px;
   }
   .homepage-hero .main-hero-video {
@@ -1068,7 +1068,7 @@ background: linear-gradient(115deg,
 }
 @media (max-width: 640px) {
   .homepage-hero {
-    --hero-inset: 59px;
+    --hero-inset: 43px;
     --hero-gutter: 40px;
     padding-bottom: 40px;
   }
