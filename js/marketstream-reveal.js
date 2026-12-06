@@ -7,9 +7,11 @@
     for (const { target, isIntersecting, intersectionRatio, boundingClientRect, rootBounds } of entries) {
       if (!isIntersecting) continue;
       const crossedThreshold = intersectionRatio >= threshold;
-      // Show tall rows without animation if the viewport can never fit 40% of them.
+      // Reveal tall sections on their first intersection if 40% will not fit.
       const viewportTooShort = rootBounds && rootBounds.height < boundingClientRect.height * threshold;
-      if (crossedThreshold || viewportTooShort) reveal(target, crossedThreshold);
+      if (crossedThreshold || viewportTooShort) {
+        reveal(target, crossedThreshold || target.classList.contains('homepage-section-reveal'));
+      }
     }
   }, { threshold: [0, threshold] });
 
@@ -22,7 +24,7 @@
 
   document.documentElement.classList.add('has-marketstream-reveal');
   document.addEventListener('DOMContentLoaded', () => {
-    const rows = document.querySelectorAll('#marketstream .marketstream-showcase__row, .marketstream-nasdaq');
+    const rows = document.querySelectorAll('#marketstream .marketstream-showcase__row, .marketstream-nasdaq, .homepage-section-reveal');
     for (const row of rows) {
       row.addEventListener('focusin', () => reveal(row, false), { once: true });
       observer.observe(row);

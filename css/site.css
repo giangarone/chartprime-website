@@ -1273,7 +1273,7 @@ text-decoration: underline dotted #b3b3b3;
   width: min(100%, 1200px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .has-marketstream-reveal :is(#marketstream .marketstream-showcase__row, .marketstream-nasdaq):not(.marketstream-revealed, :focus-within) {
+  .has-marketstream-reveal :is(#marketstream .marketstream-showcase__row, .marketstream-nasdaq, .homepage-section-reveal):not(.marketstream-revealed, :focus-within) {
     opacity: 0;
     pointer-events: none;
   }
