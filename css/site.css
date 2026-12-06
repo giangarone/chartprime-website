@@ -972,6 +972,11 @@ background: linear-gradient(115deg,
     font-size: 16px;
   }
 }
+@media (min-width: 1101px) {
+  .homepage-hero .main-hero-video {
+    max-width: 59rem;
+  }
+}
 @media (max-width: 1100px) {
   .homepage-hero {
     --hero-gutter: 64px;
