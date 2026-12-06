@@ -1497,13 +1497,8 @@ video.product-showcase__frame {
   content: none;
 }
 .home-features > .hero-aurora {
+  inset-block-start: 15%;
   mask-image: linear-gradient(transparent, #000 12% 72%, transparent);
-}
-@media (max-width: 767px) {
-  .home-features > .hero-aurora {
-    inset: 0 0 auto;
-    height: min(110vw, 410px);
-  }
 }
 
 /* == MarketStream NASDAQ strip == */
