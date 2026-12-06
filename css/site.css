@@ -305,7 +305,7 @@ html {
   pointer-events: none;
   background: radial-gradient(ellipse 68% 44% at 50% 38%, #925d1e45, transparent);
   mask-image: linear-gradient(transparent, #000 23% 70%, transparent);
-  opacity: 0.65;
+  opacity: 1;
 }
 .home-testimonials__aurora > canvas {
   display: block;
