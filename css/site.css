@@ -756,8 +756,10 @@ background: linear-gradient(115deg,
   content: none;
 }
 
-/* == Homepage sky == */
-.homepage-sky {
+/* == Homepage hero == */
+.homepage-hero {
+  --hero-inset: 95px;
+  --hero-gutter: 96px;
   --aurora-background: var(--soft-black);
   --aurora-base: #6557ff;
   --aurora-highlight: #aa3fff;
@@ -765,16 +767,19 @@ background: linear-gradient(115deg,
   --aurora-vermilion: #f8522e;
   position: relative;
   isolation: isolate;
+  padding-bottom: 58px;
   background-color: var(--aurora-background);
+  text-align: center;
+  font-family: "Plus Jakarta Sans", sans-serif;
 }
-.homepage-sky .hero-aurora,
-.homepage-sky .hero-stars {
+.homepage-hero .hero-aurora,
+.homepage-hero .hero-stars {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-.homepage-sky .hero-aurora {
+.homepage-hero .hero-aurora {
   background:
     radial-gradient(ellipse at 50% 22%, var(--aurora-background), transparent 70%),
     linear-gradient(112deg,
@@ -784,31 +789,22 @@ background: linear-gradient(115deg,
       color-mix(in srgb, var(--aurora-vermilion) 12%, transparent));
   mask-image: linear-gradient(#000 78%, transparent);
 }
-.homepage-sky .hero-aurora canvas,
-.homepage-sky .hero-stars {
+.homepage-hero .hero-aurora canvas,
+.homepage-hero .hero-stars {
   display: block;
   width: 100%;
   height: 100%;
 }
-.homepage-sky .hero-aurora canvas {
+.homepage-hero .hero-aurora canvas {
   visibility: hidden;
   mix-blend-mode: lighten;
 }
-.homepage-sky .hero-aurora canvas.is-ready {
+.homepage-hero .hero-aurora canvas.is-ready {
   visibility: visible;
 }
-.homepage-sky .hero-stars {
+.homepage-hero .hero-stars {
   image-rendering: pixelated;
   mask-image: linear-gradient(#000 62%, transparent);
-}
-
-/* == Homepage hero == */
-.homepage-hero {
-  --hero-inset: 95px;
-  --hero-gutter: 96px;
-  padding-bottom: 58px;
-  text-align: center;
-  font-family: "Plus Jakarta Sans", sans-serif;
 }
 .homepage-hero .hero-stage {
   width: min(750px, calc(100% - var(--hero-gutter)));

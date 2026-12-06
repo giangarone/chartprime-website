@@ -253,29 +253,21 @@
     observer.observe(group);
   }
 
-  function initHomepageSky(section) {
-    window.cpAurora?.createScene(section.querySelector('.hero-aurora canvas'), {
-      brandHero: true,
-      palette: [
-        ['uBackground', '--aurora-background', false],
-        ['uBase', '--aurora-base', true],
-        ['uHighlight', '--aurora-highlight', true],
-        ['uAmber', '--aurora-amber', true],
-        ['uVermilion', '--aurora-vermilion', true]
-      ]
-    });
-    initHeroStars(section.querySelector('.hero-stars'));
-  }
-
   const hero = document.querySelector('.homepage-hero');
   if (!hero) return;
 
   initHeroEntrance(hero);
-  initHomepageSky(hero);
-  document.addEventListener('DOMContentLoaded', () => {
-    const finalSection = document.querySelector('#home-last-section.homepage-sky');
-    if (finalSection) initHomepageSky(finalSection);
-  }, { once: true });
+  window.cpAurora?.createScene(hero.querySelector('.hero-aurora canvas'), {
+    brandHero: true,
+    palette: [
+      ['uBackground', '--aurora-background', false],
+      ['uBase', '--aurora-base', true],
+      ['uHighlight', '--aurora-highlight', true],
+      ['uAmber', '--aurora-amber', true],
+      ['uVermilion', '--aurora-vermilion', true]
+    ]
+  });
+  initHeroStars(hero.querySelector('.hero-stars'));
   initHeroStats(hero.querySelector('.hero-stats'));
 
   const videoFrame = hero.querySelector('.n-hero-video-stroke');
