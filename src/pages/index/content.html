@@ -2175,19 +2175,18 @@ window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora 
         </div>
         <div class="w-embed">
           <div class="cp-inner">
-            <div class="cp-tabs" id="cpTabs">
-              <button class="cp-tab active" data-cp-tab="0" type="button">
-                Market Dynamics
-                <div class="cp-tab-bar"></div>
-              </button>
-              <button class="cp-tab" data-cp-tab="1" type="button">
-                Market Oracle
-                <div class="cp-tab-bar"></div>
-              </button>
-              <button class="cp-tab" data-cp-tab="2" type="button">
-                Prime Oscillators
-                <div class="cp-tab-bar"></div>
-              </button>
+            <div class="cp-tab-menu">
+              <div class="ms-nn-tab-menu" id="cpTabs" role="tablist" aria-label="Flagship indicators">
+                <button class="ms-nn-tab-link ms-is-active" data-cp-tab="0" type="button" role="tab" aria-selected="true" aria-controls="panel0">
+                  <div class="ms-text-block-72">Market Dynamics</div>
+                </button>
+                <button class="ms-nn-tab-link" data-cp-tab="1" type="button" role="tab" aria-selected="false" aria-controls="panel1">
+                  <div class="ms-text-block-72">Market Oracle</div>
+                </button>
+                <button class="ms-nn-tab-link" data-cp-tab="2" type="button" role="tab" aria-selected="false" aria-controls="panel2">
+                  <div class="ms-text-block-72">Prime Oscillators</div>
+                </button>
+              </div>
             </div>
             <!--  MARKET DYNAMICS  -->
             <div class="cp-panel active" id="panel0">
@@ -2389,7 +2388,7 @@ window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora 
   const AUTO_INTERVAL = 4000;
   const slideCounts = [3, 2, 2];
   const state = slideCounts.map(() => ({ index: 0, timer: null, stopped: false, hovered: false, visible: false }));
-  const tabs = document.querySelectorAll('.cp-tab');
+  const tabs = document.querySelectorAll('#cpTabs [data-cp-tab]');
   const panels = document.querySelectorAll('.cp-panel');
 
   function render(p) {
@@ -2408,7 +2407,11 @@ window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora 
     render(p);
   }
   function switchTab(index) {
-    tabs.forEach((tab, i) => tab.classList.toggle('active', i === index));
+    tabs.forEach((tab, i) => {
+      const isActive = i === index;
+      tab.classList.toggle('ms-is-active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+    });
     panels.forEach((panel, i) => panel.classList.toggle('active', i === index));
   }
   // Auto-advance pauses on hover or off-screen; user input stops it for good.
@@ -2593,48 +2596,6 @@ window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora 
         <a href="#register" class="n-cta-btn w-inline-block">
           <div class="btn-text black">Get ChartPrime</div><img loading="lazy" src="images/arrow-right.svg" alt="" class="cta-btn-arrow">
         </a>
-      </div>
-      <div class="bf-card">
-        <div class="bf-card-content">
-          <div class="div-block-342"><img loading="lazy" src="images/prime-automation-presets.png" alt="" sizes="(max-width: 2695px) 100vw, 2695px" srcset="images/prime-automation-presets-p-500.png 500w, images/prime-automation-presets-p-800.png 800w, images/prime-automation-presets-p-1080.png 1080w, images/prime-automation-presets-p-1600.png 1600w, images/prime-automation-presets-p-2000.png 2000w, images/prime-automation-presets-p-2600.png 2600w, images/prime-automation-presets.png 2695w" class="bf-image"></div>
-          <div class="div-block-336">
-            <div class="div-block-339">
-              <div class="text-block-56">Prime Automation</div>
-              <div class="div-block-338"><img loading="lazy" src="images/prime-automation-icon.svg" alt="" class="image-74">
-                <div class="text-block-58">Lifetime Access</div>
-              </div>
-            </div>
-            <div class="bf-card-description">Choose from dozens of proven strategies or create your own, and let the system trade for you while you track results in real time.</div>
-            <div class="div-block-337">
-              <div class="bf-plan-item-head-copy"><img loading="lazy" src="images/check-circle-rainbow.svg" alt="" class="bf-circle-check">
-                <div class="bf-plan-item-title-copy">24/7 automated trading</div>
-              </div>
-              <div class="bf-plan-item-head-copy"><img loading="lazy" src="images/check-circle-rainbow.svg" alt="" class="bf-circle-check">
-                <div class="bf-plan-item-title-copy">Use ChartPrime signals</div>
-              </div>
-              <div class="bf-plan-item-head-copy"><img loading="lazy" src="images/check-circle-rainbow.svg" alt="" class="bf-circle-check">
-                <div class="bf-plan-item-title-copy">One-click bot activation</div>
-              </div>
-            </div>
-            <div class="_w-left-aligned-button tm-30px tm-mobile_10vw bf">
-              <div class="_w-button">
-                <a href="#" class="button button_v2 bf w-inline-block">
-                  <div class="text-block-59">Get Black Friday Bundle</div>
-                </a>
-                <div class="button_inactive">
-                  <div class="button-glow"></div>
-                  <div class="dim-glow"></div>
-                </div>
-                <div class="button-gradient"></div>
-                <div class="button_hover">
-                  <div class="button-glow_active"></div>
-                  <div class="dim-glow_active"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="card-blur_v2"></div>
       </div>
     </div>
   </div>

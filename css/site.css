@@ -1674,6 +1674,29 @@ video.product-showcase__frame {
   overflow:hidden;
 }
 /* TABS */
+/* Flagship tab menu reuses the checkout pill tabs (ms-nn-tab-menu). */
+.cp-tab-menu{
+  display:flex;
+  justify-content:center;
+  margin:0 auto 24px;
+}
+.cp-tab-menu .ms-nn-tab-link{
+  border:0;
+  background-color:transparent;
+  cursor:pointer;
+  font-size:13px;
+  line-height:1.4;
+}
+.cp-tab-menu .ms-nn-tab-link:hover{
+  background-color:#1a1a1a;
+}
+.cp-tab-menu .ms-nn-tab-link.ms-is-active{
+  background-color:#fff;
+}
+.cp-tab-menu .ms-nn-tab-link:focus-visible{
+  outline:2px solid var(--soft-white, #fff);
+  outline-offset:2px;
+}
 .cp-tabs{
   display:flex;
   gap:3px;
@@ -1913,6 +1936,13 @@ video.product-showcase__frame {
 }
 /* MOBILE */
 @media(max-width:768px){
+  .cp-tab-menu{
+    margin-bottom:20px;
+  }
+  .cp-tab-menu .ms-nn-tab-link{
+    padding:6px 10px;
+    font-size:12px;
+  }
   .cp-tabs{
     width:100%;
     gap:2px;
@@ -1947,6 +1977,14 @@ video.product-showcase__frame {
   }
 }
 @media(max-width:420px){
+  .cp-tab-menu .ms-nn-tab-menu{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .cp-tab-menu .ms-nn-tab-link{
+    padding:6px 8px;
+    font-size:11px;
+  }
   .cp-tab{
     padding:8px 0;
     font-size:10px;
