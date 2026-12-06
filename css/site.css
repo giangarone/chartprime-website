@@ -13,7 +13,7 @@
 }
 
 /* == Pre-Webflow reveal guard (prevents flash of hidden content) == */
-html.w-mod-js:not(.w-mod-ix3) :is(#home-panel > .new-section-content, .faq-item .faq-answer-div, .faq-item .faq-chevron) {visibility: hidden !important;}
+html.w-mod-js:not(.w-mod-ix3) :is(#home-panel:not(.homepage-section-reveal) > .new-section-content, .faq-item .faq-answer-div, .faq-item .faq-chevron) {visibility: hidden !important;}
 
 /* == Glow elements: GPU compositing hints == */
 .dim-glow {
@@ -1334,22 +1334,18 @@ text-decoration: underline dotted #b3b3b3;
   width: min(100%, 1200px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .has-marketstream-reveal :is(#marketstream .marketstream-showcase__row, .marketstream-nasdaq, .homepage-section-reveal):not(.marketstream-revealed, :focus-within) {
-    opacity: 0;
-    pointer-events: none;
-  }
   .marketstream-reveal-animated {
-    animation: marketstream-reveal 550ms ease-out;
+    animation: marketstream-reveal 650ms ease-out;
   }
 }
 @keyframes marketstream-reveal {
   from {
-    opacity: 0;
-    transform: translateY(12px);
+    opacity: 0.55;
+    translate: 0 24px;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
   }
 }
 .product-showcase__row {
