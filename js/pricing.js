@@ -1,5 +1,5 @@
 (() => {
-  // Aurora shaders from the MarketStream pricing section.
+  // Aurora shaders for the pricing section.
   const VERTEX_SHADER = `
 attribute vec2 aPos;
 varying vec2 vUv;
@@ -214,18 +214,18 @@ void main() {
   }
 
   const checkout = document.getElementById('n-checkout');
-  const [monthlyTab, yearlyTab] = checkout.querySelectorAll('.ms-nn-tab-link');
-  const monthly = checkout.querySelector('.ms-n-monthly-plans');
-  const yearly = checkout.querySelector('.ms-n-yearly-plans');
-  const aurora = checkout.querySelector('.ms-checkout-aurora');
+  const [monthlyTab, yearlyTab] = checkout.querySelectorAll('.pricing-tab');
+  const monthly = checkout.querySelector('.pricing-plans--monthly');
+  const yearly = checkout.querySelector('.pricing-plans--yearly');
+  const aurora = checkout.querySelector('.pricing-aurora');
 
   function switchPlans(showMonthly) {
     monthly.style.display = showMonthly ? 'flex' : 'none';
     yearly.style.display = showMonthly ? 'none' : 'flex';
     const activePlans = showMonthly ? monthly : yearly;
     if (aurora.parentElement !== activePlans) activePlans.prepend(aurora);
-    monthlyTab.classList.toggle('ms-is-active', showMonthly);
-    yearlyTab.classList.toggle('ms-is-active', !showMonthly);
+    monthlyTab.classList.toggle('is-selected', showMonthly);
+    yearlyTab.classList.toggle('is-selected', !showMonthly);
   }
 
   monthlyTab.addEventListener('click', event => {

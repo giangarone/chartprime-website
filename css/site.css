@@ -981,17 +981,28 @@ background: linear-gradient(115deg,
   margin: 0 auto;
 }
 .homepage-hero .n-hero-video-stroke {
+  --cp-video-border-width: 1.5px;
   position: relative;
   isolation: isolate;
   width: 100%;
-  padding: 1px;
+  padding: var(--cp-video-border-width);
   border-radius: var(--cp-video-radius);
-  background: #ffffff1a;
+  background: #2b2b2b;
 }
 .homepage-hero .n-hero-video-wrapper {
   width: 100%;
   max-width: none;
-  border-radius: calc(var(--cp-video-radius) - 1px);
+  border-radius: calc(var(--cp-video-radius) - var(--cp-video-border-width));
+}
+@property --cp-home-video-border-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: -45deg;
+}
+@keyframes cp-home-video-border-orbit {
+  to {
+    --cp-home-video-border-angle: 315deg;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .homepage-hero [data-hero-entrance-pending] {
@@ -1004,23 +1015,32 @@ background: linear-gradient(115deg,
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 50% auto auto 50%;
-    width: 120%;
-    aspect-ratio: 1;
-    background: conic-gradient(
-      from -45deg,
-      transparent 0deg,
-      color-mix(in srgb, var(--aurora-base) 26%, transparent) 32deg,
-      color-mix(in srgb, var(--aurora-base) 70%, transparent) 59deg,
-      var(--aurora-highlight) 73deg,
-      transparent 77deg 180deg,
-      color-mix(in srgb, var(--aurora-vermilion) 16%, transparent) 212deg,
-      color-mix(in srgb, var(--aurora-vermilion) 60%, transparent) 239deg,
-      color-mix(in srgb, var(--aurora-amber) 90%, transparent) 253deg,
-      transparent 257deg 360deg
-    );
+    inset: 0;
+    padding: inherit;
+    border-radius: inherit;
     pointer-events: none;
-    animation: cp-video-border-orbit 10s linear infinite paused;
+    background: linear-gradient(90deg,
+      var(--aurora-highlight) 20%,
+      var(--aurora-amber) 78%,
+      color-mix(in srgb, var(--aurora-amber), var(--aurora-vermilion))
+    );
+    /* Reveal the fixed colors only where the rotating highlight crosses the frame. */
+    mask:
+      conic-gradient(
+        from var(--cp-home-video-border-angle, -45deg),
+        transparent 0deg,
+        #0006 32deg,
+        #000c 59deg,
+        #000 73deg,
+        transparent 77deg 180deg,
+        #0005 212deg,
+        #000b 239deg,
+        #000e 253deg,
+        transparent 257deg 360deg
+      ) intersect,
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    animation: cp-home-video-border-orbit 10s linear infinite paused;
   }
   .homepage-hero .n-hero-video-stroke.cp-video-border-active::before {
     animation-play-state: running;
@@ -1262,10 +1282,6 @@ text-decoration: underline dotted #b3b3b3;
   object-position: left center;
 }
 
-#subscription-checkout .bf-plan-logo-marketstream {
-  width: 132px;
-}
-
 #subscription-checkout .subscription-plan-tags {
   display: flex;
   flex: none;
@@ -1334,13 +1350,31 @@ text-decoration: underline dotted #b3b3b3;
   width: min(100%, 1200px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .marketstream-reveal-animated {
-    animation: marketstream-reveal 650ms ease-out;
+  /* Hold the reveal targets in the animation's start state until the observer
+   * fires at the configured threshold, so visible content never jumps. */
+  html.reveal-ready :is(
+    #product-showcase .reveal-row > :is(.product-showcase__copy, .product-showcase__demo),
+    .market-data > .market-data__layout,
+    .homepage-section-reveal > .new-section-content
+  ) {
+    opacity: 0;
+    translate: 0 24px;
+  }
+  html.reveal-ready :is(
+    #product-showcase .reveal-row > :is(.product-showcase__copy, .product-showcase__demo),
+    .market-data > .market-data__layout,
+    .homepage-section-reveal > .new-section-content
+  ).reveal-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .reveal-animated {
+    animation: reveal-in 650ms ease-out both;
   }
 }
-@keyframes marketstream-reveal {
+@keyframes reveal-in {
   from {
-    opacity: 0.55;
+    opacity: 0;
     translate: 0 24px;
   }
   to {
@@ -1359,17 +1393,13 @@ text-decoration: underline dotted #b3b3b3;
   padding-block: clamp(60px, 6.5vw, 96px);
 }
 /* Each showcase carries one brand color, with a lighter curtain highlight. */
-.product-showcase__row[aria-labelledby="marketstream-ai"] {
+.product-showcase__row[aria-labelledby="ai-title"] {
   --aurora-base: #aa3fff;
   --aurora-highlight: #c479ff;
 }
-.product-showcase__row[aria-labelledby="marketstream-liquidity"] {
+.product-showcase__row[aria-labelledby="liquidity-title"] {
   --aurora-base: #fcaa4a;
   --aurora-highlight: #fdc480;
-}
-.product-showcase__row[aria-labelledby="marketstream-editor"] {
-  --aurora-base: #f8522e;
-  --aurora-highlight: #fa866d;
 }
 .product-showcase__row[aria-labelledby="prime-automation-connect"] {
   --aurora-base: #d97757;
@@ -1533,14 +1563,14 @@ video.product-showcase__frame {
   }
 }
 /* Webflow adds a wrapper around each Code Embed. */
-#marketstream > .w-embed {
+#product-showcase > .w-embed {
   display: none;
 }
 /* Keep the final embed full width inside the padded showcase. */
-#marketstream:has(> .w-embed > .marketstream-nasdaq) {
+#product-showcase:has(> .w-embed > .market-data) {
   padding-bottom: 0;
 }
-#marketstream > .w-embed:has(> .marketstream-nasdaq) {
+#product-showcase > .w-embed:has(> .market-data) {
   display: block;
   align-self: stretch;
   margin-block-start: var(--showcase-padding-block);
@@ -1552,7 +1582,7 @@ video.product-showcase__frame {
 }
 
 /* == Homepage feature showcase == */
-#marketstream:has(+ #home-features) {
+#product-showcase:has(+ #home-features) {
   padding-bottom: 0;
 }
 .home-features {
@@ -1566,8 +1596,8 @@ video.product-showcase__frame {
   mask-image: linear-gradient(transparent, #000 12% 72%, transparent);
 }
 
-/* == MarketStream NASDAQ strip == */
-.marketstream-nasdaq {
+/* == Live market data strip == */
+.market-data {
   --aurora-background: #080808;
   --aurora-base: #2c2db1;
   --aurora-highlight: #7078f5;
@@ -1579,16 +1609,16 @@ video.product-showcase__frame {
   font-family: "Plus Jakarta Sans", sans-serif;
   scroll-margin-top: 72px;
 }
-.marketstream-nasdaq > .product-showcase__aurora {
+.market-data > .product-showcase__aurora {
   inset: 0 -3% 0 13%;
   background: radial-gradient(ellipse 55% 46% at 67% 34%, color-mix(in srgb, var(--aurora-base) 42%, transparent), transparent 76%);
   opacity: 1;
 }
-.marketstream-nasdaq .product-showcase__aurora > canvas {
+.market-data .product-showcase__aurora > canvas {
   object-position: center bottom;
   transform: scaleX(-1);
 }
-.marketstream-nasdaq__layout {
+.market-data__layout {
   display: grid;
   grid-template-columns: minmax(390px, 1fr) minmax(0, 1.4fr);
   align-items: center;
@@ -1596,32 +1626,32 @@ video.product-showcase__frame {
   width: min(100%, 1200px);
   margin-inline: auto;
 }
-.marketstream-nasdaq__logos {
+.market-data__logos {
   display: flex;
   align-items: center;
   gap: clamp(14px, 3vw, 24px);
   margin-bottom: 24px;
 }
-.marketstream-nasdaq__logo {
+.market-data__logo {
   display: block;
   width: 116px;
   min-width: 0;
   height: auto;
 }
-.marketstream-nasdaq__logo--cme {
+.market-data__logo--cme {
   width: 150px;
   padding-top: 2px;
 }
-.marketstream-nasdaq .section-heading {
+.market-data .section-heading {
   margin: 0 0 16px;
   text-align: left;
   text-wrap: balance;
 }
-.marketstream-nasdaq .section-subheading {
+.market-data .section-subheading {
   text-align: left;
   text-wrap: pretty;
 }
-.marketstream-nasdaq__details {
+.market-data__details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
@@ -1629,19 +1659,19 @@ video.product-showcase__frame {
   padding-top: 16px;
   border-top: 1px solid var(--stroke);
 }
-.marketstream-nasdaq__details dt {
+.market-data__details dt {
   color: var(--soft-white);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
 }
-.marketstream-nasdaq__details dd {
+.market-data__details dd {
   margin: 4px 0 0;
   color: var(--70-grey);
   font-size: 14px;
   line-height: 1.55;
 }
-.marketstream-nasdaq__photo {
+.market-data__photo {
   display: block;
   width: 100%;
   height: auto;
@@ -1651,16 +1681,16 @@ video.product-showcase__frame {
   border-radius: 14px;
 }
 @media (max-width: 900px) {
-  .marketstream-nasdaq > .product-showcase__aurora {
+  .market-data > .product-showcase__aurora {
     inset: auto -33% 11%;
     height: clamp(320px, 95vw, 570px);
   }
-  .marketstream-nasdaq__layout {
+  .market-data__layout {
     max-width: 640px;
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
-  .marketstream-nasdaq__photo {
+  .market-data__photo {
     aspect-ratio: 16 / 10;
   }
 }
@@ -1674,26 +1704,26 @@ video.product-showcase__frame {
   overflow:hidden;
 }
 /* TABS */
-/* Flagship tab menu reuses the checkout pill tabs (ms-nn-tab-menu). */
+/* Flagship tab menu reuses the checkout pill tab styles (.pricing-tab). */
 .cp-tab-menu{
   display:flex;
   justify-content:center;
   margin:0 auto 24px;
 }
-.cp-tab-menu .ms-nn-tab-link{
+.cp-tab-menu .pricing-tab{
   border:0;
   background-color:transparent;
   cursor:pointer;
   font-size:13px;
   line-height:1.4;
 }
-.cp-tab-menu .ms-nn-tab-link:hover{
+.cp-tab-menu .pricing-tab:hover{
   background-color:#1a1a1a;
 }
-.cp-tab-menu .ms-nn-tab-link.ms-is-active{
+.cp-tab-menu .pricing-tab.is-selected{
   background-color:#fff;
 }
-.cp-tab-menu .ms-nn-tab-link:focus-visible{
+.cp-tab-menu .pricing-tab:focus-visible{
   outline:2px solid var(--soft-white, #fff);
   outline-offset:2px;
 }
@@ -1939,7 +1969,7 @@ video.product-showcase__frame {
   .cp-tab-menu{
     margin-bottom:20px;
   }
-  .cp-tab-menu .ms-nn-tab-link{
+  .cp-tab-menu .pricing-tab{
     padding:6px 10px;
     font-size:12px;
   }
@@ -1977,11 +2007,11 @@ video.product-showcase__frame {
   }
 }
 @media(max-width:420px){
-  .cp-tab-menu .ms-nn-tab-menu{
+  .cp-tab-menu .pricing-tabs{
     flex-wrap:wrap;
     justify-content:center;
   }
-  .cp-tab-menu .ms-nn-tab-link{
+  .cp-tab-menu .pricing-tab{
     padding:6px 8px;
     font-size:11px;
   }

@@ -23,7 +23,7 @@ window.cpAurora = (() => {
     }
   `;
 
-  // The homepage uses MarketStream's brand palette and full-height framing.
+  // The homepage uses the site's brand palette and full-height framing.
   const fragmentSource = (steps, brandHero) => `#version 300 es
     #define BRAND_HERO ${brandHero ? 1 : 0}
     precision highp float;
