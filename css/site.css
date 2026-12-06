@@ -4,6 +4,14 @@
  * these rules keep winning cascade ties.
  */
 
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 /* == Pre-Webflow reveal guard (prevents flash of hidden content) == */
 html.w-mod-js:not(.w-mod-ix3) :is(#home-panel > .new-section-content, .faq-item .faq-answer-div, .faq-item .faq-chevron) {visibility: hidden !important;}
 
@@ -1558,6 +1566,7 @@ video.product-showcase__frame {
   content: none;
 }
 .home-features > .hero-aurora {
+  inset-block-start: 100px;
   mask-image: linear-gradient(transparent, #000 12% 72%, transparent);
 }
 
@@ -2037,7 +2046,7 @@ video.product-showcase__frame {
 /* == HubSpot form inputs == */
 .hs-input {
  	border-radius: 0px;
-  font-family: 'Montserrat';
+  font-family: "Plus Jakarta Sans", sans-serif;
   width: 100%;
   border: 0px none;
   border-bottom: 1px solid #ddd;
@@ -2058,14 +2067,14 @@ video.product-showcase__frame {
  label {
  text-align: left;
  color: white;
- font-family: 'Montserrat';
+ font-family: "Plus Jakarta Sans", sans-serif;
  font-size: 16px;
   }
 .hs-button {
 	margin-top: 20px;
  	border-radius: 100rem;
   padding: 1px;
-  font-family: 'Montserrat';
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 16px;
   padding: 15px 44px;
   color: white;
