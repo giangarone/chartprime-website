@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pagesDir = join(root, 'src/pages');
-const pagesWithPricing = new Set(['index', 'blackfriday']);
+const pagesWithPricing = new Set(['index']);
 const args = process.argv.slice(2);
 const check = args[0] === '--check';
 
