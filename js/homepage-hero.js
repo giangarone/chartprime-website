@@ -261,10 +261,6 @@
   initStarField(hero.querySelector('.hero-stars'));
   initHeroStats(hero.querySelector('.hero-stats'));
 
-  document.addEventListener('DOMContentLoaded', () => {
-    initStarField(document.querySelector('.home-testimonials__stars'));
-  }, { once: true });
-
   const videoFrame = hero.querySelector('.n-hero-video-stroke');
   if ('IntersectionObserver' in window) {
     let inView = false;
