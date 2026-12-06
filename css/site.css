@@ -313,6 +313,12 @@ html {
 .home-testimonials__stars {
   mask-image: linear-gradient(transparent, #000 17% 62%, transparent);
 }
+.home-testimonials .n-reviews-tracks {
+  gap: 20px;
+}
+.home-testimonials .n-review {
+  margin-inline: 10px;
+}
 .testimonial-rating {
   margin: 0;
   text-align: center;
