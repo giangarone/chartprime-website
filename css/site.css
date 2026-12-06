@@ -2004,6 +2004,26 @@ video.product-showcase__frame {
 .faq-question-div {
   cursor: pointer;
 }
+.faq-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-disclosure[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+/* Keep closed answers in the width calculation for the FAQ columns. */
+.faq-disclosure:not([open])::details-content {
+  content-visibility: visible;
+  block-size: 0;
+  overflow: clip;
+  visibility: hidden;
+}
+@supports not selector(details::details-content) {
+  .faq-items:has(> .faq-disclosure) {
+    flex: 1 0 60%;
+    min-width: 0;
+    width: 100%;
+  }
+}
 .faq-answer-div {
   max-height: 0;
   overflow: hidden;

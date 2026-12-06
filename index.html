@@ -3085,87 +3085,47 @@ window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora 
           <p class="small-section-subheading showcase-subheading">Find clear answers to the most common questions about our indicators, features, pricing, and platform compatibility.</p>
         </div>
         <div class="faq-items">
-          <div class="faq-item">
-            <div class="faq-question-div">
-              <h5 class="n-faq-question">How do the indicators work?</h5><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
-            </div>
-            <div class="faq-answer-div">
+          <details class="faq-disclosure" name="homepage-faq">
+            <summary class="faq-question-div">
+              <span class="n-faq-question">How do the indicators work?</span><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
+            </summary>
+            <div class="faq-disclosure-answer">
               <p class="n-faq-answer">Explore our official indicator documentation for detailed explanations. It includes descriptions and videos on each tool&#x27;s operations and practical uses. Access it easily under the Indicators Tab.</p>
             </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question-div">
-              <h5 class="n-faq-question">Which markets does ChartPrime cover?</h5><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
-            </div>
-            <div class="faq-answer-div">
+          </details>
+          <details class="faq-disclosure" name="homepage-faq">
+            <summary class="faq-question-div">
+              <span class="n-faq-question">Which markets does ChartPrime cover?</span><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
+            </summary>
+            <div class="faq-disclosure-answer">
               <p class="n-faq-answer">ChartPrime tools support all TradingView markets: stocks, cryptocurrencies, forex, futures, and commodities. They cater to various trading styles like scalping, swing trading, and investing, offering a versatile toolkit.</p>
             </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question-div">
-              <h5 class="n-faq-question">Do you offer a Trial Period?</h5><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
-            </div>
-            <div class="faq-answer-div">
+          </details>
+          <details class="faq-disclosure" name="homepage-faq">
+            <summary class="faq-question-div">
+              <span class="n-faq-question">Do you offer a Trial Period?</span><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
+            </summary>
+            <div class="faq-disclosure-answer">
               <p class="n-faq-answer">We currently do not offer a trial period. We believe learning and evaluating tools require adequate time, and a brief trial may not suffice. Explore our tools&#x27; full potential without trial limitations.</p>
             </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question-div">
-              <h5 class="n-faq-question">Where can I participate in the Live Sessions?</h5><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
-            </div>
-            <div class="faq-answer-div">
+          </details>
+          <details class="faq-disclosure" name="homepage-faq">
+            <summary class="faq-question-div">
+              <span class="n-faq-question">Where can I participate in the Live Sessions?</span><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
+            </summary>
+            <div class="faq-disclosure-answer">
               <p class="n-faq-answer">Join interactive tutorials on Discord every Monday and Friday to maximize tool benefits. Link your Discord account via the Connect page in your subscription email to access all live sessions and special features.</p>
             </div>
-          </div>
-          <div class="faq-item">
-            <div class="faq-question-div">
-              <h5 class="n-faq-question">Can every trade be successful with ChartPrime?</h5><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
-            </div>
-            <div class="faq-answer-div">
+          </details>
+          <details class="faq-disclosure" name="homepage-faq">
+            <summary class="faq-question-div">
+              <span class="n-faq-question">Can every trade be successful with ChartPrime?</span><img loading="lazy" src="images/chevron.svg" alt="" class="faq-chevron">
+            </summary>
+            <div class="faq-disclosure-answer">
               <p class="n-faq-answer">While our tools assist, no tool or system can guarantee accurate market predictions. Premium tools are designed to enhance trading skills, not ensure profitability. Trading carries risks, and past performance doesn&#x27;t ensure future results.</p>
             </div>
-          </div>
+          </details>
         </div>
-      </div>
-      <div class="hidden-code w-embed w-script">
-        <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const faqItems = document.querySelectorAll(".faq-item");
-  faqItems.forEach(function (item) {
-    const question = item.querySelector(".faq-question-div");
-    const answer = item.querySelector(".faq-answer-div");
-    if (!question || !answer) return;
-    question.setAttribute("role", "button");
-    question.setAttribute("tabindex", "0");
-    question.setAttribute("aria-expanded", "false");
-    answer.style.maxHeight = "0px";
-    function toggleFAQ() {
-      const wasOpen = item.classList.contains("is-open");
-      // Close all FAQs
-      faqItems.forEach(function (otherItem) {
-        otherItem.classList.remove("is-open");
-        const otherAnswer = otherItem.querySelector(".faq-answer-div");
-        const otherQuestion = otherItem.querySelector(".faq-question-div");
-        if (otherAnswer) otherAnswer.style.maxHeight = "0px";
-        if (otherQuestion) otherQuestion.setAttribute("aria-expanded", "false");
-      });
-      // Open clicked FAQ
-      if (!wasOpen) {
-        item.classList.add("is-open");
-        answer.style.maxHeight = answer.scrollHeight + "px";
-        question.setAttribute("aria-expanded", "true");
-      }
-    }
-    question.addEventListener("click", toggleFAQ);
-    question.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        toggleFAQ();
-      }
-    });
-  });
-});
-</script>
       </div>
     </section>
     <div id="home-last-section" class="final-section section-grid section-border-top">
