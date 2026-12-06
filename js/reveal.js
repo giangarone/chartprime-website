@@ -20,7 +20,7 @@
     const content = document.querySelectorAll(`
       #product-showcase .reveal-row > :is(.product-showcase__copy, .product-showcase__demo),
       .market-data > .market-data__layout,
-      .homepage-section-reveal > .new-section-content
+      .homepage-section-reveal > :is(.new-section-content, .faq-section, .final-section-content)
     `);
     for (const element of content) {
       element.addEventListener('focusin', () => {
