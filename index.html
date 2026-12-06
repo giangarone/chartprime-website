@@ -1152,16 +1152,15 @@ window.cpAurora?.createBrandScene(document.querySelector('#home-features .hero-a
         <path d="M5.45.5 1.1 4.55h2.55L2.65 7.5l4.25-4H4.4z"></path>
       </symbol>
     </svg>
-    <section class="new-section section-grid homepage-section-reveal">
+    <section class="new-section home-testimonials homepage-section-reveal">
+      <div class="home-testimonials__aurora" aria-hidden="true"><canvas></canvas></div>
+      <canvas class="home-testimonials__stars" aria-hidden="true"></canvas>
       <div class="new-section-content">
         <div class="section-header">
           <div class="section-heading showcase-heading">Trusted by thousands of traders</div>
           <p class="testimonial-rating"><span class="testimonial-rating-score">4.9<span class="testimonial-rating-star" aria-hidden="true">★</span></span> average user rating ∙ 1,000+ reviews</p>
         </div>
         <div class="features-wrapper">
-          <div class="quiz-gradient-div-wrapper-copy">
-            <div class="quiz-gradient-div-copy"></div>
-          </div>
           <div class="w-embed">
             <div class="n-reviews-tracks">
               <div class="n-reviews-track n-reviews-track-right">
@@ -1721,6 +1720,17 @@ window.cpAurora?.createBrandScene(document.querySelector('#home-features .hero-a
         </div>
       </div>
     </section>
+    <script>
+window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora > canvas'), {
+  steps: 36,
+  starGain: 0,
+  palette: [
+    ['uBackground', '--aurora-background', false],
+    ['uBase', '--aurora-base', true],
+    ['uHighlight', '--aurora-highlight', true]
+  ]
+});
+    </script>
     <section id="n-checkout" aria-labelledby="marketstream-checkout-heading" tabindex="-1" class="marketstream-checkout ms-section-grid ms-section-border-top ms-section-border-bottom">
       <section id="register" class="ms-checkout-jump-link"></section>
       <div class="ms-n-checkout-content">

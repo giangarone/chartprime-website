@@ -32,8 +32,8 @@
     return { stars, speed: config.speed * dpr };
   }
 
-  function initHeroStars(canvas) {
-    const context = canvas.getContext('2d');
+  function initStarField(canvas) {
+    const context = canvas?.getContext('2d');
     if (!context) return;
 
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -258,8 +258,12 @@
 
   initHeroEntrance(hero);
   window.cpAurora?.createBrandScene(hero.querySelector('.hero-aurora canvas'));
-  initHeroStars(hero.querySelector('.hero-stars'));
+  initStarField(hero.querySelector('.hero-stars'));
   initHeroStats(hero.querySelector('.hero-stats'));
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initStarField(document.querySelector('.home-testimonials__stars'));
+  }, { once: true });
 
   const videoFrame = hero.querySelector('.n-hero-video-stroke');
   if ('IntersectionObserver' in window) {

@@ -283,19 +283,47 @@ html {
   100% { transform: scale(1.55) translateY(-5%) translateX(2%); opacity: 0.85; }
 }
 /* REVIEWS */
+.home-testimonials {
+  --aurora-background: var(--soft-black);
+  --aurora-base: #e19a34;
+  --aurora-highlight: #ffe28a;
+  isolation: isolate;
+  background-color: var(--aurora-background);
+}
+.home-testimonials__aurora {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 44% at 50% 38%, #8b591f45, transparent);
+  mask-image: linear-gradient(transparent, #000 23% 70%, transparent);
+  opacity: 0.65;
+}
+.home-testimonials__aurora > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  mix-blend-mode: lighten;
+  transform: translateY(-42%);
+}
+.home-testimonials__aurora > canvas.is-ready {
+  visibility: visible;
+}
+.home-testimonials__stars {
+  mask-image: linear-gradient(transparent, #000 17% 62%, transparent);
+}
 .testimonial-rating {
   margin: 0;
-  color: var(--70-grey);
-  font: 700 0.9375rem / 1.5 "Plus Jakarta Sans", sans-serif;
   text-align: center;
 }
 .testimonial-rating-score {
-  color: var(--soft-white);
   white-space: nowrap;
 }
 .testimonial-rating-star {
   margin-inline-start: 0.2em;
   color: #ffaa18;
+  font-size: 0.85em;
 }
 .review-div-line {
   background: hsl(0, 0%, 12%);
@@ -790,7 +818,8 @@ background: linear-gradient(115deg,
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 .hero-aurora,
-.homepage-hero .hero-stars {
+.homepage-hero .hero-stars,
+.home-testimonials__stars {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -807,7 +836,8 @@ background: linear-gradient(115deg,
   mask-image: linear-gradient(#000 78%, transparent);
 }
 .hero-aurora canvas,
-.homepage-hero .hero-stars {
+.homepage-hero .hero-stars,
+.home-testimonials__stars {
   display: block;
   width: 100%;
   height: 100%;
@@ -819,8 +849,11 @@ background: linear-gradient(115deg,
 .hero-aurora canvas.is-ready {
   visibility: visible;
 }
-.homepage-hero .hero-stars {
+.homepage-hero .hero-stars,
+.home-testimonials__stars {
   image-rendering: pixelated;
+}
+.homepage-hero .hero-stars {
   mask-image: linear-gradient(#000 62%, transparent);
 }
 .homepage-hero .hero-stage {
@@ -1403,9 +1436,11 @@ text-decoration: underline dotted #b3b3b3;
   text-wrap: balance;
 }
 .product-showcase__copy p,
-.showcase-subheading:is(.section-subheading, .small-section-subheading) {
+.showcase-subheading:is(.section-subheading, .small-section-subheading),
+.testimonial-rating {
   color: var(--70-grey);
   font: 500 clamp(15px, 1.4vw, 17px) / 1.7 "Plus Jakarta Sans", sans-serif;
+  letter-spacing: -0.02em;
   text-wrap: pretty;
 }
 .section-header > h2.showcase-heading {
