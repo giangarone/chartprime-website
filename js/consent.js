@@ -1,8 +1,9 @@
 /*
- * Cookie consent + analytics loader.
+ * Analytics loader.
  *
- * No analytics, advertising or session-recording script is requested until the
- * visitor accepts. Essential checkout/form scripts stay outside this file.
+ * The mockup has no consent UI: analytics, advertising and session-recording
+ * scripts are only requested when a previous visit stored an "accepted" choice.
+ * Essential checkout/form scripts stay outside this file.
  */
 (() => {
   const STORAGE_KEY = 'cp-consent';
@@ -161,40 +162,6 @@
     }
   }
 
-  function renderBanner() {
-    if (document.getElementById('cp-consent-banner')) return;
-    const banner = document.createElement('div');
-    banner.id = 'cp-consent-banner';
-    banner.className = 'cp-consent';
-    banner.setAttribute('role', 'dialog');
-    banner.setAttribute('aria-modal', 'false');
-    banner.setAttribute('aria-labelledby', 'cp-consent-title');
-    banner.setAttribute('aria-describedby', 'cp-consent-desc');
-    banner.innerHTML = [
-      '<div class="cp-consent__inner">',
-      '<p id="cp-consent-title" class="cp-consent__title">Cookies &amp; privacy</p>',
-      '<p id="cp-consent-desc" class="cp-consent__copy">We use analytics and advertising cookies to understand how the site is used and to measure our campaigns. You can accept all cookies or continue with essential cookies only. <a href="privacypolicy.html">Privacy policy</a>.</p>',
-      '<div class="cp-consent__actions">',
-      '<button type="button" class="cp-consent__btn cp-consent__btn--primary" data-cp-consent="granted">Accept all</button>',
-      '<button type="button" class="cp-consent__btn" data-cp-consent="denied">Essential only</button>',
-      '</div>',
-      '</div>'
-    ].join('');
-    document.body.appendChild(banner);
-    banner.hidden = false;
-
-    banner.addEventListener('click', event => {
-      const button = event.target.closest('[data-cp-consent]');
-      if (!button) return;
-      setChoice(button.getAttribute('data-cp-consent'));
-    });
-  }
-
-  function hideBanner() {
-    const banner = document.getElementById('cp-consent-banner');
-    if (banner) banner.hidden = true;
-  }
-
   function setChoice(value) {
     choice = value;
     try {
@@ -202,30 +169,17 @@
     } catch (error) {
       // Storage can be unavailable in private modes; keep the session choice.
     }
-    hideBanner();
     if (value === GRANTED) schedule(loadAnalytics);
   }
 
-  function openPreferences() {
-    renderBanner();
-  }
-
+  // The mockup hides the consent UI. Analytics stays off by default and only
+  // loads when a choice was stored by a previous visit or set from the console.
   window.cpConsent = {
     get choice() { return choice; },
     accept() { setChoice(GRANTED); },
     decline() { setChoice(DENIED); },
-    open: openPreferences
+    open() {}
   };
-
-  document.addEventListener('DOMContentLoaded', () => {
-    if (choice !== GRANTED && choice !== DENIED) renderBanner();
-    document.querySelectorAll('[data-cp-consent-open]').forEach(trigger => {
-      trigger.addEventListener('click', event => {
-        event.preventDefault();
-        openPreferences();
-      });
-    });
-  });
 
   if (choice === GRANTED) schedule(loadAnalytics);
 })();
