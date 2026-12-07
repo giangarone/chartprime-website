@@ -2466,6 +2466,12 @@ video.product-showcase__frame {
   outline-offset: -2px;
 }
 
+/* Scale the desktop nav spacing down before the mobile menu takes over, so
+   the logo and first link never collide around 992–1050px. */
+.nav-menu.nav-menu_v2 {
+  gap: clamp(32px, 4vw, 48px);
+}
+
 .w-dropdown-toggle:focus-visible,
 .w-nav-button:focus-visible {
   outline: 2px solid #fff;
