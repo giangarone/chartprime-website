@@ -55,6 +55,7 @@
 .pricing-heading {
   color: var(--soft-white);
   text-align: center;
+  margin: 0;
   letter-spacing: -1px;
   font-family: Plus Jakarta Sans, sans-serif;
   font-size: 3rem;
@@ -259,8 +260,10 @@
   line-height: 100%;
 }
 
-.plan-cta {
+.plan-card .plan-cta {
   background-color: var(--gray-5);
+  color: inherit;
+  font: inherit;
   cursor: pointer;
   border: .5px solid #333;
   border-radius: 1000px;
