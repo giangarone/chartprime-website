@@ -218,24 +218,37 @@ void main() {
   const monthly = checkout.querySelector('.pricing-plans--monthly');
   const yearly = checkout.querySelector('.pricing-plans--yearly');
   const aurora = checkout.querySelector('.pricing-aurora');
+  const billingTabs = [monthlyTab, yearlyTab];
 
   function switchPlans(showMonthly) {
     monthly.style.display = showMonthly ? 'flex' : 'none';
     yearly.style.display = showMonthly ? 'none' : 'flex';
     const activePlans = showMonthly ? monthly : yearly;
     if (aurora.parentElement !== activePlans) activePlans.prepend(aurora);
-    monthlyTab.classList.toggle('is-selected', showMonthly);
-    yearlyTab.classList.toggle('is-selected', !showMonthly);
+    billingTabs.forEach((tab, index) => {
+      const isSelected = index === 0 ? showMonthly : !showMonthly;
+      tab.classList.toggle('is-selected', isSelected);
+      tab.setAttribute('aria-selected', String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+    });
   }
 
-  monthlyTab.addEventListener('click', event => {
-    event.preventDefault();
-    switchPlans(true);
-  });
+  monthlyTab.addEventListener('click', () => switchPlans(true));
 
-  yearlyTab.addEventListener('click', event => {
-    event.preventDefault();
-    switchPlans(false);
+  yearlyTab.addEventListener('click', () => switchPlans(false));
+
+  billingTabs.forEach((tab, index) => {
+    tab.addEventListener('keydown', event => {
+      let next = null;
+      if (event.key === 'ArrowRight') next = (index + 1) % billingTabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + billingTabs.length) % billingTabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = billingTabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      switchPlans(next === 0);
+      billingTabs[next].focus();
+    });
   });
 
   switchPlans(true);

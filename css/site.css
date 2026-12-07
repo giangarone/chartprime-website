@@ -1890,12 +1890,21 @@ video.product-showcase__frame {
 .cp-dot{
   width:14px;
   height:4px;
+  border:0;
+  padding:0;
   border-radius:2px;
   background:#222;
   cursor:pointer;
+  -webkit-appearance:none;
+  appearance:none;
 }
 .cp-dot.active{
   background:#b3b3b3;
+}
+.cp-dot:focus-visible,
+.cp-arr:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:2px;
 }
 .cp-slide-arrows{
   display:flex;

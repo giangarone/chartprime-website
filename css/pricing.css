@@ -503,14 +503,24 @@
   grid-column-gap: 6px;
   grid-row-gap: 6px;
   color: var(--70-grey);
+  border: 0;
   border-radius: 9999px;
+  background-color: transparent;
+  cursor: pointer;
   justify-content: flex-start;
   align-items: center;
   padding: 6px 14px;
   font-family: Plus Jakarta Sans, sans-serif;
+  font-size: inherit;
+  line-height: inherit;
   font-weight: 500;
   text-decoration: none;
   display: flex;
+}
+
+.pricing-tab:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 .pricing-tab:hover {

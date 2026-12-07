@@ -135,7 +135,7 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
   </div>
   <div data-w-id="402302c9-d66c-12f2-a22e-2caa2fa9b16f" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="n-nav w-nav">
     <div class="n-nav-content">
-      <a href="index.html" aria-current="page" class="brand brand_v2 w-nav-brand w--current"><img width="168" loading="eager" alt="" src="images/chartprime-logo.svg" class="n-nav-logo"></a>
+      <a href="index.html" aria-current="page" class="brand brand_v2 w-nav-brand w--current"><img width="168" loading="eager" alt="ChartPrime" src="images/chartprime-logo.svg" class="n-nav-logo"></a>
       <nav role="navigation" class="nav-menu nav-menu_v2 w-nav-menu">
         <a href="https://discord.gg/chartprime" target="_blank" class="n-nav-link w-nav-link">Discord</a>
         <a href="affiliate-program.html" class="n-nav-link w-nav-link">Affiliate</a>
@@ -172,6 +172,7 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
     </div>
   </div>
   <div class="_w-page overflow-hidden">
+    <main id="main-content">
     <section class="homepage-hero" aria-labelledby="homepage-title">
       <div class="hero-aurora" aria-hidden="true"><canvas></canvas></div>
       <canvas class="hero-stars" aria-hidden="true"></canvas>
@@ -361,29 +362,29 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
               <div class="cp-right">
                 <div class="cp-slides-area">
                   <div class="cp-slide active" id="p0s0">
-                    <img class="cp-slide-img" src="images/market-dynamics-1.png">
+                    <img class="cp-slide-img" src="images/market-dynamics-1.png" alt="Market Dynamics chart showing liquidity zones and market structure">
                   </div>
                   <div class="cp-slide" id="p0s1">
-                    <img class="cp-slide-img" src="images/market-dynamics-2.png">
+                    <img class="cp-slide-img" src="images/market-dynamics-2.png" alt="Market Dynamics chart showing automatic breakout targets">
                   </div>
                   <div class="cp-slide" id="p0s2">
-                    <img class="cp-slide-img" src="images/market-dynamics-3.png">
+                    <img class="cp-slide-img" src="images/market-dynamics-3.png" alt="Market Dynamics chart showing support and resistance zones">
                   </div>
                 </div>
                 <div class="cp-slide-nav">
                   <div class="cp-slide-dots" id="p0dots">
-                    <div class="cp-dot active" data-cp-dot="0-0"></div>
-                    <div class="cp-dot" data-cp-dot="0-1"></div>
-                    <div class="cp-dot" data-cp-dot="0-2"></div>
+                    <button type="button" class="cp-dot active" data-cp-dot="0-0" aria-label="Show Market Dynamics slide 1"></button>
+                    <button type="button" class="cp-dot" data-cp-dot="0-1" aria-label="Show Market Dynamics slide 2"></button>
+                    <button type="button" class="cp-dot" data-cp-dot="0-2" aria-label="Show Market Dynamics slide 3"></button>
                   </div>
                   <div class="cp-slide-arrows">
-                    <button class="cp-arr" data-cp-prev="0" type="button">
-                      <svg viewbox="0 0 11 11">
+                    <button class="cp-arr" data-cp-prev="0" type="button" aria-label="Previous Market Dynamics slide">
+                      <svg viewbox="0 0 11 11" aria-hidden="true" focusable="false">
                         <path d="M7 2L3.5 5.5 7 9"></path>
                       </svg>
                     </button>
-                    <button class="cp-arr" data-cp-next="0" type="button">
-                      <svg viewbox="0 0 11 11">
+                    <button class="cp-arr" data-cp-next="0" type="button" aria-label="Next Market Dynamics slide">
+                      <svg viewbox="0 0 11 11" aria-hidden="true" focusable="false">
                         <path d="M4 2l3.5 3.5L4 9"></path>
                       </svg>
                     </button>
@@ -426,25 +427,25 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
               <div class="cp-right">
                 <div class="cp-slides-area">
                   <div class="cp-slide active" id="p1s0">
-                    <img class="cp-slide-img" src="images/market-oracle-1.png">
+                    <img class="cp-slide-img" src="images/market-oracle-1.png" alt="Market Oracle chart showing buy and sell signals">
                   </div>
                   <div class="cp-slide" id="p1s1">
-                    <img class="cp-slide-img" src="images/market-oracle-2.png">
+                    <img class="cp-slide-img" src="images/market-oracle-2.png" alt="Market Oracle chart showing trend direction and take-profit levels">
                   </div>
                 </div>
                 <div class="cp-slide-nav">
                   <div class="cp-slide-dots" id="p1dots">
-                    <div class="cp-dot active" data-cp-dot="1-0"></div>
-                    <div class="cp-dot" data-cp-dot="1-1"></div>
+                    <button type="button" class="cp-dot active" data-cp-dot="1-0" aria-label="Show Market Oracle slide 1"></button>
+                    <button type="button" class="cp-dot" data-cp-dot="1-1" aria-label="Show Market Oracle slide 2"></button>
                   </div>
                   <div class="cp-slide-arrows">
-                    <button class="cp-arr" data-cp-prev="1" type="button">
-                      <svg viewbox="0 0 11 11">
+                    <button class="cp-arr" data-cp-prev="1" type="button" aria-label="Previous Market Oracle slide">
+                      <svg viewbox="0 0 11 11" aria-hidden="true" focusable="false">
                         <path d="M7 2L3.5 5.5 7 9"></path>
                       </svg>
                     </button>
-                    <button class="cp-arr" data-cp-next="1" type="button">
-                      <svg viewbox="0 0 11 11">
+                    <button class="cp-arr" data-cp-next="1" type="button" aria-label="Next Market Oracle slide">
+                      <svg viewbox="0 0 11 11" aria-hidden="true" focusable="false">
                         <path d="M4 2l3.5 3.5L4 9"></path>
                       </svg>
                     </button>
@@ -487,25 +488,25 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
               <div class="cp-right">
                 <div class="cp-slides-area">
                   <div class="cp-slide active" id="p2s0">
-                    <img class="cp-slide-img" src="images/prime-oscillators-1.png">
+                    <img class="cp-slide-img" src="images/prime-oscillators-1.png" alt="Prime Oscillators chart showing momentum and divergence signals">
                   </div>
                   <div class="cp-slide" id="p2s1">
-                    <img class="cp-slide-img" src="images/prime-oscillators-2.png">
+                    <img class="cp-slide-img" src="images/prime-oscillators-2.png" alt="Prime Oscillators chart showing overbought and oversold zones">
                   </div>
                 </div>
                 <div class="cp-slide-nav">
                   <div class="cp-slide-dots" id="p2dots">
-                    <div class="cp-dot active" data-cp-dot="2-0"></div>
-                    <div class="cp-dot" data-cp-dot="2-1"></div>
+                    <button type="button" class="cp-dot active" data-cp-dot="2-0" aria-label="Show Prime Oscillators slide 1"></button>
+                    <button type="button" class="cp-dot" data-cp-dot="2-1" aria-label="Show Prime Oscillators slide 2"></button>
                   </div>
                   <div class="cp-slide-arrows">
-                    <button class="cp-arr" data-cp-prev="2" type="button">
-                      <svg viewbox="0 0 11 11">
+                    <button class="cp-arr" data-cp-prev="2" type="button" aria-label="Previous Prime Oscillators slide">
+                      <svg viewbox="0 0 11 11" aria-hidden="true" focusable="false">
                         <path d="M7 2L3.5 5.5 7 9"></path>
                       </svg>
                     </button>
-                    <button class="cp-arr" data-cp-next="2" type="button">
-                      <svg viewbox="0 0 11 11">
+                    <button class="cp-arr" data-cp-next="2" type="button" aria-label="Next Prime Oscillators slide">
+                      <svg viewbox="0 0 11 11" aria-hidden="true" focusable="false">
                         <path d="M4 2l3.5 3.5L4 9"></path>
                       </svg>
                     </button>
@@ -533,7 +534,11 @@ window.addEventListener('DOMContentLoaded', appendQueryParamsToOutboundLinks);
     }
     const dots = document.getElementById('p' + p + 'dots');
     if (dots) {
-      Array.from(dots.children).forEach((dot, d) => dot.classList.toggle('active', d === index));
+      Array.from(dots.children).forEach((dot, d) => {
+        const isActive = d === index;
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+      });
     }
   }
   function go(p, i) {
@@ -2036,18 +2041,18 @@ window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora 
               <p class="pricing-subheading">Every plan includes instant access and a 7-day money-back guarantee. Cancel anytime.</p>
             </div>
           </div>
-          <div class="pricing-tabs">
-            <a href="#" class="pricing-tab is-selected inline-block">
+          <div class="pricing-tabs" role="tablist" aria-label="Billing period">
+            <button type="button" class="pricing-tab is-selected inline-block" id="pricing-tab-monthly" role="tab" aria-selected="true" aria-controls="pricing-plans-monthly">
               <div class="pricing-tab-label">Monthly</div>
-            </a>
-            <a href="#" class="pricing-tab inline-block">
+            </button>
+            <button type="button" class="pricing-tab inline-block" id="pricing-tab-yearly" role="tab" aria-selected="false" aria-controls="pricing-plans-yearly">
               <div class="pricing-tab-label">Yearly</div>
               <div class="pricing-tab-badge">Save 40%</div>
-            </a>
+            </button>
           </div>
           <div id="monthly-yearly" class="scroll-anchor billing-anchor"></div>
         </div>
-        <div class="pricing-plans pricing-plans--monthly pricing-plans--with-terminal">
+        <div id="pricing-plans-monthly" role="tabpanel" aria-labelledby="pricing-tab-monthly" class="pricing-plans pricing-plans--monthly pricing-plans--with-terminal">
           <canvas class="pricing-aurora" aria-hidden="true"></canvas>
           <div class="plan-card">
             <div class="plan-card-header">
@@ -2338,7 +2343,7 @@ window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora 
             </div>
           </div>
         </div>
-        <div class="pricing-plans pricing-plans--yearly pricing-plans--with-terminal">
+        <div id="pricing-plans-yearly" role="tabpanel" aria-labelledby="pricing-tab-yearly" class="pricing-plans pricing-plans--yearly pricing-plans--with-terminal">
           <div class="plan-card">
             <div class="plan-card-header">
               <div class="plan-card-title-row">
@@ -2768,16 +2773,17 @@ window.cpAurora?.createScene(document.querySelector('.home-testimonials__aurora 
         </a>
       </div>
     </div>
+    </main>
   </div>
   <footer id="footer" class="n-footer">
     <div class="n-footer-top-wrapper">
       <div class="w-layout-grid n-footer-top">
         <div id="w-node-_14c07c96-0ca8-e4e5-2b95-b4a89507aa79-9507aa76" class="_w-footer-logo-copy"><img loading="lazy" src="images/chartprime-logo.svg" alt="" class="n-footer-logo"></div>
         <div class="_w-footer-social-links_v2">
-          <a href="https://twitter.com/ChartPrime" target="_blank" class="n-footer-social w-inline-block"><img loading="lazy" src="images/x-logo.png" alt="" class="footer-icon"></a>
-          <a href="https://discord.gg/chartprime" target="_blank" class="n-footer-social w-inline-block"><img loading="lazy" src="images/discord-icon.png" alt="" class="footer-icon"></a>
-          <a href="https://www.youtube.com/ChartPrime" target="_blank" class="n-footer-social w-inline-block"><img loading="lazy" src="images/youtube-logo.svg" alt="" class="footer-icon"></a>
-          <a href="https://www.tradingview.com/u/ChartPrime/#published-scripts" target="_blank" class="n-footer-social w-inline-block"><img loading="lazy" src="images/tradingview-logo.svg" alt="" class="footer-icon"></a>
+          <a href="https://twitter.com/ChartPrime" target="_blank" class="n-footer-social w-inline-block" aria-label="ChartPrime on X (Twitter)"><img loading="lazy" src="images/x-logo.png" alt="" class="footer-icon"></a>
+          <a href="https://discord.gg/chartprime" target="_blank" class="n-footer-social w-inline-block" aria-label="ChartPrime on Discord"><img loading="lazy" src="images/discord-icon.png" alt="" class="footer-icon"></a>
+          <a href="https://www.youtube.com/ChartPrime" target="_blank" class="n-footer-social w-inline-block" aria-label="ChartPrime on YouTube"><img loading="lazy" src="images/youtube-logo.svg" alt="" class="footer-icon"></a>
+          <a href="https://www.tradingview.com/u/ChartPrime/#published-scripts" target="_blank" class="n-footer-social w-inline-block" aria-label="ChartPrime on TradingView"><img loading="lazy" src="images/tradingview-logo.svg" alt="" class="footer-icon"></a>
         </div>
         <div class="_w-footer-columns">
           <div id="w-node-_14c07c96-0ca8-e4e5-2b95-b4a89507aa85-9507aa76" class="n-footer-col">
@@ -2908,7 +2914,7 @@ head.appendChild(script);
       var FRICTION = 0.94;  // momentum decay after a flick (0–1, higher = longer coast)
       var MIN_VELOCITY = 0.05;  // below this, momentum stops
       var DRAG_SLOP = 6;     // px of horizontal movement before we take over the gesture
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       function initTrack(cfg) {
         var track = document.querySelector(cfg.selector);
         if (!track) return null;
@@ -2955,7 +2961,9 @@ head.appendChild(script);
               velocity *= Math.pow(FRICTION, dtFrames);
             } else {
               velocity = 0;
-              x += cfg.dir * autoSpeed * dtFrames;               // resume instantly
+              if (!reduceMotion.matches) {
+                x += cfg.dir * autoSpeed * dtFrames;             // resume instantly
+              }
             }
           }
           wrap();
@@ -3006,6 +3014,15 @@ head.appendChild(script);
         window.addEventListener('pointermove', onMove, { passive: true });
         window.addEventListener('pointerup', onUp);
         window.addEventListener('pointercancel', onUp);
+        // If the user switches to reduced motion, stop and recentre the track.
+        if (typeof reduceMotion.addEventListener === 'function') {
+          reduceMotion.addEventListener('change', function (event) {
+            if (!event.matches) return;
+            velocity = 0;
+            x = 0;
+            track.style.transform = 'translate3d(0px,0,0)';
+          });
+        }
         // stop the browser from turning a horizontal drag into a link click / image drag
         track.addEventListener('dragstart', function (e) { e.preventDefault(); });
         track.addEventListener('click', function (e) {

@@ -60,7 +60,7 @@
       var FRICTION = 0.94;  // momentum decay after a flick (0–1, higher = longer coast)
       var MIN_VELOCITY = 0.05;  // below this, momentum stops
       var DRAG_SLOP = 6;     // px of horizontal movement before we take over the gesture
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       function initTrack(cfg) {
         var track = document.querySelector(cfg.selector);
         if (!track) return null;
@@ -107,7 +107,9 @@
               velocity *= Math.pow(FRICTION, dtFrames);
             } else {
               velocity = 0;
-              x += cfg.dir * autoSpeed * dtFrames;               // resume instantly
+              if (!reduceMotion.matches) {
+                x += cfg.dir * autoSpeed * dtFrames;             // resume instantly
+              }
             }
           }
           wrap();
@@ -158,6 +160,15 @@
         window.addEventListener('pointermove', onMove, { passive: true });
         window.addEventListener('pointerup', onUp);
         window.addEventListener('pointercancel', onUp);
+        // If the user switches to reduced motion, stop and recentre the track.
+        if (typeof reduceMotion.addEventListener === 'function') {
+          reduceMotion.addEventListener('change', function (event) {
+            if (!event.matches) return;
+            velocity = 0;
+            x = 0;
+            track.style.transform = 'translate3d(0px,0,0)';
+          });
+        }
         // stop the browser from turning a horizontal drag into a link click / image drag
         track.addEventListener('dragstart', function (e) { e.preventDefault(); });
         track.addEventListener('click', function (e) {
