@@ -583,6 +583,22 @@
   }
 }
 
+/* Keep the plans readable between the mobile stack and the 4-up desktop
+ * layout. The flex/width approach still works when pricing.js sets
+ * display:flex inline for the monthly/yearly panels. */
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .pricing-plans {
+    flex-flow: row wrap;
+    justify-content: center;
+    align-items: stretch;
+  }
+
+  .pricing-plans .plan-card {
+    width: calc(50% - 8px);
+    max-width: 420px;
+  }
+}
+
 @media screen and (max-width: 991px) {
   .pricing-heading {
     font-size: 2.5rem;
