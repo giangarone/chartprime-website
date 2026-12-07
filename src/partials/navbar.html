@@ -1,17 +1,17 @@
   <div data-w-id="402302c9-d66c-12f2-a22e-2caa2fa9b16f" data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="n-nav w-nav">
     <div class="n-nav-content">
-      <a href="index.html" <!-- @home-current -->class="brand brand_v2 w-nav-brand<!-- @home-class -->"><img width="168" loading="eager" alt="ChartPrime" src="images/chartprime-logo.svg" class="n-nav-logo"></a>
-      <nav role="navigation" class="nav-menu nav-menu_v2 w-nav-menu">
+      <a href="index.html" <!-- @home-current -->class="brand brand_v2 w-nav-brand<!-- @home-class -->"><img width="168" loading="eager" alt="ChartPrime" src="images/chartprime-logo.svg" class="n-nav-logo" height="111"></a>
+      <nav id="site-nav-menu" role="navigation" class="nav-menu nav-menu_v2 w-nav-menu">
         <a href="https://discord.gg/chartprime" target="_blank" class="n-nav-link w-nav-link">Discord</a>
         <a href="affiliate-program.html" class="n-nav-link w-nav-link">Affiliate</a>
         <a href="<!-- @cta-href -->" class="n-nav-link w-nav-link">Pricing</a>
         <div class="_w-navbar-dd">
           <div data-delay="0" data-hover="true" class="navbar-dd w-dropdown">
-            <div class="n-nav-dropdown w-dropdown-toggle">
+            <div id="indicators-toggle" class="n-nav-dropdown w-dropdown-toggle" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="indicators-menu">
               <div>Indicators</div>
-              <div class="nav-dropdown-icon w-icon-dropdown-toggle"></div>
+              <div class="nav-dropdown-icon w-icon-dropdown-toggle" aria-hidden="true"></div>
             </div>
-            <nav class="nav-dd-list w-dropdown-list">
+            <nav id="indicators-menu" class="nav-dd-list w-dropdown-list">
               <a href="https://docs.chartprime.com/" target="_blank" class="nav-dropdown-link nav-dropdown-link-top w-dropdown-link">Documentation</a>
               <a href="strategies.html" class="nav-dropdown-link w-dropdown-link">Strategy</a>
               <a href="updates.html" class="nav-dropdown-link nav-dropdown-link-btm w-dropdown-link">Updates</a>
@@ -29,8 +29,8 @@
           <div class="btn-text nav-btn">Get ChartPrime</div>
         </div>
       </a>
-      <div class="menu-button w-nav-button">
-        <div class="icon w-icon-nav-menu"></div>
+      <div class="menu-button w-nav-button" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav-menu">
+        <div class="icon w-icon-nav-menu" aria-hidden="true"></div>
       </div>
     </div>
     <div class="w-embed">
