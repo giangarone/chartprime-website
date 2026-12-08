@@ -808,7 +808,8 @@ background: linear-gradient(115deg,
 
 /* == Homepage hero == */
 .homepage-hero,
-.home-features {
+.home-features,
+#home-panel .new-tag-frame {
   --aurora-background: var(--soft-black);
   --aurora-base: #6557ff;
   --aurora-highlight: #aa3fff;
@@ -864,38 +865,6 @@ background: linear-gradient(115deg,
   margin-inline: auto;
   padding-block: var(--hero-inset) clamp(22px, 2.2vw, 34px);
 }
-.homepage-hero .new-tag-frame {
-  width: fit-content;
-  margin-inline: auto;
-  padding: 1px;
-  background-color: hsl(0 0% 3% / 60%);
-}
-.homepage-hero .new-tag-content {
-  background-color: transparent;
-}
-.homepage-hero .rotating-tag-stroke {
-  inset: 0;
-  width: auto;
-  aspect-ratio: auto;
-  padding: inherit;
-  border-radius: inherit;
-  pointer-events: none;
-  background: var(--stroke);
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  /* Keep the mask aligned with the pill while the gradient rotates inside it. */
-  animation: none;
-}
-.homepage-hero .rotating-tag-stroke::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  transform: translate(-50%, -50%);
-  background: linear-gradient(transparent, var(--aurora-base) 20%, var(--aurora-highlight) 40%, var(--aurora-amber) 60%, var(--aurora-vermilion) 80%, transparent);
-}
 .homepage-hero .new-hero-heading {
   margin: 0;
   font-size: clamp(36px, 4vw, 54px);
@@ -904,9 +873,11 @@ background: linear-gradient(115deg,
   text-wrap: balance;
 }
 .homepage-hero .new-hero-subheading {
+  max-width: 600px;
   margin: 22px auto 0;
   font-size: 15px;
   line-height: 1.8;
+  text-wrap: balance;
 }
 .homepage-hero .hero-actions {
   display: flex;
@@ -997,9 +968,6 @@ background: linear-gradient(115deg,
   .homepage-hero [data-hero-entrance-pending] {
     opacity: 0;
   }
-  .homepage-hero .rotating-tag-stroke::before {
-    animation: cp-video-border-orbit 8s linear infinite;
-  }
   .homepage-hero .n-hero-video-stroke::before {
     content: '';
     position: absolute;
@@ -1075,9 +1043,6 @@ background: linear-gradient(115deg,
   .homepage-hero .new-hero-subheading {
     max-width: 330px;
     font-size: 13px;
-  }
-  .homepage-hero .hero-desktop-break {
-    display: none;
   }
   .homepage-hero .hero-actions {
     margin-top: 28px;
@@ -1703,10 +1668,47 @@ video.product-showcase__frame {
   }
 }
 
-/* == MarketStream tabs == */
+/* == MarketStream showcase == */
 *{box-sizing:border-box;margin:0;padding:0;}
 #home-panel {
   overflow: clip;
+}
+#home-panel .new-tag-frame {
+  width: fit-content;
+  margin: 0 auto;
+  padding: 1px;
+  background-color: hsl(0 0% 3% / 60%);
+}
+#home-panel .new-tag-content {
+  background-color: transparent;
+}
+#home-panel .rotating-tag-stroke {
+  inset: 0;
+  width: auto;
+  aspect-ratio: auto;
+  padding: inherit;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--stroke);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  /* Keep the mask aligned with the pill while the gradient rotates inside it. */
+  animation: none;
+}
+#home-panel .rotating-tag-stroke::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(transparent, var(--aurora-base) 20%, var(--aurora-highlight) 40%, var(--aurora-amber) 60%, var(--aurora-vermilion) 80%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home-panel .rotating-tag-stroke::before {
+    animation: cp-video-border-orbit 8s linear infinite;
+  }
 }
 .cp-inner{
   position:relative;
