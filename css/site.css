@@ -1674,6 +1674,7 @@ video.product-showcase__frame {
   flex-direction:column;
 }
 .cp-ind-title{
+  margin-top:0;
   margin-bottom:20px;
   color:#fff;
   font-size:32px;
