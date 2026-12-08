@@ -838,7 +838,7 @@ background: linear-gradient(115deg,
   mask-image: linear-gradient(#000 62%, transparent);
 }
 .homepage-hero .hero-stage {
-  width: min(750px, calc(100% - var(--hero-gutter)));
+  width: min(1000px, calc(100% - var(--hero-gutter)));
   margin-inline: auto;
   padding-block: var(--hero-inset) clamp(22px, 2.2vw, 34px);
 }
@@ -852,15 +852,15 @@ background: linear-gradient(115deg,
 .homepage-hero .new-hero-subheading {
   max-width: 600px;
   margin: 22px auto 0;
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.8;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .homepage-hero .hero-actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
+  gap: 24px;
   margin-top: 31px;
 }
 .homepage-hero .hero-platform {
@@ -869,7 +869,7 @@ background: linear-gradient(115deg,
   gap: 8px;
   margin: 0;
   color: #d9d9d9;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -1008,9 +1008,6 @@ background: linear-gradient(115deg,
     --hero-inset: 104px;
     padding-bottom: 95px;
   }
-  .homepage-hero .new-hero-subheading {
-    font-size: 16px;
-  }
 }
 @media (min-width: 1101px) {
   .homepage-hero .main-hero-video {
@@ -1042,7 +1039,6 @@ background: linear-gradient(115deg,
   }
   .homepage-hero .new-hero-subheading {
     max-width: 330px;
-    font-size: 13px;
   }
   .homepage-hero .hero-actions {
     margin-top: 28px;
