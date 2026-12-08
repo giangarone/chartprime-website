@@ -23,7 +23,7 @@ window.cpAurora = (() => {
     }
   `;
 
-  // The homepage uses the site's brand palette and full-height framing.
+  // Hero framing is independent of the color palette.
   const fragmentSource = (steps, brandHero) => `#version 300 es
     #define BRAND_HERO ${brandHero ? 1 : 0}
     precision highp float;
@@ -37,6 +37,7 @@ window.cpAurora = (() => {
     uniform vec3 uHighlight;
     uniform vec3 uAmber;
     uniform vec3 uVermilion;
+    uniform float uUseBrandPalette;
     uniform vec3 uStarsColor;
     uniform float uStarGain;
     uniform sampler3D uNoise;
@@ -140,16 +141,17 @@ window.cpAurora = (() => {
       vec3 direction = normalize(forward * 1.73205 + right * screen.x + up * screen.y);
       // Give the headline some separation from the brightest parts of the curtains.
       float exposure = mix(0.55, 0.82, smoothstep(0.0, 0.9, abs(2.0 * sceneUv.x - 1.0)));
-      #if BRAND_HERO
-        vec2 glow = traceAurora(direction) * fade;
+      vec2 glow = traceAurora(direction);
+      vec3 light;
+      if (uUseBrandPalette > 0.5) {
+        vec2 fadedGlow = glow * fade;
         float hue = sceneUv.x + 0.12 * (sceneUv.y - 0.5) + 0.025 * sin(4.0 * sceneUv.y + uTime * 0.2);
-        vec3 aurora = brandPalette(hue) * toneMap(vec3(glow.x + glow.y));
-        vec3 light = pow(aurora, vec3(1.0 / 2.2)) * exposure;
-      #else
-        vec2 glow = traceAurora(direction);
+        vec3 aurora = brandPalette(hue) * toneMap(vec3(fadedGlow.x + fadedGlow.y));
+        light = pow(aurora, vec3(1.0 / 2.2)) * exposure;
+      } else {
         vec3 aurora = pow(toneMap((uBase * glow.x + uHighlight * glow.y) * fade), vec3(1.0 / 2.2));
-        vec3 light = aurora * exposure + uStarsColor * (uStarGain * stars(direction) * fade);
-      #endif
+        light = aurora * exposure + uStarsColor * (uStarGain * stars(direction) * fade);
+      }
       fragColor = vec4(uBackground + (1.0 - uBackground) * light, 1.0);
     }
   `;
@@ -243,11 +245,12 @@ window.cpAurora = (() => {
     gl.enableVertexAttribArray(position);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
     const locations = {};
-    for (const name of ['uTime', 'uAspect', 'uBackground', 'uBase', 'uHighlight', 'uAmber', 'uVermilion', 'uStarsColor', 'uStarGain']) {
+    for (const name of ['uTime', 'uAspect', 'uBackground', 'uBase', 'uHighlight', 'uAmber', 'uVermilion', 'uUseBrandPalette', 'uStarsColor', 'uStarGain']) {
       locations[name] = gl.getUniformLocation(program, name);
     }
     gl.uniform3fv(locations.uStarsColor, STAR_COLOR);
     gl.uniform1f(locations.uStarGain, 0);
+    gl.uniform1f(locations.uUseBrandPalette, brandHero ? 1 : 0);
     return {
       gl,
       setUniform3(name, rgb) {

@@ -134,7 +134,7 @@
       </div>
     </section>
     <section id="home-features" class="new-section section-grid home-features homepage-section-reveal">
-      <div class="hero-aurora" aria-hidden="true"><canvas></canvas></div>
+      <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
       <div class="new-section-content">
         <div class="section-header">
           <h2 class="section-heading showcase-heading">200+ game-changing tools</h2>
@@ -785,9 +785,6 @@
       </div>
     </section>
     <script>
-window.cpAurora?.createBrandScene(document.querySelector('#home-features .hero-aurora canvas'));
-    </script>
-    <script>
 (() => {
   const frameIntervalMs = 40;
   function mountShowcaseAuroras() {
@@ -807,8 +804,10 @@ window.cpAurora?.createBrandScene(document.querySelector('#home-features .hero-a
       // Cache each canvas's colors in the shader's linear color space.
       for (const canvas of canvases) {
         const style = getComputedStyle(canvas);
-        const palette = {};
-        for (const name of ['background', 'base', 'highlight']) {
+        const palette = { useBrandPalette: canvas.hasAttribute('data-aurora-brand-palette') };
+        const colors = ['background', 'base', 'highlight'];
+        if (palette.useBrandPalette) colors.push('amber', 'vermilion');
+        for (const name of colors) {
           const rgb = window.cpAurora.readColor(style, '--aurora-' + name);
           palette[name] = name === 'background' ? rgb : window.cpAurora.toLinear(rgb);
         }
@@ -841,6 +840,11 @@ window.cpAurora?.createBrandScene(document.querySelector('#home-features .hero-a
           renderer.setUniform3('uBackground', palette.background);
           renderer.setUniform3('uBase', palette.base);
           renderer.setUniform3('uHighlight', palette.highlight);
+          renderer.setUniform1('uUseBrandPalette', palette.useBrandPalette ? 1 : 0);
+          if (palette.useBrandPalette) {
+            renderer.setUniform3('uAmber', palette.amber);
+            renderer.setUniform3('uVermilion', palette.vermilion);
+          }
           renderer.draw(time);
           context.drawImage(source, 0, 0);
           canvas.classList.add('is-ready');
@@ -2086,7 +2090,7 @@ window.cpAurora?.createBrandScene(document.querySelector('#home-features .hero-a
         </div>
         <div class="w-embed">
           <div class="cp-inner">
-            <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
+            <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260" data-aurora-brand-palette></canvas></div>
             <div class="cp-tab-menu">
               <div class="pricing-tabs" id="cpTabs" role="tablist" aria-label="MarketStream features">
                 <button class="pricing-tab is-selected" id="marketstream-tab-0" type="button" role="tab" aria-selected="true" aria-controls="panel0">

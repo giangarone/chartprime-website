@@ -785,8 +785,8 @@ background: linear-gradient(115deg,
 
 /* == Homepage hero == */
 .homepage-hero,
-.home-features,
-#home-panel .new-tag-frame {
+#home-panel .new-tag-frame,
+.cp-inner > .product-showcase__aurora {
   --aurora-background: var(--soft-black);
   --aurora-base: #6557ff;
   --aurora-highlight: #aa3fff;
@@ -1552,12 +1552,14 @@ video.product-showcase__frame {
 .home-features {
   isolation: isolate;
 }
-.home-features::before {
-  content: none;
-}
-.home-features > .hero-aurora {
-  inset-block-start: 100px;
-  mask-image: linear-gradient(transparent, #000 12% 72%, transparent);
+.home-features > .product-showcase__aurora {
+  --aurora-background: var(--soft-black);
+  --aurora-base: #ba152e;
+  --aurora-highlight: #ff5266;
+  inset-block: 100px auto;
+  inset-inline: max(clamp(20px, 4vw, 64px), calc((100% - 1200px) / 2));
+  height: clamp(260px, 36vw, 480px);
+  background: radial-gradient(ellipse 54% 62% at 76% 38%, #ba152e40, transparent 80%);
 }
 
 /* == MarketStream showcase == */
@@ -1613,12 +1615,14 @@ video.product-showcase__frame {
   font-family:'Plus Jakarta Sans',sans-serif;
 }
 .cp-inner > .product-showcase__aurora {
-  --aurora-background: #080808;
-  --aurora-base: #ba152e;
-  --aurora-highlight: #ff5266;
   inset: clamp(-88px, -6vw, -56px) -11% auto 14%;
   height: clamp(260px, 36vw, 480px);
-  background: radial-gradient(ellipse 54% 62% at 76% 38%, #ba152e40, transparent 80%);
+  background: radial-gradient(ellipse 54% 62% at 76% 38%,
+    color-mix(in srgb, var(--aurora-base) 25%, transparent),
+    color-mix(in srgb, var(--aurora-highlight) 20%, transparent) 24%,
+    color-mix(in srgb, var(--aurora-amber) 12%, transparent) 48%,
+    color-mix(in srgb, var(--aurora-vermilion) 8%, transparent) 64%,
+    transparent 80%);
 }
 /* TABS */
 /* Reuse the checkout pill tab styles (.pricing-tab). */
