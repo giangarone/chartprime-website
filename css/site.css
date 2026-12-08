@@ -941,7 +941,7 @@ background: linear-gradient(115deg,
   margin: 0 auto;
 }
 .homepage-hero .n-hero-video-stroke {
-  --cp-video-border-width: 1.5px;
+  --cp-video-border-width: 1px;
   position: relative;
   isolation: isolate;
   width: 100%;
