@@ -1,12 +1,13 @@
 (() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const holdDuration = 5000;
-  const fadeDuration = 300;
+  const wipeDuration = 400;
 
   document.querySelectorAll('[data-indicator-animations]').forEach(gallery => {
     const clips = gallery.dataset.indicatorAnimations.split(' ');
     let index = 0;
     let frame;
+    let cover;
     let holdTimer;
     let finishedHolding = false;
     let visible = !('IntersectionObserver' in window);
@@ -25,12 +26,16 @@
     async function advance() {
       finishedHolding = false;
       const current = frame;
-      const fade = current.animate({ opacity: [1, 0] }, {
-        duration: fadeDuration,
-        easing: 'ease',
+      cover = document.createElement('div');
+      cover.className = 'product-showcase__wipe';
+      cover.setAttribute('aria-hidden', 'true');
+      gallery.append(cover);
+      const wipe = cover.animate({ transform: ['scaleX(0)', 'scaleX(1)'] }, {
+        duration: wipeDuration,
+        easing: 'ease-in-out',
         fill: 'forwards'
       });
-      await fade.finished;
+      await wipe.finished;
 
       if (frame !== current) return;
       index = (index + 1) % clips.length;
@@ -49,6 +54,16 @@
       if (event.data === 'indicator-animation-ready') {
         frame.classList.add('is-ready');
         gallery.classList.add('is-playing');
+
+        const currentCover = cover;
+        if (currentCover) {
+          // Let the incoming iframe paint behind the cover before uncovering it.
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (cover !== currentCover) return;
+            cover.remove();
+            cover = undefined;
+          }));
+        }
       } else if (event.data === 'indicator-animation-ended') {
         holdTimer = setTimeout(() => {
           finishedHolding = true;
@@ -73,6 +88,8 @@
         clearTimeout(holdTimer);
         frame?.remove();
         frame = undefined;
+        cover?.remove();
+        cover = undefined;
         index = 0;
         finishedHolding = false;
         gallery.classList.remove('is-playing');

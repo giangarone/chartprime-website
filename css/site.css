@@ -1496,6 +1496,14 @@ text-decoration: underline dotted #b3b3b3;
 .product-showcase__animation.is-ready {
   visibility: visible;
 }
+.product-showcase__wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: inherit;
+  pointer-events: none;
+  transform-origin: left;
+}
 .product-showcase__frame {
   display: block;
   width: 100%;

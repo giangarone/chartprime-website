@@ -72,10 +72,6 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      [data-candle]:not(.badge) {
-        transition: opacity 135ms ease-out;
-      }
-
       .chart.is-revealing .badge:not(.awaiting-candle) {
         animation: signal-brighten 480ms ease-out;
       }
@@ -88,7 +84,7 @@
     }
 
     .awaiting-candle {
-      opacity: 0;
+      visibility: hidden;
     }
   </style>
 </head>
@@ -136,7 +132,6 @@
               color-interpolation-filters="sRGB">
         <feGaussianBlur stdDeviation=".43"/>
       </filter>
-      <path id="check" d="M-3.8 .3l.9 3L4.7-3.6"/>
       <path id="strong-badge" d="M-25.5 0h19l5-5.1a2.2 2.2 0 0 1 3 0L6.5 0h19
         a2.4 2.4 0 0 1 2.4 2.4v23a2.4 2.4 0 0 1-2.4 2.4h-51
         a2.4 2.4 0 0 1-2.4-2.4v-23A2.4 2.4 0 0 1-25.5 0Z"/>
@@ -580,13 +575,13 @@
     </g>
 
     <g aria-hidden="true">
-      <use class="check" href="#check" x="189.1" y="395.7" color="#6549b4" data-candle="27"/>
-      <use class="check" href="#check" x="250" y="273.4" color="#b13d58" data-candle="37"/>
-      <use class="check" href="#check" x="352" y="544.1" color="#6549b4" data-candle="51"/>
-      <use class="check" href="#check" x="591.6" y="206.1" color="#6549b4" data-candle="86"/>
-      <use class="check" href="#check" x="618.9" y="129" color="#b13d58" data-candle="90"/>
-      <use class="check" href="#check" x="797.1" y="427.7" color="#6549b4" data-candle="116"/>
-      <use class="check" href="#check" x="871" y="624.7" color="#b13d58" data-candle="127"/>
+      <path class="check" transform="translate(189.1 395.7)" d="M-3.8 .3l.9 3L4.7-3.6" color="#6549b4" data-candle="27"/>
+      <path class="check" transform="translate(250 273.4)" d="M-3.8 .3l.9 3L4.7-3.6" color="#b13d58" data-candle="37"/>
+      <path class="check" transform="translate(352 544.1)" d="M-3.8 .3l.9 3L4.7-3.6" color="#6549b4" data-candle="51"/>
+      <path class="check" transform="translate(591.6 206.1)" d="M-3.8 .3l.9 3L4.7-3.6" color="#6549b4" data-candle="86"/>
+      <path class="check" transform="translate(618.9 129)" d="M-3.8 .3l.9 3L4.7-3.6" color="#b13d58" data-candle="90"/>
+      <path class="check" transform="translate(797.1 427.7)" d="M-3.8 .3l.9 3L4.7-3.6" color="#6549b4" data-candle="116"/>
+      <path class="check" transform="translate(871 624.7)" d="M-3.8 .3l.9 3L4.7-3.6" color="#b13d58" data-candle="127"/>
 
       <g class="badge strong" transform="translate(125.7 574)" data-candle="18">
         <use href="#strong-badge"/>
