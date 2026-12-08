@@ -794,7 +794,7 @@ background: linear-gradient(115deg,
   --aurora-vermilion: #f8522e;
 }
 .homepage-hero {
-  --hero-inset: 100px;
+  --hero-inset: 128px;
   --hero-gutter: 96px;
   position: relative;
   isolation: isolate;
@@ -1005,7 +1005,7 @@ background: linear-gradient(115deg,
 }
 @media (min-width: 1600px) {
   .homepage-hero {
-    --hero-inset: 104px;
+    --hero-inset: 132px;
     padding-bottom: 95px;
   }
 }
