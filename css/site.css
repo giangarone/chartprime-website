@@ -794,7 +794,7 @@ background: linear-gradient(115deg,
   --aurora-vermilion: #f8522e;
 }
 .homepage-hero {
-  --hero-inset: 79px;
+  --hero-inset: 55px;
   --hero-gutter: 96px;
   position: relative;
   isolation: isolate;
@@ -841,6 +841,26 @@ background: linear-gradient(115deg,
   width: min(750px, calc(100% - var(--hero-gutter)));
   margin-inline: auto;
   padding-block: var(--hero-inset) clamp(22px, 2.2vw, 34px);
+}
+.homepage-hero .hero-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 6px 12px;
+  border: 1px solid #ffffff26;
+  border-radius: 999px;
+  background: #171717cc;
+  color: #d9d9d9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.homepage-hero .hero-platform-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--soft-white);
+  font-weight: 700;
 }
 .homepage-hero .new-hero-heading {
   margin: 0;
@@ -982,7 +1002,7 @@ background: linear-gradient(115deg,
 }
 @media (min-width: 1600px) {
   .homepage-hero {
-    --hero-inset: 82px;
+    --hero-inset: 58px;
     padding-bottom: 95px;
   }
   .homepage-hero .new-hero-subheading {
@@ -1001,7 +1021,7 @@ background: linear-gradient(115deg,
 }
 @media (max-width: 850px) {
   .homepage-hero {
-    --hero-inset: 56px;
+    --hero-inset: 38px;
     padding-bottom: 72px;
   }
   .homepage-hero .main-hero-video {
@@ -1010,7 +1030,7 @@ background: linear-gradient(115deg,
 }
 @media (max-width: 640px) {
   .homepage-hero {
-    --hero-inset: 43px;
+    --hero-inset: 25px;
     --hero-gutter: 40px;
     padding-bottom: 40px;
   }
@@ -1347,6 +1367,12 @@ text-decoration: underline dotted #b3b3b3;
     linear-gradient(to bottom, transparent, #000 20% 72%, transparent 96%),
     linear-gradient(to right, transparent, #000 26% 85%, transparent);
   mask-composite: intersect;
+}
+/* Full-strength ribbons behind the three main product demos on desktop. */
+@media (min-width: 901px) {
+  .product-showcase__row > .product-showcase__aurora {
+    opacity: 1;
+  }
 }
 .product-showcase__aurora > canvas {
   display: block;
