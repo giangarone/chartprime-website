@@ -860,7 +860,7 @@ background: linear-gradient(115deg,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 11px;
+  gap: 20px;
   margin-top: 31px;
 }
 .homepage-hero .hero-platform {
@@ -870,6 +870,7 @@ background: linear-gradient(115deg,
   margin: 0;
   color: #d9d9d9;
   font-size: 12px;
+  font-weight: 500;
   line-height: 1.5;
 }
 .homepage-hero .hero-platform-brand {
@@ -878,6 +879,10 @@ background: linear-gradient(115deg,
   gap: 5px;
   color: var(--soft-white);
   font-weight: 700;
+}
+.homepage-hero .hero-platform-brand img {
+  width: 22px;
+  height: 11px;
 }
 .homepage-hero .hero-stats {
   display: grid;
