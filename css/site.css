@@ -909,6 +909,7 @@ background: linear-gradient(115deg,
 .homepage-hero .hero-stat dt {
   color: #d9d9d9;
   font-size: 12px;
+  font-weight: 500;
   line-height: 1.5;
   text-wrap: balance;
 }
