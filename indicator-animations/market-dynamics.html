@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Market Dynamics Candlestick Chart</title>
+  <style>
+    html {
+      color-scheme: dark;
+      background: #0c0c0c;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      place-items: center;
+    }
+
+    .chart {
+      display: block;
+      width: min(100%, calc(100vh * 16 / 11));
+      width: min(100%, calc(100dvh * 16 / 11));
+      height: auto;
+    }
+
+    .chart text {
+      font-family: Arial, sans-serif;
+    }
+
+    text.signal-letter {
+      fill: #edf2e6;
+      font-size: 18px;
+      text-anchor: middle;
+      stroke-width: .28;
+    }
+
+    text.callout-text {
+      fill: #eeeef0;
+      font-family: Avenir, Arial, sans-serif;
+      font-size: 19px;
+      text-anchor: middle;
+      stroke: #34373f;
+      stroke-width: .24;
+    }
+
+    .sentiment-text {
+      font-size: 10.6px;
+      letter-spacing: .48px;
+      stroke-width: .22;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .chart [data-reveal-at]:not(.signal, #sentiment-panel) {
+        transition: opacity 160ms ease-out;
+      }
+
+      .chart.is-revealing .signal:not(.awaiting-candle) {
+        animation: signal-brighten 480ms ease-out;
+      }
+
+      @keyframes signal-brighten {
+        from, 25% {
+          filter: brightness(1.25);
+        }
+      }
+    }
+
+    .chart .awaiting-candle {
+      opacity: 0;
+    }
+
+    @media (max-width: 650px) {
+      .chart [filter] {
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 825"
+       role="img" aria-labelledby="market-title market-description">
+    <title id="market-title">Market Dynamics candlestick chart</title>
+    <desc id="market-description">
+      Candlesticks form a falling wedge before breaking upward and reaching the marked target.
+      The sentiment panel shows Bull 72.52 percent, Bear 27.48 percent, and a delta of 386326.
+    </desc>
+
+    <defs>
+      <filter id="market-candle-edges" x="-2%" y="-2%" width="104%" height="104%"
+              color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="1 5 1 5 25 5 1 5 1" divisor="49" edgeMode="none"/>
+      </filter>
+      <filter id="market-line-edges" x="-4%" y="-4%" width="108%" height="108%"
+              color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="1 8 1 8 64 8 1 8 1" divisor="100" edgeMode="none"/>
+      </filter>
+      <filter id="market-text-edges" x="-10%" y="-25%" width="120%" height="150%"
+              color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="1 9 1 9 81 9 1 9 1" divisor="121" edgeMode="none"/>
+      </filter>
+      <linearGradient id="market-break-dot" x2="0" y2="1">
+        <stop offset="0" stop-color="#83ff55"/>
+        <stop offset=".28" stop-color="#70e649"/>
+        <stop offset=".58" stop-color="#5cb93b"/>
+        <stop offset="1" stop-color="#428d2a"/>
+      </linearGradient>
+      <path id="market-buy-label"
+            d="M0 0L8.1 7.4H11.2Q15.7 7.4 15.7 12V43.2Q15.7 47 11.2 47H-11.2Q-15.7 47-15.7 43.2V12Q-15.7 7.4-11.2 7.4H-8.1Z"/>
+      <clipPath id="market-candle-clip">
+        <rect id="market-candle-reveal" width="1200" height="825"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1200" height="825" fill="#0c0c0c"/>
+
+    <g id="sentiment-panel" data-reveal-at="20">
+      <g filter="url(#market-line-edges)">
+        <path fill="#22252d" d="M149.7 679.2H1091.5V730H149.7Z"/>
+        <path fill="#3a6933" d="M149.7 679.2H706.2V704.55H149.7Z"/>
+        <path fill="#5d2022" d="M149.7 704.55H374.9V730H149.7Z"/>
+        <path fill="#2a5741" d="M930.55 679.2H1091.5V730H930.55Z"/>
+        <path d="M149.7 673.3V730M1091.5 679.2V730" stroke="#516856" stroke-width=".7"/>
+        <path d="M149.7 679.55H1091.5M149.7 729.65H1091.5" stroke="#c1d7c3" stroke-opacity=".15"/>
+        <path d="M149.7 704.5H930.55M930.55 679.4V730" fill="none" stroke="#83ad95"
+              stroke-width="1" stroke-dasharray="5.4 6.2"/>
+      </g>
+      <g class="sentiment-text" filter="url(#market-text-edges)">
+        <text x="693.2" y="695.7" text-anchor="end" fill="#bbd5b4" stroke="#3a6933">Bull % : 72.52</text>
+        <text x="364.7" y="721.15" text-anchor="end" fill="#ead7dc" stroke="#5d2022">Bear % : 27.48</text>
+        <text x="1010.3" y="708.3" text-anchor="middle" fill="#d8e8df" stroke="#2a5741">Delta: 386326</text>
+      </g>
+    </g>
+
+    <g id="market-guides" filter="url(#market-line-edges)" fill="none" stroke-width="1.8"
+       stroke="#8c8f94" stroke-dasharray="10.6 12.33">
+      <path d="M422.4 253.9V538.02" data-reveal-at="57"/>
+      <path d="M909 178.6V464.9" data-reveal-at="123"/>
+    </g>
+
+    <g clip-path="url(#market-candle-clip)" aria-hidden="true">
+      <g id="market-candles" filter="url(#market-candle-edges)"></g>
+    </g>
+
+    <g id="market-trend-lines" data-reveal-at="57" filter="url(#market-line-edges)" fill="none">
+      <path d="M422.3 254.1L1031.2 518.12" stroke="#ececeb" stroke-width="2.02"/>
+      <path d="M422.3 538.02L1031.2 581.3" stroke="#babbbc" stroke-width="1.95"/>
+    </g>
+
+    <g id="falling-label" data-reveal-at="57" aria-label="FALLING" text-anchor="middle" fill="#4e789c" font-weight="700"
+       font-size="9.5" filter="url(#market-text-edges)">
+      <text x="406.2" y="257.1">F</text>
+      <text x="405.7" y="304.5">A</text>
+      <text x="406.5" y="352.15">L</text>
+      <text x="406.5" y="399.65">L</text>
+      <text x="407.1" y="446.95">I</text>
+      <text x="406.3" y="494.2">N</text>
+      <text x="405.9" y="541.6">G</text>
+    </g>
+
+    <g id="market-target-guide" data-reveal-at="141" filter="url(#market-line-edges)">
+      <path d="M908.4 181.05H1043" fill="none" stroke="#78bd64" stroke-width="1.85" stroke-dasharray="10.8 12.2"/>
+      <path d="M895.3 173V190.2" stroke="#898e94" stroke-width="1.35"/>
+      <path d="M874 168.45H892.6M874 172.65H892.6M874 176.85H892.6
+               M874 181.05H892.6M874 185.25H892.6M874 189.45H892.6"
+            fill="none" stroke="#79ba67" stroke-width="2.14"/>
+    </g>
+
+    <g id="market-callouts" filter="url(#market-text-edges)">
+      <g id="first-buy" class="signal" data-reveal-at="21" transform="translate(157 625.65)">
+        <use href="#market-buy-label" fill="#43912c" stroke="#66a851" stroke-width="1.5"/>
+        <text class="signal-letter" x="1.1" y="33.6" stroke="#43912c">B</text>
+      </g>
+      <g id="sell-signal" class="signal" data-reveal-at="58" transform="translate(429.95 232.05)">
+        <path d="M-12.4 0H12.4Q15.8 0 15.8 3.6V35.3Q15.8 39.3 12.1 39.3H8.8L0 47L-8.8 39.3H-12.1Q-15.8 39.3-15.8 35.3V3.6Q-15.8 0-12.4 0Z"
+              fill="#951e21" stroke="#ac393e" stroke-width="1.45"/>
+        <text class="signal-letter" x=".7" y="27.4" stroke="#951e21">S</text>
+      </g>
+      <g id="second-buy" class="signal" data-reveal-at="119" transform="translate(879.65 504.3)">
+        <use href="#market-buy-label" fill="#43912c" stroke="#66a851" stroke-width="1.5"/>
+        <text class="signal-letter" x=".6" y="33.7" stroke="#43912c">B</text>
+      </g>
+      <g id="market-pattern-break" class="signal" data-reveal-at="123">
+        <path d="M941.5 471.15H1083.3Q1087 471.15 1087 474.85V502.8Q1087 506.4 1083.3 506.4H941.5Q937.8 506.4 937.8 502.8V499.3L929.55 488.6L937.8 478.3V474.85Q937.8 471.15 941.5 471.15Z"
+              fill="#363a42" fill-opacity=".94"/>
+        <text class="callout-text" x="1010.8" y="496.0" textLength="121.15" lengthAdjust="spacingAndGlyphs">Pattern Break</text>
+        <circle cx="909.3" cy="488.45" r="8.15" fill="url(#market-break-dot)" stroke="#34742a" stroke-width=".65"/>
+      </g>
+      <g id="market-target-hit" class="signal" data-reveal-at="141">
+        <path d="M740 162.8H850.85Q853 162.8 853 165V171L858.9 180.2L853 189.65V195.7Q853 197.75 850.9 197.75H740Q737.4 197.75 737.4 195.3V165.2Q737.4 162.8 740 162.8Z"
+              fill="#34373f"/>
+        <text class="callout-text" x="794.8" y="187.7" textLength="88.4" lengthAdjust="spacingAndGlyphs">Target Hit</text>
+      </g>
+    </g>
+  </svg>
+
+  <script>
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const wickWidth = 1.12;
+
+    // [center x, body top, body bottom, wick top, wick bottom, body width, body color]
+    // Wicks inherit the body color of their candle.
+    const candleData = [
+      [2.65, 607.1, 612.2, 591.3, 614.6, 5, "#d82f42"],
+      [10.68, 579.7, 607.4, 578, 610, 5.27, "#c73251"],
+      [17.77, 579.6, 600.3, 566, 616, 4.84, "#dc303f"],
+      [25.18, 600, 616.3, 599, 624, 4.92, "#dc2c3e"],
+      [32.55, 615.7, 620.1, 613, 631, 5, "#c83a46"],
+      [40.01, 619.1, 630.4, 614, 633, 4.84, "#e23339"],
+      [47.29, 617.4, 630.1, 607, 634, 4.84, "#d92e3b"],
+      [54.69, 617.4, 628.3, 594, 639, 5.31, "#d03043"],
+      [62.03, 627.7, 634, 626, 688, 4.92, "#e03137"],
+      [69.41, 603.6, 633.9, 561, 646, 5.31, "#c12f50"],
+      [76.77, 602.7, 606.2, 570, 616, 5, "#c44163"],
+      [84.38, 582.2, 606, 581, 617, 5.15, "#bb3068"],
+      [91.51, 580, 583.8, 579, 600, 5, "#954f69"],
+      [99.11, 580.6, 598.3, 579, 604, 5.34, "#d12f4b"],
+      [106.10, 597.7, 624, 596, 625, 4.88, "#e73231"],
+      [113.26, 612.1, 624, 596, 668, 5.46, "#cd2f46"],
+      [120.27, 611.9, 633.4, 604, 674, 4.88, "#d92c42"],
+      [127.99, 632, 649.2, 628, 666, 4.8, "#e22d3e"],
+      [135.67, 633.2, 654.1, 630, 661, 4.84, "#d8303e"],
+      [142.41, 626.2, 632.9, 619.9, 637, 5.38, "#d03243"],
+      [149.90, 626.6, 632.8, 621.65, 637.1, 5, "#db3040"],
+      [157.15, 611.1, 626.3, 609.9, 629.4, 5, "#70e449"],
+      [164.80, 510, 606, 506, 612, 5.15, "#72e54c"],
+      [172.02, 510, 534.8, 508, 551, 4.8, "#5cb542"],
+      [179.65, 498, 535, 487, 542, 4.88, "#69c54c"],
+      [187.01, 498.2, 529.8, 496, 534, 5.31, "#5ea051"],
+      [194.03, 518.8, 530, 511, 536, 4.8, "#60b845"],
+      [201.80, 507.2, 518.9, 477, 525, 4.92, "#65cc48"],
+      [208.72, 370.6, 507.8, 368, 516, 5.19, "#6ee348"],
+      [216.33, 369, 372.1, 355, 379, 5, "#82c471"],
+      [223.94, 369.6, 373.9, 357, 378, 5, "#70e04a"],
+      [230.90, 373.8, 379.8, 362, 385, 5.19, "#76e54f"],
+      [238.51, 359.8, 379.9, 338, 388, 5.27, "#6ce447"],
+      [245.79, 357.8, 359.95, 324.5, 378, 5, "#8ce77a"],
+      [253.19, 358.3, 388.3, 330, 416, 5.19, "#6ada46"],
+      [260.81, 376.1, 388.6, 368, 391, 5.19, "#71e24b"],
+      [267.87, 376.2, 383.8, 366, 395, 4.84, "#6bdb40"],
+      [275.46, 383.6, 386.7, 375, 390, 5, "#88cb60"],
+      [282.29, 386.1, 395.8, 374, 403, 4.88, "#6ed14e"],
+      [290.01, 395.1, 401.6, 394, 434, 4.8, "#69c849"],
+      [297.12, 400.5, 418.3, 395, 425, 5.31, "#65ae4c"],
+      [304.82, 409, 418.3, 406, 420, 5.19, "#63bd47"],
+      [312.16, 409, 412, 400, 417, 5, "#7eb05f"],
+      [319.27, 411.6, 422.7, 404, 428, 5.07, "#63af4e"],
+      [326.95, 380.1, 422.8, 365, 426, 5.31, "#63be49"],
+      [334.04, 380.2, 412.8, 377, 425, 4.68, "#61b044"],
+      [341.84, 412.5, 419.9, 403, 460, 4.76, "#5ba542"],
+      [349.44, 414.6, 420.1, 413, 430, 5, "#5ea447"],
+      [356.10, 414.5, 418.4, 406, 422, 5, "#5ea246"],
+      [364.25, 417.35, 421, 409.4, 430.9, 5, "#586f5d"],
+      [370.93, 402.7, 418.8, 387, 436, 5.23, "#61ae51"],
+      [378.26, 408.2, 409.9, 400.5, 432.1, 5, "#6a8b59"],
+      [386.05, 324.4, 403.7, 320, 428, 4.88, "#71eb44"],
+      [393.09, 299.2, 325.7, 290, 333, 5.15, "#6fdf4e"],
+      [400.77, 294.5, 299.9, 288, 306, 5, "#78de4e"],
+      [408.06, 294.2, 298.1, 283, 305, 5, "#60b042"],
+      [415.51, 287.4, 297.8, 275, 314, 4.68, "#6de448"],
+      [422.25, 287.6, 311.1, 273.3, 313, 5, "#6ce345"],
+      [429.98, 304.2, 353.6, 280.5, 364, 5, "#e83135"],
+      [437.67, 349.9, 353.8, 340, 360, 5, "#a63e45"],
+      [444.70, 349.7, 352.3, 343, 356, 5, "#bb3c42"],
+      [452.22, 351.3, 390.4, 349, 397, 4.88, "#e83232"],
+      [459.25, 389.4, 532.7, 387, 535, 5.15, "#e23334"],
+      [466.95, 466.6, 532.5, 453, 540, 5.15, "#cb2e48"],
+      [474.63, 465.8, 470.3, 440, 484, 5, "#c03845"],
+      [481.74, 460.1, 470.2, 452, 472, 4.92, "#d1314c"],
+      [489.47, 435.8, 438.4, 429, 457, 5, "#b34667"],
+      [496.14, 435.8, 442.1, 427, 447, 4.8, "#c23158"],
+      [503.91, 440.8, 460.1, 424, 468, 4.84, "#d22e52"],
+      [511.27, 416.1, 459.8, 411, 462, 5.15, "#bf3366"],
+      [518.28, 415.8, 431.8, 410, 448, 4.92, "#c22f64"],
+      [526.10, 430, 436.6, 418, 439, 4.8, "#bd2f59"],
+      [533.00, 435, 438.5, 424, 444, 5, "#b33660"],
+      [540.79, 406.3, 437.9, 385, 439, 5.19, "#b92e69"],
+      [547.87, 377.8, 406.3, 370, 418, 4.88, "#af2c82"],
+      [555.40, 334.1, 377.9, 322, 402, 5.42, "#aa307e"],
+      [563.00, 333.6, 346.2, 317, 375, 5.31, "#a7317e"],
+      [570.32, 342, 346, 336, 352, 5, "#a03074"],
+      [577.73, 341.6, 353.7, 338, 356, 4.84, "#ab3189"],
+      [584.68, 352, 363.2, 348, 374, 5.11, "#af3276"],
+      [592.48, 355.7, 362.3, 342, 384, 5.46, "#ae2d86"],
+      [599.88, 355.1, 399.8, 338, 402, 4.92, "#bf2e68"],
+      [606.88, 398.2, 428, 369, 453, 5.27, "#c83154"],
+      [614.70, 423.7, 428.1, 404, 429, 5, "#b63552"],
+      [621.64, 423.7, 434.1, 411, 445, 4.99, "#ca2c52"],
+      [629.02, 433.2, 472, 420, 479, 5.23, "#d1344a"],
+      [636.80, 421.1, 471.7, 408, 473, 5.34, "#bb2c63"],
+      [643.86, 420.3, 478.2, 374, 492, 4.8, "#d22f4f"],
+      [651.40, 477.1, 496.2, 449, 514, 5.34, "#cc2e3e"],
+      [658.35, 495.4, 505.1, 487, 511, 4.88, "#e12d3a"],
+      [665.97, 492.4, 504.8, 489, 510, 4.8, "#e03044"],
+      [672.96, 491.9, 497.9, 487, 515, 5.23, "#c6394d"],
+      [680.53, 496.3, 550.1, 487, 556, 5.15, "#e43138"],
+      [688.11, 450.5, 550.1, 449, 557, 4.88, "#bf3164"],
+      [695.17, 414.5, 451.2, 391, 453, 5.34, "#ad2e6b"],
+      [702.90, 414.2, 429.7, 405, 437, 5.19, "#bb3263"],
+      [709.96, 426.4, 444.1, 420, 446, 4.8, "#bf2f62"],
+      [717.63, 415.7, 443.9, 413, 445, 4.95, "#b52e6f"],
+      [725.04, 415.1, 469.8, 413, 497, 5.27, "#be305f"],
+      [732.16, 430.4, 469.1, 428, 488, 4.88, "#c12d65"],
+      [739.87, 418.1, 431.3, 387, 443, 4.8, "#b82c67"],
+      [746.83, 417.9, 430.3, 416, 432, 5.11, "#ba2f5e"],
+      [754.32, 427.9, 430.8, 419, 433, 5, "#7c2e48"],
+      [762.01, 427.7, 445.1, 416, 447, 4.8, "#c13062"],
+      [769.09, 443.9, 454, 419, 461, 5.31, "#b73557"],
+      [776.73, 444.5, 453.6, 438, 464, 5.31, "#ba3065"],
+      [783.75, 443.9, 456.1, 432, 461, 4.88, "#ba305e"],
+      [791.33, 454.5, 484.1, 449, 486, 5.42, "#c73250"],
+      [798.19, 468.2, 484.2, 460, 485, 4.8, "#c92f5b"],
+      [805.95, 467.9, 487.7, 466, 489, 4.84, "#cd2f52"],
+      [813.65, 466.2, 487.6, 432, 503, 4.95, "#c53060"],
+      [820.65, 454.8, 466.5, 441, 488, 5.23, "#be2d62"],
+      [828.10, 454.5, 514, 443, 516, 4.8, "#d82e49"],
+      [835.16, 512.1, 525.5, 503, 529, 5.19, "#ce2f48"],
+      [842.73, 524.2, 533.8, 517, 540, 5.23, "#ce2d40"],
+      [850.43, 532.1, 543.7, 524, 560, 4.92, "#de2c3c"],
+      [857.53, 507.5, 543.5, 487, 546, 4.64, "#d1324f"],
+      [865.06, 490.3, 507.8, 448, 510, 5.23, "#bc2d59"],
+      [871.99, 489.5, 494.2, 465, 503, 5, "#a73653"],
+      [879.72, 466.6, 493.5, 457, 500, 4.88, "#5eb745"],
+      [887.53, 466.6, 478.2, 457, 483, 4.64, "#65b24c"],
+      [894.30, 460.9, 478.6, 453, 481, 4.64, "#65b447"],
+      [901.91, 463.9, 472, 445, 475, 4.8, "#60b848"],
+      [908.90, 425.8, 472.2, 385, 476, 5, "#70e34b"],
+      [916.46, 322.7, 426.2, 321, 454, 4.64, "#70e84c"],
+      [923.66, 322.6, 329.9, 320, 338, 4.64, "#70da50"],
+      [931.16, 326.3, 335.9, 325, 349, 5.27, "#6fd449"],
+      [938.89, 335.6, 355.4, 326, 357, 5.27, "#67bc43"],
+      [945.92, 335.3, 355.6, 333, 369, 4.84, "#66d54a"],
+      [953.72, 335.5, 365.8, 320, 372, 4.88, "#64b044"],
+      [960.29, 293.7, 365.9, 287, 367, 4.8, "#65d83e"],
+      [968.05, 273.4, 294.1, 271, 297, 4.76, "#71e746"],
+      [975.81, 263.8, 274, 260, 286, 4.8, "#6ae942"],
+      [982.78, 240.2, 264.1, 239, 265, 5.15, "#71e54a"],
+      [990.19, 240.3, 271.5, 228, 273, 4.8, "#6ad64a"],
+      [997.53, 270.5, 305.9, 252, 315, 4.72, "#63b148"],
+      [1005.09, 270.2, 305.9, 268, 312, 5.19, "#68c34b"],
+      [1012.44, 260, 271.5, 258, 280, 4.68, "#61cb40"],
+      [1019.80, 242.5, 260.5, 237, 274, 4.84, "#6ad746"],
+      [1027.17, 212.5, 243.3, 211, 245, 5.15, "#67de44"],
+      [1034.15, 212.4, 236.8, 211, 240, 4.76, "#63cb41"],
+      [1041.88, 175.4, 237, 151.5, 252, 4.8, "#6eea43"],
+      [1048.87, 49.7, 175.9, 47, 179, 5.19, "#6de143"],
+      [1056.37, 49.6, 56.2, 34, 63, 4.64, "#6fe744"],
+      [1064.08, 38.4, 56.4, 26, 60, 4.8, "#6de644"],
+      [1071.26, 33.9, 39.7, 20, 42, 5, "#6de046"],
+      [1078.67, -2, 34.3, -2, 53.6, 5, "#6ce443"],
+    ];
+
+    const candles = document.createDocumentFragment();
+
+    candleData.forEach(([x, top, bottom, high, low, width, bodyColor], index) => {
+      const candle = document.createElementNS(svgNamespace, "g");
+      candle.classList.add("candle");
+      candle.dataset.index = index;
+      candle.setAttribute("transform", `translate(${x} 0)`);
+
+      const wick = document.createElementNS(svgNamespace, "path");
+      wick.classList.add("candle-wick");
+      wick.setAttribute("d", `M0 ${high}V${low}`);
+      wick.setAttribute("stroke", bodyColor);
+      wick.setAttribute("stroke-width", wickWidth);
+
+      const body = document.createElementNS(svgNamespace, "rect");
+      body.classList.add("candle-body");
+      body.setAttribute("x", -width / 2);
+      body.setAttribute("y", top);
+      body.setAttribute("width", width);
+      body.setAttribute("height", bottom - top);
+      body.setAttribute("fill", bodyColor);
+
+      candle.append(wick, body);
+      candles.append(candle);
+    });
+
+    document.getElementById("market-candles").append(candles);
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const staticPreview = new URLSearchParams(window.location.search).has("static");
+
+    if (!staticPreview && !motionPreference.matches) {
+      const chart = document.querySelector(".chart");
+      const clip = document.getElementById("market-candle-reveal");
+      const fullWidth = clip.width.baseVal.value;
+      const millisecondsPerCandle = 25;
+      const milestones = Array.from(chart.querySelectorAll("[data-reveal-at]"));
+      let startTime;
+      let lastCandle = -1;
+
+      clip.setAttribute("width", 0);
+      milestones.forEach(milestone => milestone.classList.add("awaiting-candle"));
+      chart.classList.add("is-revealing");
+
+      function revealFrame(time) {
+        startTime ??= time;
+        const lastIndex = candleData.length - 1;
+        const index = motionPreference.matches
+          ? lastIndex
+          : Math.min(lastIndex, Math.floor((time - startTime) / millisecondsPerCandle));
+
+        if (index !== lastCandle) {
+          // End the clip between candles so each body and wick appear together.
+          const width = index === lastIndex ? fullWidth : (candleData[index][0] + candleData[index + 1][0]) / 2;
+          clip.setAttribute("width", width);
+          lastCandle = index;
+
+          for (const milestone of milestones) {
+            if (index >= Number(milestone.dataset.revealAt)) milestone.classList.remove("awaiting-candle");
+          }
+        }
+
+        if (index < lastIndex) requestAnimationFrame(revealFrame);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.intersectionRatio < .2) return;
+          observer.disconnect();
+          requestAnimationFrame(revealFrame);
+        }, { threshold: .2 });
+        observer.observe(chart);
+      } else {
+        requestAnimationFrame(revealFrame);
+      }
+    }
+  </script>
+</body>
+</html>

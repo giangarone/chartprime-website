@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symmetrical Triangle Candlestick Chart</title>
+  <style>
+    html {
+      color-scheme: dark;
+      background: #0c0c0c;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      place-items: center;
+    }
+
+    .chart {
+      display: block;
+      width: min(100%, calc(100vh * 16 / 9));
+      width: min(100%, calc(100dvh * 16 / 9));
+      height: auto;
+    }
+
+    .callout-text {
+      fill: #f3f1f2;
+      text-anchor: middle;
+    }
+
+    .strength-text {
+      font: 400 23px "Helvetica Neue", Arial, sans-serif;
+      stroke: #951f24;
+      stroke-width: .4;
+    }
+
+    .break-text {
+      font: 400 25.4px Avenir, Arial, sans-serif;
+      stroke: #363943;
+      stroke-width: .2;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .chart [data-reveal-at]:not(.signal, #target-zone) {
+        transition: opacity 160ms ease-out;
+      }
+
+      .chart.is-revealing .signal:not(.awaiting-candle) {
+        animation: signal-brighten 480ms ease-out;
+      }
+
+      @keyframes signal-brighten {
+        from, 25% {
+          filter: brightness(1.25);
+        }
+      }
+    }
+
+    .chart .awaiting-candle {
+      opacity: 0;
+    }
+
+    @media (max-width: 800px) {
+      .chart [filter] {
+        filter: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg class="chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"
+       role="img" aria-labelledby="chart-title chart-description">
+    <title id="chart-title">Symmetrical triangle candlestick chart</title>
+    <desc id="chart-description">
+      Green and red candlesticks consolidate between two white trend lines.
+      The candles break below the triangle and reach the marked target.
+    </desc>
+
+    <defs>
+      <filter id="candle-softness" x="-2%" y="-2%" width="104%" height="104%"
+              color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="1 2 1 3 6 3 1 2 1" divisor="20" edgeMode="none"/>
+      </filter>
+      <filter id="line-softness" x="-3%" y="-4%" width="106%" height="108%"
+              color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="1 3 1 3 9 3 1 3 1" divisor="25" edgeMode="none"/>
+      </filter>
+      <filter id="dash-softness" filterUnits="userSpaceOnUse" x="275" y="110" width="12" height="785"
+              color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="1 3 1 2 6 2 1 3 1" divisor="20" edgeMode="none"/>
+      </filter>
+      <filter id="label-softness" x="-10%" y="-15%" width="120%" height="130%"
+              color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="1 4 1 4 16 4 1 4 1" divisor="36" edgeMode="none"/>
+      </filter>
+      <linearGradient id="break-dot" x2="0" y2="1">
+        <stop offset="0" stop-color="#7cff4d"/>
+        <stop offset=".24" stop-color="#76f54c"/>
+        <stop offset=".47" stop-color="#5eb941"/>
+        <stop offset=".57" stop-color="#58b13a"/>
+        <stop offset=".65" stop-color="#4ca430"/>
+        <stop offset="1" stop-color="#4ba130"/>
+      </linearGradient>
+      <linearGradient id="strength-fill" x2="0" y2="1">
+        <stop offset="0" stop-color="#981f25"/>
+        <stop offset=".7" stop-color="#921d23"/>
+        <stop offset="1" stop-color="#9b2025"/>
+      </linearGradient>
+      <path id="strong-label" d="M-42 0H42Q46.5 0 46.5 5V42Q46.5 47 42 47H10L0 56L-10 47H-42Q-46.5 47-46.5 42V5Q-46.5 0-42 0Z"/>
+      <clipPath id="candle-clip">
+        <rect id="candle-reveal" width="1920" height="1080"/>
+      </clipPath>
+    </defs>
+
+    <rect width="1920" height="1080" fill="#0c0c0c"/>
+
+    <g id="target-zone" data-reveal-at="32">
+      <g filter="url(#line-softness)">
+        <path fill="#661f4c" d="M288 828H598V897H288Z"/>
+        <path fill="#4a202d" d="M598 828H1447V897H598Z"/>
+        <path fill="#15181f" d="M1447 828H1920V897H1447Z"/>
+        <g fill="none" stroke-width="2">
+          <path stroke="#7c305f" d="M289 896.1V828.5H598M289 896.1H598M289 862.6H598"/>
+          <path stroke="#603142" d="M598 828.5H1447M598 896.1H1447"/>
+          <path stroke="#643947" d="M598 862.6H1444"/>
+          <path stroke="#583044" stroke-width="1.3" d="M880.6 830V895M1163.2 830V895"/>
+          <path stroke="#30343c" d="M1447 828.5H1920M1447 896.1H1920"/>
+          <path stroke="#633847" stroke-linecap="round" stroke-linejoin="round"
+                d="M1436 854L1445.7 862.6L1436 870.8"/>
+        </g>
+      </g>
+      <text text-anchor="middle" fill="#997985" y="868" font-family="Arial, sans-serif"
+            font-size="13" font-weight="700" filter="url(#label-softness)">
+        <tspan x="443">L</tspan><tspan x="739">O</tspan><tspan x="1022">U</tspan><tspan x="1305">D</tspan>
+      </text>
+    </g>
+
+    <path id="side-guide-dashes" data-reveal-at="32" d="M280.9 116.65V888" fill="none" stroke="#81838f" stroke-width="3.05"
+          stroke-dasharray="17.5 20.35" filter="url(#dash-softness)"/>
+
+    <g clip-path="url(#candle-clip)" aria-hidden="true">
+      <g id="candles" filter="url(#candle-softness)"></g>
+    </g>
+
+    <g id="side-guide" data-reveal-at="32" aria-label="SYMMETRICAL" text-anchor="middle" fill="#3e7dc9" font-family="Arial, sans-serif"
+       font-size="16.6" font-weight="700" filter="url(#label-softness)">
+      <text x="254" y="122.4">S</text>
+      <text x="254" y="199.7" font-size="15.7">Y</text>
+      <text x="250.8" y="276.9">M</text>
+      <text x="250.8" y="354.1">M</text>
+      <text x="253.4" y="431.8">E</text>
+      <text x="254" y="508.5" font-size="15.7">T</text>
+      <text x="253.9" y="585.2" fill="#3774ba" opacity=".9">R</text>
+      <text x="257.8" y="663.25" font-family="Verdana, sans-serif" font-size="15.7"
+            stroke="#0c0c0c" stroke-width="1.1" paint-order="stroke">I</text>
+      <text x="253.1" y="740.6">C</text>
+      <text x="252.9" y="817.5" font-size="15.4">A</text>
+      <text x="253.2" y="894">L</text>
+    </g>
+
+    <g id="trend-lines" data-reveal-at="32" fill="none" stroke-linejoin="round" filter="url(#line-softness)">
+      <path d="M288.4 115.5L1837.2 517L288.4 887.85" stroke="#050505" stroke-width="6.1" opacity=".25"/>
+      <path d="M288.4 115.5L1837.2 517L288.4 887.85" stroke="#fff" stroke-width="3.55"/>
+    </g>
+
+    <g id="target-marker" data-reveal-at="181" filter="url(#line-softness)">
+      <path d="M1446.2 884.2V903.9" stroke="#51565e" stroke-width="3"/>
+      <path d="M1422.7 884.4H1442.1M1422.7 889.1H1442.1M1422.7 893.8H1442.1
+               M1422.7 898.5H1442.1M1422.7 903.2H1442.1M1422.7 907.9H1442.1"
+            fill="none" stroke="#67ab53" stroke-width="2.45"/>
+      <path d="M1461 899.5H1529" stroke="#6aa653" stroke-width="2.2" stroke-dasharray="8.3 11"/>
+    </g>
+
+    <g id="callouts" filter="url(#label-softness)">
+      <g id="strength-first" class="signal" data-reveal-at="53" transform="translate(475 154.4)">
+        <use href="#strong-label" fill="url(#strength-fill)" stroke="#b7242d" stroke-width="2.3"/>
+        <text class="callout-text strength-text" x=".5" y="31.9" textLength="70.8"
+              lengthAdjust="spacingAndGlyphs">Strong</text>
+      </g>
+      <g id="strength-second" class="signal" data-reveal-at="142" transform="translate(1261 321.4)">
+        <use href="#strong-label" fill="url(#strength-fill)" stroke="#b7242d" stroke-width="2.3"/>
+        <text class="callout-text strength-text" x=".5" y="31.9" textLength="70.8"
+              lengthAdjust="spacingAndGlyphs">Strong</text>
+      </g>
+      <g id="point-b" class="signal" data-reveal-at="81" transform="translate(714.2 710.7)">
+        <path d="M0 0L9.8 9.2H13.2Q18.6 9.2 18.6 14.2V50.1Q18.6 55.5 13.2 55.5H-13.2Q-18.6 55.5-18.6 50.1V14.2Q-18.6 9.2-13.2 9.2H-9.8Z"
+              fill="#46812e" stroke="#559d39" stroke-width="2.4"/>
+        <text class="callout-text" x=".6" y="39.8" font-family="Arial, sans-serif" font-size="22">B</text>
+      </g>
+      <g id="pattern-break" class="signal" data-reveal-at="173" transform="translate(1559.5 475)">
+        <path d="M-95 0H95Q99 0 99 4V43.6Q99 47.6 95 47.6H11.6L2.5 53.8Q0 55.3-2.5 53.8L-11.6 47.6H-95Q-99 47.6-99 43.6V4Q-99 0-95 0Z"
+              fill="#363943"/>
+        <text class="callout-text break-text" x="-2.2" y="33.2" textLength="162.8"
+              lengthAdjust="spacingAndGlyphs">Pattern Break</text>
+      </g>
+      <g id="break-marker" class="signal" data-reveal-at="173">
+        <circle cx="1559.7" cy="560.4" r="12.9" fill="url(#break-dot)"/>
+      </g>
+      <g id="target-hit" class="signal" data-reveal-at="181" transform="translate(1432.1 808.8)">
+        <path d="M-75 0H75Q77 0 77 2V43Q77 48.1 73 48.1H12L2.6 54.4Q0 56-2.6 54.4L-12 48.1H-73Q-77 48.1-77 43V2Q-77 0-75 0Z"
+              fill="#363943"/>
+        <text class="callout-text" x="-2.4" y="33.9" font-family="Arial, sans-serif" font-size="25.6"
+              stroke="#363943" stroke-width=".45" textLength="116.5"
+              lengthAdjust="spacingAndGlyphs">Target Hit</text>
+      </g>
+    </g>
+  </svg>
+
+  <script>
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const bodyWidth = 7;
+    const wickWidth = 2.2;
+    const bodyColors = {
+      lime: "#6be443",
+      green: "#65cd42",
+      leaf: "#6cae5a",
+      moss: "#659b56",
+      coral: "#ff2e4b",
+      pink: "#ff3573",
+      rose: "#e02d60",
+      red: "#fd2934",
+      crimson: "#e42a3c",
+      gray: "#737175"
+    };
+
+    // Source coordinates for each candle, from left to right.
+    // [center x, body top, body bottom, wick top, wick bottom, body color]
+    // Wicks inherit the body color of their candle.
+    const candleData = [
+      [6.58, 786.8, 839, 777, 840, "green"],
+      [15.54, 772.3, 787.2, 770, 806, "green"],
+      [24.45, 771.6, 774, 757, 794, "green"],
+      [32.69, 756.2, 774, 748, 808, "green"],
+      [41.85, 728.7, 756.8, 725, 792, "green"],
+      [50.81, 677.8, 729.9, 676, 744, "green"],
+      [59.68, 677.8, 689.1, 676, 707, "leaf"],
+      [68.73, 688.6, 707.9, 660, 717, "leaf"],
+      [77.12, 702.1, 706.1, 659, 715, "green"],
+      [86.02, 694.2, 702.2, 667, 703, "leaf"],
+      [94.7, 694, 736.9, 689, 752, "green"],
+      [103.95, 703.8, 736.8, 698, 744, "green"],
+      [112.34, 673, 704.5, 645, 709, "lime"],
+      [121, 659.9, 673.2, 642, 674, "lime"],
+      [129.96, 629.6, 660.3, 623, 673, "lime"],
+      [139.31, 586.7, 629.4, 582, 635, "lime"],
+      [148.05, 574.3, 587, 563, 588, "lime"],
+      [156.2, 535.6, 574.7, 531, 582, "lime"],
+      [165.47, 535.6, 596.9, 504, 600, "leaf"],
+      [174.3, 547.4, 596.6, 521, 597, "lime"],
+      [182.91, 494.3, 547.9, 486, 552, "lime"],
+      [192.1, 455.7, 495.5, 443, 503, "lime"],
+      [200.69, 456.6, 462.4, 451, 536, "lime"],
+      [209.6, 461.3, 499.6, 457, 546, "lime"],
+      [218.35, 500, 582.2, 490, 669, "lime"],
+      [227.37, 581.4, 628, 562, 662, "lime"],
+      [236.48, 577.1, 627.8, 525, 634, "lime"],
+      [244.48, 577.1, 584.3, 540, 609, "lime"],
+      [253.85, 581.05, 584.8, 565, 663, "green"],
+      [262.64, 570.9, 584.5, 552, 611, "lime"],
+      [271.56, 551, 572.1, 525, 599, "lime"],
+      [280.59, 550.9, 568.4, 484.5, 591, "lime"],
+      [288.72, 567.4, 676.2, 554, 888, "moss"],
+      [297.86, 676.3, 690.6, 657, 753, "moss"],
+      [306.79, 689.2, 701.7, 661, 713, "moss"],
+      [315.55, 700.1, 726.6, 687, 766, "moss"],
+      [324.61, 725.9, 774.8, 703, 816, "moss"],
+      [333.14, 706.6, 775.5, 667, 793, "moss"],
+      [341.9, 662, 707, 646, 708, "lime"],
+      [350.76, 574.2, 662.3, 567, 668, "lime"],
+      [359.95, 574, 580.3, 519, 613, "moss"],
+      [368.48, 580.1, 615.1, 530, 634, "moss"],
+      [377.06, 615.1, 618.5, 607, 621, "leaf"],
+      [386.2, 618.5, 623.6, 617.5, 650, "lime"],
+      [395.29, 623.7, 633.5, 621, 657, "moss"],
+      [404.12, 628.2, 633.3, 606, 643, "leaf"],
+      [412.23, 615.2, 627.8, 578, 633, "lime"],
+      [421.33, 450.3, 614.7, 420, 622, "lime"],
+      [430.33, 382.4, 450.8, 351, 523, "lime"],
+      [439.13, 166, 383.1, 116, 428, "lime"],
+      [448.14, 166, 213.1, 147, 250, "moss"],
+      [456.61, 212.9, 234.8, 197, 242, "gray"],
+      [465.56, 235, 243.7, 218, 246, "gray"],
+      [474.38, 244, 413.6, 234, 511, "red"],
+      [483.43, 406.1, 413.7, 368, 430, "rose"],
+      [492.39, 384.5, 406.6, 358, 432, "rose"],
+      [500.47, 384.6, 406, 344, 416, "rose"],
+      [509.3, 404.8, 436.6, 394, 446, "crimson"],
+      [518.59, 403, 436.8, 354, 444, "crimson"],
+      [527.69, 403.2, 463.1, 387, 502, "coral"],
+      [536.49, 462.8, 491.9, 442, 503, "coral"],
+      [544.75, 491.6, 547.3, 467, 549, "coral"],
+      [554.05, 489.3, 547.3, 488, 599, "rose"],
+      [562.54, 488.8, 503.1, 486, 535, "rose"],
+      [571.45, 485.9, 503.3, 482, 516, "rose"],
+      [580.63, 465.2, 486.6, 453, 511, "rose"],
+      [589.2, 464.8, 508.4, 450, 528, "coral"],
+      [598.01, 508.1, 519.1, 488, 538, "coral"],
+      [606.94, 493.7, 519.2, 491, 544, "coral"],
+      [615.98, 493.7, 572, 478, 580, "coral"],
+      [624.3, 545.1, 572.1, 535, 581, "pink"],
+      [632.91, 545.2, 574.9, 540, 605, "pink"],
+      [642.17, 570.1, 575, 507, 594, "pink"],
+      [651.25, 570.2, 622.3, 554, 635, "coral"],
+      [659.91, 621.8, 649.1, 600, 695, "coral"],
+      [668.2, 648.9, 667.9, 632, 674, "coral"],
+      [677.26, 667.3, 763.7, 658, 794, "crimson"],
+      [686.26, 708.5, 764, 690, 767, "pink"],
+      [695.17, 693.6, 708.4, 688, 712, "pink"],
+      [704.23, 687.9, 693.5, 683, 696, "rose"],
+      [712.62, 604, 687.8, 581, 696, "lime"],
+      [721.61, 508.1, 603.9, 483, 608, "lime"],
+      [730.3, 517, 572.5, 511, 575, "moss"],
+      [739.35, 572, 617.7, 556, 640, "leaf"],
+      [748.22, 617, 627.9, 603, 633, "leaf"],
+      [756.54, 627, 639, 612, 642, "leaf"],
+      [765.53, 628.1, 639.5, 612, 645, "moss"],
+      [774.42, 579, 628.4, 577, 636, "moss"],
+      [783.44, 578.8, 581.7, 568, 604, "moss"],
+      [792.69, 545.2, 581.9, 521, 594, "leaf"],
+      [800.86, 545.2, 569.2, 510, 584, "leaf"],
+      [810.05, 568.6, 588.4, 561, 624, "leaf"],
+      [818.31, 572.2, 589.4, 554, 617, "leaf"],
+      [827.61, 554.8, 573.4, 529, 602, "leaf"],
+      [836.78, 510.2, 554.7, 492, 562, "lime"],
+      [845.08, 511.2, 558.7, 500, 574, "lime"],
+      [853.77, 494.4, 559.5, 450, 560, "lime"],
+      [862.89, 432.2, 494.9, 414, 497, "lime"],
+      [872.12, 432, 442.7, 425, 467, "moss"],
+      [880.49, 442.6, 449.3, 432, 468, "moss"],
+      [889.12, 449.3, 493.5, 445, 529, "moss"],
+      [898.34, 475, 480.3, 472, 523, "moss"],
+      [907.06, 474.1, 484, 454, 506, "moss"],
+      [916.02, 462.5, 484, 451, 485, "moss"],
+      [924.3, 463.2, 549.3, 461, 558, "leaf"],
+      [933.43, 534.1, 550, 519, 563, "leaf"],
+      [942.66, 531.9, 535.2, 514, 544, "moss"],
+      [951.05, 532, 535.1, 513, 541, "leaf"],
+      [960.24, 531.9, 535.2, 520, 549, "moss"],
+      [968.52, 499.2, 532.8, 482, 549, "leaf"],
+      [977.21, 475.5, 499.9, 444, 526, "leaf"],
+      [986.3, 475, 493.6, 439, 547, "leaf"],
+      [995.55, 492.3, 495.3, 467, 541, "moss"],
+      [1004.15, 491.5, 494.2, 463, 519, "moss"],
+      [1012.45, 479.8, 491.4, 476, 514, "leaf"],
+      [1021.47, 479.7, 578.8, 469, 605, "moss"],
+      [1030.58, 532.8, 578.8, 525, 590, "lime"],
+      [1039.56, 532.3, 538.9, 510, 545, "lime"],
+      [1048.37, 523.1, 538.2, 508, 549, "lime"],
+      [1056.65, 483.2, 524.4, 473, 528, "lime"],
+      [1065.83, 473.1, 483.8, 447, 485, "lime"],
+      [1074.45, 457.1, 473.2, 415, 502, "lime"],
+      [1083.54, 457.9, 479.1, 442, 493, "lime"],
+      [1092.79, 478.2, 532.8, 472, 571, "moss"],
+      [1100.99, 495.6, 532.8, 492, 547, "moss"],
+      [1109.78, 495.7, 518.3, 458, 522, "moss"],
+      [1118.92, 517.7, 602.9, 489, 622, "leaf"],
+      [1128.02, 572.1, 603, 570, 608, "moss"],
+      [1136.16, 543.3, 572.2, 525, 573, "moss"],
+      [1145, 519.3, 543, 498, 550, "lime"],
+      [1154.09, 501.9, 519, 487, 524, "lime"],
+      [1163.17, 473.1, 502.2, 461, 518, "lime"],
+      [1171.91, 409.8, 471.9, 399, 475, "lime"],
+      [1180.17, 409.7, 422.3, 385, 438, "leaf"],
+      [1189.19, 362.1, 422.2, 356, 429, "lime"],
+      [1198.36, 356.4, 361.6, 353, 366, "lime"],
+      [1207.13, 356.3, 386.7, 355.5, 424, "moss"],
+      [1216.19, 386.7, 403.1, 370, 421, "moss"],
+      [1224.65, 403.2, 420.2, 380, 426, "gray"],
+      [1233.51, 420.4, 431.4, 417, 453, "gray"],
+      [1242.9, 420.3, 431.3, 418, 439, "gray"],
+      [1251.41, 409.3, 420.2, 401, 426, "gray"],
+      [1260.35, 411.3, 517.7, 394, 519, "coral"],
+      [1268.91, 517.8, 534.3, 516, 557, "coral"],
+      [1277.58, 514.3, 534.3, 511, 566, "pink"],
+      [1286.78, 514.2, 517.7, 513, 583, "pink"],
+      [1295.58, 516.6, 531.4, 497, 538, "pink"],
+      [1304.33, 530.9, 536.1, 510, 540, "pink"],
+      [1312.73, 535.1, 551.5, 533, 576, "pink"],
+      [1322.02, 511.6, 551.3, 504, 555, "pink"],
+      [1330.67, 511.9, 521, 499, 525, "pink"],
+      [1339.49, 520.4, 544.3, 511, 554, "pink"],
+      [1348.82, 542.8, 545.2, 525, 568, "rose"],
+      [1356.91, 520.5, 545.1, 510, 548, "pink"],
+      [1365.8, 520.7, 530.5, 511, 536, "coral"],
+      [1374.89, 530.3, 547.2, 511, 549, "coral"],
+      [1384.06, 546.6, 549.8, 532, 554, "coral"],
+      [1392.38, 549.4, 571.4, 531, 622, "coral"],
+      [1401.05, 564.7, 571.6, 537, 581, "pink"],
+      [1409.96, 551.6, 565.8, 548, 586, "pink"],
+      [1419.15, 536, 552.9, 530, 559, "pink"],
+      [1427.9, 526, 537, 520, 549, "pink"],
+      [1436.16, 478.1, 526.5, 473, 541, "rose"],
+      [1445.36, 460, 478.5, 457.5, 499, "rose"],
+      [1454.28, 434.4, 460.3, 420, 467, "rose"],
+      [1463.04, 434.5, 445.8, 432, 467, "rose"],
+      [1472.18, 445.3, 450.6, 425, 464, "rose"],
+      [1480.63, 450.2, 477, 441, 487, "red"],
+      [1489.51, 478, 500, 477, 512, "red"],
+      [1498.28, 500, 530, 490, 542, "red"],
+      [1507.43, 511, 529.3, 489, 538, "red"],
+      [1516, 502, 511, 494, 519, "red"],
+      [1524.44, 512, 565.8, 505, 583, "red"],
+      [1533.5, 565.2, 680.8, 563, 926, "red"],
+      [1542.78, 680.6, 720.4, 658, 764, "red"],
+      [1551.85, 711, 720.6, 687, 723, "coral"],
+      [1560.34, 698.9, 711.8, 680, 741, "coral"],
+      [1568.77, 699, 716.1, 676, 717, "coral"],
+      [1577.78, 707.1, 716.1, 658, 732, "coral"],
+      [1586.7, 644, 707.8, 634, 714, "coral"],
+      [1595.73, 644, 654, 638, 673, "coral"],
+      [1604.04, 653.8, 662.3, 627, 670, "red"],
+      [1613.16, 661.2, 729.1, 651, 792, "red"],
+      [1621.71, 726.2, 729.4, 709, 743, "crimson"],
+      [1630.78, 726.6, 767.1, 704, 777, "coral"],
+      [1639.79, 766.5, 810.7, 752, 843, "coral"],
+      [1648.22, 810.8, 819.7, 798, 842, "coral"],
+      [1656.86, 769.4, 819.7, 767, 822, "coral"],
+      [1666.19, 769.9, 798.1, 763, 803, "coral"],
+      [1675.27, 798.2, 858.9, 792, 901, "coral"],
+      [1683.75, 847.9, 858.8, 837, 875, "coral"],
+      [1692.15, 829.6, 848.7, 813, 862, "coral"],
+      [1701.38, 829.6, 842.9, 813, 852, "coral"],
+      [1710.37, 839.8, 843.1, 820, 870, "coral"],
+      [1719.01, 839.7, 846.4, 814, 862, "coral"],
+      [1728.25, 825.2, 846.4, 814, 847, "coral"],
+      [1736.69, 825.4, 849, 812, 864, "red"],
+      [1745.33, 848.9, 871.9, 830, 880, "red"],
+      [1754.3, 861, 871.9, 850, 897, "red"],
+    ];
+
+    const candles = document.createDocumentFragment();
+
+    candleData.forEach(([x, top, bottom, high, low, color], index) => {
+      const candle = document.createElementNS(svgNamespace, "g");
+      candle.classList.add("candle");
+      candle.dataset.index = index;
+      candle.setAttribute("transform", `translate(${x} 0)`);
+
+      const wick = document.createElementNS(svgNamespace, "path");
+      wick.classList.add("candle-wick");
+      wick.setAttribute("d", `M0 ${high}V${low}`);
+      wick.setAttribute("stroke", bodyColors[color]);
+      wick.setAttribute("stroke-width", wickWidth);
+
+      const body = document.createElementNS(svgNamespace, "rect");
+      body.classList.add("candle-body");
+      body.setAttribute("x", -bodyWidth / 2);
+      body.setAttribute("y", top);
+      body.setAttribute("width", bodyWidth);
+      body.setAttribute("height", bottom - top);
+      body.setAttribute("fill", bodyColors[color]);
+
+      candle.append(wick, body);
+      candles.append(candle);
+    });
+
+    document.getElementById("candles").append(candles);
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    if (!motionPreference.matches) {
+      const chart = document.querySelector(".chart");
+      const clip = document.getElementById("candle-reveal");
+      const fullWidth = clip.width.baseVal.value;
+      const millisecondsPerCandle = 22;
+      const callouts = Array.from(chart.querySelectorAll("[data-reveal-at]"));
+      let startTime;
+      let lastCandle = -1;
+
+      clip.setAttribute("width", 0);
+      callouts.forEach(callout => callout.classList.add("awaiting-candle"));
+      chart.classList.add("is-revealing");
+
+      function revealFrame(time) {
+        startTime ??= time;
+        const lastIndex = candleData.length - 1;
+        const index = motionPreference.matches
+          ? lastIndex
+          : Math.min(lastIndex, Math.floor((time - startTime) / millisecondsPerCandle));
+
+        if (index !== lastCandle) {
+          // Clip between the current and following candles so each wick and body appear together.
+          const width = index === lastIndex ? fullWidth : (candleData[index][0] + candleData[index + 1][0]) / 2;
+          clip.setAttribute("width", width);
+          lastCandle = index;
+
+          for (const callout of callouts) {
+            if (index >= Number(callout.dataset.revealAt)) callout.classList.remove("awaiting-candle");
+          }
+        }
+
+        if (index < lastIndex) requestAnimationFrame(revealFrame);
+      }
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          if (entry.intersectionRatio < .2) return;
+          observer.disconnect();
+          requestAnimationFrame(revealFrame);
+        }, { threshold: .2 });
+        observer.observe(chart);
+      } else {
+        requestAnimationFrame(revealFrame);
+      }
+    }
+  </script>
+</body>
+</html>
