@@ -1339,23 +1339,9 @@ text-decoration: underline dotted #b3b3b3;
   width: min(100%, 1200px);
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Hold the reveal targets in the animation's start state until the observer
-   * fires at the configured threshold, so visible content never jumps. */
-  html.reveal-ready :is(
-    #product-showcase .reveal-row > :is(.product-showcase__copy, .product-showcase__demo),
-    .market-data > .market-data__layout,
-    .homepage-section-reveal > :is(.new-section-content, .faq-section, .final-section-content)
-  ) {
+  .reveal-pending {
     opacity: 0;
     translate: 0 24px;
-  }
-  html.reveal-ready :is(
-    #product-showcase .reveal-row > :is(.product-showcase__copy, .product-showcase__demo),
-    .market-data > .market-data__layout,
-    .homepage-section-reveal > :is(.new-section-content, .faq-section, .final-section-content)
-  ).reveal-visible {
-    opacity: 1;
-    translate: 0 0;
   }
   .reveal-animated {
     animation: reveal-in 650ms ease-out both;

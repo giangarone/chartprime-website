@@ -7,22 +7,42 @@
           </svg>
         </button>
         <h4 class="h2 popup-h2"><span class="gradient-span">Get on our mailing list for exclusive deals</span></h4>
-        <div class="newsletter-form w-embed w-script">
-          <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/embed/v2.js"></script>
-          <script>
-  hbspt.forms.create({
-    region: "na1",
-    portalId: "21653408",
-    formId: "64579b31-336c-455d-8e2a-77ed62060520"
-  });
-</script>
-        </div>
+        <div id="newsletter-form" class="newsletter-form w-embed"></div>
       </div>
     </div>
     <div data-w-id="2e4de8f4-5aba-231e-a0ed-b3202ea4dbdf" class="dim-blur"></div>
   </div>
   <script src="js/site-ui.js"></script>
-  <script src="https://api.chartprime.com/chat/widget.js"></script>
+  <script async src="https://api.chartprime.com/chat/widget.js"></script>
+  <script>
+    (() => {
+      const script = document.createElement('script');
+      script.src = 'https://js.hsforms.net/forms/embed/v2.js';
+      script.addEventListener('load', () => {
+        const forms = window.hbspt?.forms;
+        if (!forms) return;
+
+        const account = { region: 'na1', portalId: '21653408' };
+        forms.create({
+          ...account,
+          target: '#checkout-registration-form',
+          formId: '19dfbd62-1397-4624-9880-bc3a94d5ebec',
+          onFormSubmit($form) {
+            const email = $form.find('input[name="email"]').val();
+            setTimeout(() => {
+              window.location.href = 'https://chartprime.com/registration?email=' + encodeURIComponent(email);
+            }, 500);
+          }
+        });
+        forms.create({
+          ...account,
+          target: '#newsletter-form',
+          formId: '64579b31-336c-455d-8e2a-77ed62060520'
+        });
+      }, { once: true });
+      document.head.append(script);
+    })();
+  </script>
   <!--  ===== Drag + auto-scroll marquees: features, reviews, profits =====  -->
   <script>
     (function () {

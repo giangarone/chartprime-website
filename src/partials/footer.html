@@ -41,24 +41,7 @@
         </button>
         <div class="_w-popup-content flex-vertical">
           <h2 class="h2 chargebee">Step one: Register your email with Chartprime</h2>
-          <div class="chargebee-form w-embed w-script">
-            <script charset="utf-8" type="text/javascript" src="https://js.hsforms.net/forms/v2.js"></script>
-            <script>
-document.addEventListener("DOMContentLoaded", function() {
-    hbspt.forms.create({
-        region: "na1",
-        portalId: "21653408",
-        formId: "19dfbd62-1397-4624-9880-bc3a94d5ebec",
-        onFormSubmit: function($form) {
-            var emailWeb = $form.find('input[name="email"]').val();
-            setTimeout(function() {
-                window.location.href = "https://chartprime.com/registration?email=" + encodeURIComponent(emailWeb);
-            }, 500); // Redirects to URL with query string data from form fields after 1/2 second.
-        }
-    });
-});
-</script>
-          </div>
+          <div id="checkout-registration-form" class="chargebee-form w-embed"></div>
         </div>
       </div>
       <div data-w-id="ed1a592a-6a20-ce32-3e87-e3f1fb877f48" class="dim-blur"></div>
