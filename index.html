@@ -273,10 +273,9 @@
                 <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
               </a>
             </div>
-            <figure class="product-showcase__demo product-showcase__gallery">
-              <img class="is-active" src="images/market-dynamics-1.webp" srcset="images/market-dynamics-1-p-600.webp 600w, images/market-dynamics-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Dynamics chart showing liquidity zones and market structure">
-              <img src="images/market-dynamics-2.webp" srcset="images/market-dynamics-2-p-600.webp 600w, images/market-dynamics-2.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Dynamics chart showing automatic breakout targets">
-              <img src="images/market-dynamics-3.webp" srcset="images/market-dynamics-3-p-600.webp 600w, images/market-dynamics-3.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Dynamics chart showing support and resistance zones">
+            <!-- market-oracle.html contains the Market Dynamics triangle chart. -->
+            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Market Dynamics" data-indicator-animations="market-oracle.html market-dynamics-2.html market-dynamics.html">
+              <img src="images/market-dynamics-1.webp" srcset="images/market-dynamics-1-p-600.webp 600w, images/market-dynamics-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Dynamics chart showing liquidity zones and market structure">
             </figure>
           </section>
         </div>
@@ -301,9 +300,8 @@
                 <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
               </a>
             </div>
-            <figure class="product-showcase__demo product-showcase__gallery">
-              <img class="is-active" src="images/market-oracle-1.webp" srcset="images/market-oracle-1-p-600.webp 600w, images/market-oracle-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Oracle chart showing buy and sell signals">
-              <img src="images/market-oracle-2.webp" srcset="images/market-oracle-2-p-600.webp 600w, images/market-oracle-2.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Oracle chart showing trend direction and take-profit levels">
+            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Market Oracle" data-indicator-animations="market-oracle-2.html">
+              <img src="images/market-oracle-1.webp" srcset="images/market-oracle-1-p-600.webp 600w, images/market-oracle-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Oracle chart showing buy and sell signals">
             </figure>
           </section>
         </div>
@@ -328,9 +326,8 @@
                 <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
               </a>
             </div>
-            <figure class="product-showcase__demo product-showcase__gallery">
-              <img class="is-active" src="images/prime-oscillators-1.webp" srcset="images/prime-oscillators-1-p-600.webp 600w, images/prime-oscillators-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Prime Oscillators chart showing momentum and divergence signals">
-              <img src="images/prime-oscillators-2.webp" srcset="images/prime-oscillators-2-p-600.webp 600w, images/prime-oscillators-2.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Prime Oscillators chart showing overbought and oversold zones">
+            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Prime Oscillators" data-indicator-animations="price-oscillator.html prime-oscillators-2.html">
+              <img src="images/prime-oscillators-1.webp" srcset="images/prime-oscillators-1-p-600.webp 600w, images/prime-oscillators-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Prime Oscillators chart showing momentum and divergence signals">
             </figure>
           </section>
         </div>
@@ -338,6 +335,7 @@
       <div class="w-embed">
       </div>
     </section>
+    <script src="js/indicator-animations.js" defer></script>
     <section id="home-features" class="new-section section-grid home-features homepage-section-reveal">
       <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
       <div class="new-section-content">
@@ -2439,60 +2437,6 @@
       </div>
       <div class="hidden-code w-embed w-script">
         <script>
-(() => {
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const galleries = new Map(Array.from(document.querySelectorAll('.product-showcase__gallery'), gallery => [
-    gallery, Array.from(gallery.querySelectorAll('img'))
-  ]));
-  const visibleGalleries = new Set();
-  let timer;
-
-  function advanceGalleries() {
-    for (const gallery of visibleGalleries) {
-      const images = galleries.get(gallery);
-      const index = images.findIndex(image => image.classList.contains('is-active'));
-      const next = images[(index + 1) % images.length];
-      if (next.complete && next.naturalWidth) {
-        images[index].classList.remove('is-active');
-        next.classList.add('is-active');
-      }
-    }
-  }
-
-  function syncRotation() {
-    if (motion.matches || document.hidden || !visibleGalleries.size) {
-      clearInterval(timer);
-      timer = undefined;
-    } else if (timer === undefined) {
-      timer = setInterval(advanceGalleries, 4000);
-    }
-  }
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) visibleGalleries.add(target);
-        else visibleGalleries.delete(target);
-      }
-      syncRotation();
-    }, { threshold: 0.25 });
-    galleries.forEach((images, gallery) => observer.observe(gallery));
-  } else {
-    galleries.forEach((images, gallery) => visibleGalleries.add(gallery));
-    syncRotation();
-  }
-
-  motion.addEventListener('change', () => {
-    if (motion.matches) {
-      for (const images of galleries.values()) {
-        images.forEach((image, index) => image.classList.toggle('is-active', index === 0));
-      }
-    }
-    syncRotation();
-  });
-  document.addEventListener('visibilitychange', syncRotation);
-})();
-
 (() => {
   const section = document.getElementById('home-panel');
   const tabList = section.querySelector('[role="tablist"]');

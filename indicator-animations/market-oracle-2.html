@@ -611,6 +611,7 @@
     </g>
   </svg>
 
+  <script src="playback.js"></script>
   <script>
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -656,6 +657,7 @@
         }
 
         if (index < lastIndex) requestAnimationFrame(revealCandles);
+        else finishIndicatorAnimation();
       }
 
       requestAnimationFrame(revealCandles);

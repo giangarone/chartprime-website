@@ -292,6 +292,7 @@
     <g id="money-flow-profile" filter="url(#profile-softness)" aria-hidden="true"></g>
   </svg>
 
+  <script src="playback.js"></script>
   <script>
     const svgNamespace = "http://www.w3.org/2000/svg";
 
@@ -532,10 +533,11 @@
           requestAnimationFrame(revealFrame);
         } else {
           profileLayer.classList.remove("awaiting-profile");
+          finishIndicatorAnimation();
         }
       }
 
-      if ("IntersectionObserver" in window) {
+      if (window.parent === window && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(([entry]) => {
           if (entry.intersectionRatio < .2) return;
           observer.disconnect();

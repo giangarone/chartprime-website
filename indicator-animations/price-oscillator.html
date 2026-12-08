@@ -158,6 +158,7 @@
     </g>
   </svg>
 
+  <script src="playback.js"></script>
   <script>
     const svgNamespace = "http://www.w3.org/2000/svg";
     const wickWidth = 1.02;
@@ -708,9 +709,10 @@
         }
 
         if (index < lastIndex) requestAnimationFrame(revealFrame);
+        else finishIndicatorAnimation();
       }
 
-      if ("IntersectionObserver" in window) {
+      if (window.parent === window && "IntersectionObserver" in window) {
         const observer = new IntersectionObserver(([entry]) => {
           if (entry.intersectionRatio < .2) return;
           observer.disconnect();
