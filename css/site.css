@@ -1629,6 +1629,11 @@ video.product-showcase__frame {
     color-mix(in srgb, var(--aurora-vermilion) 8%, transparent) 64%,
     transparent 80%);
 }
+@media (min-width: 901px) {
+  .cp-inner > .product-showcase__aurora {
+    opacity: 1;
+  }
+}
 /* TABS */
 /* Reuse the checkout pill tab styles (.pricing-tab). */
 .cp-tab-menu{
