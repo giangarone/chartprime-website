@@ -794,7 +794,7 @@ background: linear-gradient(115deg,
   --aurora-vermilion: #f8522e;
 }
 .homepage-hero {
-  --hero-inset: 55px;
+  --hero-inset: 68px;
   --hero-gutter: 96px;
   position: relative;
   isolation: isolate;
@@ -842,26 +842,6 @@ background: linear-gradient(115deg,
   margin-inline: auto;
   padding-block: var(--hero-inset) clamp(22px, 2.2vw, 34px);
 }
-.homepage-hero .hero-platform {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 0 16px;
-  padding: 6px 12px;
-  border: 1px solid #ffffff26;
-  border-radius: 999px;
-  background: #171717cc;
-  color: #d9d9d9;
-  font-size: 12px;
-  line-height: 1.5;
-}
-.homepage-hero .hero-platform-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--soft-white);
-  font-weight: 700;
-}
 .homepage-hero .new-hero-heading {
   margin: 0;
   font-size: clamp(36px, 4vw, 54px);
@@ -878,14 +858,32 @@ background: linear-gradient(115deg,
 }
 .homepage-hero .hero-actions {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
   margin-top: 31px;
+}
+.homepage-hero .hero-platform {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #d9d9d9;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.homepage-hero .hero-platform-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--soft-white);
+  font-weight: 700;
 }
 .homepage-hero .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: min(100%, 600px);
-  margin: 48px auto 0;
+  margin: 36px auto 0;
 }
 .homepage-hero .hero-stat {
   position: relative;
@@ -1002,7 +1000,7 @@ background: linear-gradient(115deg,
 }
 @media (min-width: 1600px) {
   .homepage-hero {
-    --hero-inset: 58px;
+    --hero-inset: 72px;
     padding-bottom: 95px;
   }
   .homepage-hero .new-hero-subheading {
@@ -1021,7 +1019,7 @@ background: linear-gradient(115deg,
 }
 @media (max-width: 850px) {
   .homepage-hero {
-    --hero-inset: 38px;
+    --hero-inset: 46px;
     padding-bottom: 72px;
   }
   .homepage-hero .main-hero-video {
@@ -1030,7 +1028,7 @@ background: linear-gradient(115deg,
 }
 @media (max-width: 640px) {
   .homepage-hero {
-    --hero-inset: 25px;
+    --hero-inset: 32px;
     --hero-gutter: 40px;
     padding-bottom: 40px;
   }
@@ -1049,7 +1047,7 @@ background: linear-gradient(115deg,
     padding: 12px 17px;
   }
   .homepage-hero .hero-stats {
-    margin-top: 36px;
+    margin-top: 28px;
   }
   .homepage-hero .hero-stat {
     padding-inline: 8px;
