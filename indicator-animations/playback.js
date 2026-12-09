@@ -20,10 +20,11 @@ function revealIndicatorAnnotation(annotation, waitingClass) {
 
 function glowIndicatorSignal(marker) {
   const shape = marker.querySelector('use, path, circle') || marker;
-  const { fill } = getComputedStyle(shape);
-  const gradientId = fill.match(/^url\(.*#([^"')]+)["']?\)$/)?.[1];
+  const { fill, stroke } = getComputedStyle(shape);
+  const paint = fill === 'none' ? stroke : fill;
+  const gradientId = paint.match(/^url\(.*#([^"')]+)["']?\)$/)?.[1];
   const stop = gradientId && document.getElementById(gradientId)?.querySelector('stop');
-  const color = stop ? getComputedStyle(stop).stopColor : fill;
+  const color = stop ? getComputedStyle(stop).stopColor : paint;
 
   // Keep the blur consistent across the different chart viewBoxes.
   const matrix = marker.getScreenCTM();

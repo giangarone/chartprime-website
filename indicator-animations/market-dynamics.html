@@ -52,7 +52,7 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .chart [data-reveal-at]:not(.signal, #sentiment-panel) {
+      .chart [data-reveal-at]:not(.signal, .callout, #sentiment-panel) {
         transition: opacity 160ms ease-out;
       }
     }
@@ -83,6 +83,10 @@
         <feConvolveMatrix order="3" kernelMatrix="1 5 1 5 25 5 1 5 1" divisor="49" edgeMode="none"/>
       </filter>
       <filter id="market-line-edges" x="-4%" y="-4%" width="108%" height="108%"
+              color-interpolation-filters="sRGB">
+        <feConvolveMatrix order="3" kernelMatrix="1 8 1 8 64 8 1 8 1" divisor="100" edgeMode="none"/>
+      </filter>
+      <filter id="market-target-edges" x="-100%" y="-400%" width="300%" height="900%"
               color-interpolation-filters="sRGB">
         <feConvolveMatrix order="3" kernelMatrix="1 8 1 8 64 8 1 8 1" divisor="100" edgeMode="none"/>
       </filter>
@@ -149,10 +153,10 @@
       <text x="405.9" y="541.6">G</text>
     </g>
 
-    <g id="market-target-guide" data-reveal-at="141" filter="url(#market-line-edges)">
+    <g id="market-target-guide" data-reveal-at="141" filter="url(#market-target-edges)">
       <path d="M908.4 181.05H1043" fill="none" stroke="#78bd64" stroke-width="1.85" stroke-dasharray="10.8 12.2"/>
       <path d="M895.3 173V190.2" stroke="#898e94" stroke-width="1.35"/>
-      <path d="M874 168.45H892.6M874 172.65H892.6M874 176.85H892.6
+      <path data-signal-anchor="" d="M874 168.45H892.6M874 172.65H892.6M874 176.85H892.6
                M874 181.05H892.6M874 185.25H892.6M874 189.45H892.6"
             fill="none" stroke="#79ba67" stroke-width="2.14"/>
     </g>
@@ -171,13 +175,13 @@
         <use href="#market-buy-label" fill="#43912c" stroke="#66a851" stroke-width="1.5"/>
         <text class="signal-letter" x=".6" y="33.7" stroke="#43912c">B</text>
       </g>
-      <g id="market-pattern-break" class="signal" data-reveal-at="123">
+      <g id="market-pattern-break" class="callout" data-reveal-at="123">
         <path d="M941.5 471.15H1083.3Q1087 471.15 1087 474.85V502.8Q1087 506.4 1083.3 506.4H941.5Q937.8 506.4 937.8 502.8V499.3L929.55 488.6L937.8 478.3V474.85Q937.8 471.15 941.5 471.15Z"
               fill="#363a42" fill-opacity=".94"/>
         <text class="callout-text" x="1010.8" y="496.0" textLength="121.15" lengthAdjust="spacingAndGlyphs">Pattern Break</text>
         <circle data-signal-anchor="" cx="909.3" cy="488.45" r="8.15" fill="url(#market-break-dot)" stroke="#34742a" stroke-width=".65"/>
       </g>
-      <g id="market-target-hit" class="signal" data-reveal-at="141">
+      <g id="market-target-hit" class="callout" data-reveal-at="141">
         <path d="M740 162.8H850.85Q853 162.8 853 165V171L858.9 180.2L853 189.65V195.7Q853 197.75 850.9 197.75H740Q737.4 197.75 737.4 195.3V165.2Q737.4 162.8 740 162.8Z"
               fill="#34373f"/>
         <text class="callout-text" x="794.8" y="187.7" textLength="88.4" lengthAdjust="spacingAndGlyphs">Target Hit</text>

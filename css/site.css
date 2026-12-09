@@ -850,7 +850,7 @@ background: linear-gradient(115deg,
   text-wrap: balance;
 }
 .homepage-hero .new-hero-subheading {
-  max-width: 68%;
+  max-width: 36rem;
   margin: 22px auto 0;
   font-size: 18px;
   line-height: 1.8;
@@ -866,7 +866,7 @@ background: linear-gradient(115deg,
 .homepage-hero .hero-platform {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin: 0;
   color: #d9d9d9;
   font-size: 14px;
@@ -1042,7 +1042,6 @@ background: linear-gradient(115deg,
     font-size: 37px;
   }
   .homepage-hero .new-hero-subheading {
-    max-width: none;
     font-size: 15px;
   }
   .homepage-hero .hero-actions {
@@ -1574,6 +1573,32 @@ video.product-showcase__frame {
   inset-inline: max(clamp(20px, 4vw, 64px), calc((100% - 1200px) / 2));
   height: clamp(260px, 36vw, 480px);
   background: radial-gradient(ellipse 54% 62% at 76% 38%, #ba152e40, transparent 80%);
+}
+
+/* == Join the community == */
+.join-community {
+  isolation: isolate;
+}
+.join-community > .product-showcase__aurora {
+  --aurora-background: var(--soft-black);
+  --aurora-base: #5965f2;
+  --aurora-highlight: #9aa1ff;
+  inset-block: 8px auto;
+  inset-inline: max(clamp(20px, 4vw, 64px), calc((100% - 900px) / 2));
+  height: clamp(220px, 28vw, 380px);
+  background: radial-gradient(ellipse 52% 58% at 50% 42%,
+    color-mix(in srgb, var(--aurora-base) 24%, transparent),
+    color-mix(in srgb, var(--aurora-highlight) 12%, transparent) 40%,
+    transparent 76%);
+  /* Long, gradual fades so no hard edge shows where the aurora starts. */
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 34% 58%, transparent 92%),
+    linear-gradient(to right, transparent, #000 34% 74%, transparent);
+}
+@media (min-width: 901px) {
+  .join-community > .product-showcase__aurora {
+    opacity: 0.9;
+  }
 }
 
 /* == MarketStream showcase == */
