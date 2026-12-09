@@ -31,6 +31,8 @@ function glowIndicatorSignal(marker) {
   const scale = matrix && Math.hypot(matrix.a, matrix.b);
   if (!scale || color === 'none') return;
 
+  const channels = color.match(/^rgba?\((.+)\)$/)?.[1].split(',');
+  const glowColor = channels ? `rgba(${channels.slice(0, 3).join(',')}, .75)` : color;
   const shadowRadii = [2.5, 5.5, 11];
   const shadow = (spread, tint) => shadowRadii
     .map(radius => `drop-shadow(0 0 ${radius * spread / scale}px ${tint})`)
@@ -38,7 +40,7 @@ function glowIndicatorSignal(marker) {
 
   marker.animate([
     { filter: shadow(.4, 'transparent'), easing: 'ease-out' },
-    { filter: shadow(1, color), offset: .34, easing: 'ease-in-out' },
+    { filter: shadow(1, glowColor), offset: .34, easing: 'ease-in-out' },
     { filter: shadow(1.15, 'transparent') }
   ], { id: 'indicator-signal-glow', duration: 650 });
 }
