@@ -1799,9 +1799,6 @@ iframe.product-showcase__frame {
   min-width:0;
   background:#080808;
 }
-.cp-right .product-showcase__frame{
-  aspect-ratio:16 / 9;
-}
 .market-data__logos {
   display: flex;
   align-items: center;
@@ -1836,15 +1833,18 @@ iframe.product-showcase__frame {
 .marketstream-indicators .cp-left {
   container: marketstream-indicators / inline-size;
 }
-.marketstream-indicators .cp-right {
+.marketstream-demo .cp-right {
   position: relative;
 }
-.marketstream-indicators .cp-right::before {
+.marketstream-demo .cp-right::before {
   content: "";
   flex: none;
+  aspect-ratio: 16 / 9;
+}
+.marketstream-indicators .cp-right::before {
   aspect-ratio: 16 / 10;
 }
-.marketstream-indicators .cp-right .product-showcase__frame {
+.marketstream-demo .cp-right .product-showcase__frame {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -1903,13 +1903,13 @@ iframe.product-showcase__frame {
   }
 }
 @media (max-width: 1060px) {
-  .cp-panel.active.marketstream-indicators {
+  .cp-panel.active.marketstream-demo {
     grid-template-columns: minmax(0, 1fr);
   }
-  .marketstream-indicators .cp-left {
+  .marketstream-demo .cp-left {
     border-right: 0;
   }
-  .marketstream-indicators .cp-right {
+  .marketstream-demo .cp-right {
     order: -1;
     border-bottom: 1px solid #1c1c1c;
   }

@@ -119,6 +119,7 @@ svg{display:block}
 .plab{position:absolute;display:flex;align-items:center;border-radius:6px;font-size:11.5px;font-weight:700;overflow:hidden;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.45)}
 .plab span{padding:4px 8px}
 .axtag{position:absolute;font-size:11px;font-weight:700;padding:3px 6px;border-radius:4px;color:#fff;white-space:nowrap}
+#toast{position:absolute;display:none;align-items:center;gap:10px;background:#16181c;border:1px solid #2a2d34;border-radius:11px;padding:11px 16px;font-size:13px;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.55);white-space:nowrap}
 #cursor{position:absolute;left:0;top:0;width:26px;height:26px;pointer-events:none;z-index:50}
 #ripple{position:absolute;border-radius:50%;border:2px solid rgba(122,220,158,.9);pointer-events:none;z-index:49}
 #keycap{position:absolute;display:none;gap:6px;z-index:60}
@@ -141,6 +142,7 @@ html:not(.is-playing) :is(.spin, .spn) {
   <div id="rail"></div>
   <div id="status"></div>
   <div id="mwrap"><div id="modal"></div></div>
+  <div id="toast"></div>
   <div id="ripple"></div>
   <div id="keycap"><span>⌘</span><span>S</span></div>
   <div id="cursor"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M5 3 L5 21 L9.6 16.8 L12.6 23.4 L15.6 22 L12.7 15.6 L19 15.4 Z" fill="#0b0b0b" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
@@ -151,6 +153,7 @@ html:not(.is-playing) :is(.spin, .spn) {
 // The four source animations differ only in their scene selection.
 const requestedScene = location.hash.slice(1);
 const SCENE = ['trade', 'code', 'ai', 'l2'].includes(requestedScene) ? requestedScene : 'trade';
+const editorName = SCENE === 'ai' ? 'Prism' : 'AI';
 const STAGE_WIDTH = 1440;
 const BASE_STAGE_HEIGHT = 810;
 let stageHeight = BASE_STAGE_HEIGHT;
@@ -328,19 +331,19 @@ function legend(extra){const last=extra.last??C[N-1];const ch=last-C[N-2];
 
 /* ---------- prism panel ---------- */
 const SCRIPTS=[['L','Live Book Profile Lens','Draft'],['T','Test Indicator','v1.0.0 · Published'],['M','Magic RSI','Draft'],['V','Volume Profile','Draft'],['O','Order Book Heatmap','Draft'],['B','BTC Fractal Forecast','Draft'],['S','Simple Support & Resistance','Draft'],['Q','Quantum Liquidity','Draft'],['O','Order Book Pressure','Draft'],['G','Gradient Volume','Draft'],['F','Flow Imbalance','Draft']];
-$('#prism .inner').__h=`<div class="hdr"><span style="color:var(--mint)">${I.warn}</span>AI editor<span class="lnk"><span>Docs</span><span>Examples</span><span>Reference</span><span style="color:var(--mut)">${I.x}</span></span></div>
+$('#prism .inner').__h=`<div class="hdr"><span style="color:var(--mint)">${I.warn}</span>${editorName} editor<span class="lnk"><span>Docs</span><span>Examples</span><span>Reference</span><span style="color:var(--mut)">${I.x}</span></span></div>
 <div id="plist"><div class="btn-green" id="newBtn" style="height:36px">${I.plus}New script</div>
  <div class="inp" style="height:34px;margin-top:10px;gap:8px">${I.search}Search scripts</div>
  <div class="seg3"><span class="on">All</span><span>Drafts</span><span>Published</span></div>
  <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--dim);margin:14px 4px 6px">MY SCRIPTS</div>
  <div id="slist" style="position:relative"></div></div>
 <div id="ped">
- <div style="padding:14px 18px 0;display:flex;align-items:center;gap:10px"><span id="stitle" style="font-size:16px;font-weight:700">Untitled script</span><span style="margin-left:auto" class="pill" id="credits"></span><span id="aiBtn" style="display:flex;align-items:center;gap:6px;background:#1c1f25;border:1px solid #2a2d34;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600">${I.spark}AI</span></div>
+ <div style="padding:14px 18px 0;display:flex;align-items:center;gap:10px"><span id="stitle" style="font-size:16px;font-weight:700">Untitled script</span><span style="margin-left:auto" class="pill" id="credits"></span><span id="aiBtn" style="display:flex;align-items:center;gap:6px;background:#1c1f25;border:1px solid #2a2d34;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600">${I.spark}${SCENE === 'ai' ? 'Prism AI' : 'AI'}</span></div>
  <div style="padding:8px 18px;font-size:11px;color:var(--mut);display:flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;border:1.5px solid var(--mut)"></i><span id="sstate">Draft</span></div>
  <div style="padding:0 14px;display:flex;align-items:center;gap:8px;height:34px;border-bottom:1px solid var(--line)"><span id="ftab" style="font-family:jbm;font-size:11.5px;background:#1e2127;border-radius:7px;padding:5px 10px">Untitled.prism</span><span style="margin-left:auto;font-size:11px;color:var(--mut)">ETHUSDT · 5m</span></div>
  <div id="code"></div><div id="ac"></div>
  <div id="pbottom"><div style="display:flex;gap:18px;padding:9px 16px;font-size:11.5px;font-weight:600;color:var(--mut)"><span>Problems</span><span>Console</span><span id="cstat" style="display:flex;align-items:center;gap:6px"></span></div>
- <div style="padding:2px 16px;font-size:10.5px;color:var(--dim);display:flex;gap:16px"><span>AI 1.3</span><span id="lncol">Ln 1, Col 1</span><span>Spaces: 2</span><span>Auto-compile</span></div></div>
+ <div style="padding:2px 16px;font-size:10.5px;color:var(--dim);display:flex;gap:16px"><span>${editorName} 1.3</span><span id="lncol">Ln 1, Col 1</span><span>Spaces: 2</span><span>Auto-compile</span></div></div>
 </div>`;
 $('#credits').style.cssText='background:rgba(46,191,133,.14);border:1px solid rgba(46,191,133,.45);color:#2ebf85;font-size:11.5px;padding:4px 10px';$('#credits').textContent='1,138,546 credits';
 const CODE=`indicator("Glow RSI", { overlay: false })
@@ -446,6 +449,24 @@ function cursorAt(t,keys,clicks){let a=posOf(keys[0][1]),cur=a;
  const s=1-.14*clamp(press);$('#cursor').style.transform=`translate(${cur.x-5}px,${cur.y-3}px) scale(${s})`;$('#cursor').style.transformOrigin='5px 3px';
  const r=$('#ripple');if(rip!=null){const R=6+eo(rip)*22;r.style.display='block';r.style.left=(cur.x-R)+'px';r.style.top=(cur.y-R)+'px';r.style.width=r.style.height=2*R+'px';r.style.opacity=1-rip}else r.style.display='none';
  return cur}
+
+const confirmationIcon = `<span style="width:22px;height:22px;border-radius:50%;background:rgba(34,197,94,.18);color:#7adc9e;display:flex;align-items:center;justify-content:center">${I.check}</span>`;
+function showConfirmation(t, start, end, message, x, chartBottom) {
+  const toast = $('#toast');
+  if (t < start || t > end + 0.4) {
+    toast.style.display = 'none';
+    return;
+  }
+  const opacity = Math.min(eo(seg(t, start, start + 0.35)), 1 - seg(t, end, end + 0.4));
+  toast.style.display = 'flex';
+  toast.style.opacity = opacity;
+  toast.style.left = x + 'px';
+  const cameraBottom = (stageHeight - cam.ty) / cam.s;
+  toast.style.top = (Math.min(chartBottom, cameraBottom) - 62) + 'px';
+  toast.style.transform = `translateY(${(1 - opacity) * 12}px)`;
+  toast.__h = confirmationIcon + message;
+}
+
 /* ---------- layout ---------- */
 function layout(panelW,posH,rsiH,opts){const cw=STAGE_WIDTH-46-panelW;
  $('#top').style.width=cw+'px';
@@ -502,7 +523,7 @@ SC.l2={cam:[[0,720,405,1],[2.2,720,405,1.18,.9],[6.9,720,405,1,.9],[9.4,1000,340
  cursorAt(t,[[0,[820,scaleSceneY(480)]],[.3,{sel:'#indBtn'},.8],[1.75,{sel:'#msearch',fx:.3},.65],[4.4,{sel:'#cards .card',fx:.6,fy:.35},.7],[5.35,{sel:'#addBtn'},.55],[6.5,[1253,closeY],.55],[7.6,[1060,scaleSceneY(520)],1.4]],[1.2,2.5,6.0,7.1]);
  $('#clock').textContent=`13:40:${String(58+Math.floor(t)).padStart(2,'0').replace(/^(\d+)$/,m=>m>59?String(m-60).padStart(2,'0'):m)} UTC`;
 }};
-SC.trade={cam:[[0,720,405,1],[1.7,1180,300,1.4,.9],[6.5,720,405,1,1],[7.7,640,300,1.4,1.2],[14.4,720,405,1,1.2]],dur:18,render(t){
+SC.trade={cam:[[0,720,405,1],[1.7,1180,300,1.4,.9],[6.5,720,405,1,1],[7.7,640,300,1.4,1.2],[14.1,720,405,1,1.2]],dur:18,render(t){
  $('#prism').style.display='none';
  const pw=340*eio(seg(t,1.25,1.75));const tr=$('#trade');tr.style.display=pw>1?'block':'none';tr.style.right='46px';tr.style.width=pw+'px';
  $('#rTrade').classList.toggle('on',t>1.25);
@@ -518,7 +539,7 @@ SC.trade={cam:[[0,720,405,1],[1.7,1180,300,1.4,.9],[6.5,720,405,1,1],[7.7,640,30
  const entry=1795.5,size=500/1795.5;
  const last=filled?entry+Math.max(0,(t-6.5))*.16+Math.sin(t*2.3)*.35+Math.sin(t*5.1)*.18:1795.5+Math.sin(t*2.3)*.25;
  const posH=filled?64*eio(seg(t,6.8,7.2)):0;
- layout(pw,posH,0,{t,last,cd:'04:0'+(2-Math.floor(t/6)%3)});
+ const {mainW,mainH}=layout(pw,posH,0,{t,last,cd:'04:0'+(2-Math.floor(t/6)%3)});
  legend({last});
  // overlays
  const ov=$('#ovl');if(filled){const a=eo(seg(t,6.55,7.0));const y=CH.y;const pnl=(last-entry)*size;const W=CH.plotW;
@@ -534,7 +555,9 @@ SC.trade={cam:[[0,720,405,1],[1.7,1180,300,1.4,.9],[6.5,720,405,1,1],[7.7,640,30
   $('#pos').__h=`<div style="display:grid;grid-template-columns:1.3fr .8fr .9fr 1fr 1fr 1.3fr 1.4fr;padding:8px 16px 0;font-size:10.5px;color:var(--dim);font-weight:600"><span>SYMBOL</span><span>SIDE</span><span>SIZE</span><span>ENTRY</span><span>MARK</span><span>UNREALIZED PNL</span><span>TP / SL</span></div>
   <div style="display:grid;grid-template-columns:1.3fr .8fr .9fr 1fr 1fr 1.3fr 1.4fr;padding:8px 16px;font-size:12.5px;font-weight:600;align-items:center"><span>ETHUSDT <span style="color:var(--mut);font-weight:500">Perp</span></span><span style="color:#2ebf85">Long 1×</span><span>0.2785</span><span>1,795.50</span><span>${fmt(last)}</span><span style="color:${pnl>=0?'#2ebf85':'#f2495c'}">${pnl>=0?'+':''}${fmt(pnl)} (${pnl>=0?'+':''}${(pnl/500*100).toFixed(2)}%)</span><span><span style="color:#2ebf85">${fmt(tpR)}</span> / <span style="color:#f2495c">${fmt(slR)}</span></span></div>`;
   $('#tabPos').textContent='Positions (1)'}else{ov.__h='';$('#tabPos').textContent='Positions'}
- cursorAt(t,[[0,[820,480]],[.3,{sel:'#rTrade'},.8],[2.2,{sel:'#fCost',fx:.7},.65],[3.4,{sel:'#fTP',fx:.6},.45],[4.4,{sel:'#fSL',fx:.6},.45],[5.6,{sel:'#buyBtn',fx:.45},.7],[8.9,{sel:'#lTP',fx:.12},.75],[9.7,{sel:'#lTP',fx:.12},.01],[11.8,{sel:'#lSL',fx:.12},.65],[12.5,{sel:'#lSL',fx:.12},.01],[14.3,[860,560],1]],[1.25,2.9,3.9,4.9,6.45,9.7,12.5]);
+ if(t>13.9)showConfirmation(t,14.0,17.5,'TP / SL updated · 1,818.00 / 1,789.50',46+mainW-340,44+mainH);
+ else showConfirmation(t,6.6,9.2,'Long filled · 0.2785 ETH @ 1,795.50',46+mainW-330,44+mainH);
+ cursorAt(t,[[0,[820,scaleSceneY(480)]],[.3,{sel:'#rTrade'},.8],[2.2,{sel:'#fCost',fx:.7},.65],[3.4,{sel:'#fTP',fx:.6},.45],[4.4,{sel:'#fSL',fx:.6},.45],[5.6,{sel:'#buyBtn',fx:.45},.7],[8.9,{sel:'#lTP',fx:.12},.75],[9.7,{sel:'#lTP',fx:.12},.01],[11.8,{sel:'#lSL',fx:.12},.65],[12.5,{sel:'#lSL',fx:.12},.01],[14.3,[860,scaleSceneY(560)],1]],[1.25,2.9,3.9,4.9,6.45,9.7,12.5]);
 }};
 /* ---------- AI scene ---------- */
 const AI_CODE=`indicator("VWAP Bands", { overlay: true })
@@ -600,14 +623,14 @@ function aiHTML(t){
  let shown='';{let k=rn,inTag=false;for(let i=0;i<AI_REPLY.length&&k>0;i++){const ch=AI_REPLY[i];shown+=ch;if(ch==='<')inTag=true;else if(ch==='>')inTag=false;else if(!inTag)k--}}
  if((shown.match(/<b>/g)||[]).length>(shown.match(/<\/b>/g)||[]).length)shown+='</b>';
  const applied=t>=13.5;
- const empty=`<div style="padding:4px 2px"><div style="font-size:15px;font-weight:700">Ask about Untitled script</div><div style="font-size:12px;color:var(--mut);line-height:18px;margin-top:8px">AI reads the open script and your chart. In Edit mode, every change comes back as a diff you approve line by line.</div></div>`;
+ const empty=`<div style="padding:4px 2px"><div style="font-size:15px;font-weight:700">Ask about Untitled script</div><div style="font-size:12px;color:var(--mut);line-height:18px;margin-top:8px">Prism AI reads the open script and your chart. In Edit mode, every change comes back as a diff you approve line by line.</div></div>`;
  const thread=!sent?empty:`<div class="ubub" style="opacity:${eo(seg(t,7.9,8.2))};transform:translateY(${(1-eo(seg(t,7.9,8.2)))*10}px)">${AI_PROMPT}</div>
-  <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--mint);opacity:${seg(t,8.1,8.3)}">${I.spark}AI</div>
+  <div style="display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--mint);opacity:${seg(t,8.1,8.3)}">${I.spark}Prism AI</div>
   ${t>8.15?`<div class="astep">${s1}Read chart · ETHUSDT 5m</div>`:''}${t>8.7?`<div class="astep">${s2}Writing VWAP Bands.prism <span style="margin-left:auto;font-family:jbm;font-size:11px">${t>9?lines+'/'+CL.length+' lines':''}</span></div>`:''}
   ${t>10?`<div style="font-size:12.5px;line-height:19px;color:#d4d8de">${shown}</div>`:''}
   ${t>12.4?`<div class="dcard" style="opacity:${eo(seg(t,12.4,12.7))}"><div class="dh"><span style="color:#5fd0e8">${I.code}</span>VWAP Bands.prism<span style="margin-left:auto;color:#7adc9e">+${CL.length}</span><span style="color:#f2495c">−1</span></div>
    <div class="db">${applied?`<div class="bt" style="background:rgba(34,197,94,.14);color:#7adc9e;border:1px solid rgba(34,197,94,.4)">${P('<path d="M5 12.5l4.5 4.5L19 7.5"/>',14,2.4)}&nbsp;Applied · on chart</div>`:`<div class="bt" style="background:#1e2127;border:1px solid #2a2d34;color:#c3c8d0">Reject</div><div class="bt" id="acceptBtn" style="background:#22c55e;color:#04140a">${P('<path d="M5 12.5l4.5 4.5L19 7.5"/>',14,2.4)}&nbsp;Accept</div>`}</div></div>`:''}`;
- return `<div class="in"><div class="ah"><span class="ic">${I.spark}</span>AI<span style="margin-left:auto;display:flex;gap:12px;color:var(--mut)">${I.plus}${P('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>')}<span id="aiClose">${I.x}</span></span></div>
+ return `<div class="in"><div class="ah"><span class="ic">${I.spark}</span>Prism AI<span style="margin-left:auto;display:flex;gap:12px;color:var(--mut)">${I.plus}${P('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>')}<span id="aiClose">${I.x}</span></span></div>
  <div id="thread">${thread}</div>
  ${!sent?`<div class="chips" style="position:absolute;left:12px;right:12px;bottom:186px"><span class="chip">Explain this indicator</span><span class="chip">Review my code</span><span class="chip">Convert to TypeScript</span><span class="chip">Add an input</span></div>`:''}
  <div id="comp" class="${foc?'foc':''}"><div class="ctx"><span style="font-family:jbm">${t>13.5?'VWAP Bands':'Untitled'}.prism</span><span>ETHUSDT · 5m</span><span style="color:var(--mut)">@ Add</span></div>
@@ -615,7 +638,7 @@ function aiHTML(t){
   <div class="row"><span style="padding:4px 9px">Ask</span><span style="padding:4px 9px;background:#343944;color:#fff;border-radius:6px">Edit</span><span style="font-weight:500;font-size:11px;color:var(--dim)">Changes arrive as diffs</span>
   <span id="aiSend" style="margin-left:auto;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;${typed&&!sent?'background:#22c55e;color:#04140a':'background:#1e2127;color:var(--dim)'}">${P('<path d="M12 19V5M6 11l6-6 6 6"/>',15,2.2)}</span></div></div>
  <div style="position:absolute;left:14px;right:14px;bottom:10px;display:flex;font-size:10.5px;color:var(--dim)"><span>1,138,546 AI credits left</span><span style="margin-left:auto">Ctrl + Enter</span></div></div>`}
-SC.ai={cam:[[0,720,405,1],[3.0,1215,470,1.32,.9],[8.3,930,400,1.15,1],[13.9,720,405,1,1],[16.6,420,330,1.4,1.8]],dur:21,render(t){
+SC.ai={cam:[[0,720,405,1],[3.0,1215,470,1.32,.9],[8.3,930,350,1.15,1],[13.6,720,405,1,.4],[16.6,420,330,1.4,1.8]],dur:21,render(t){
  if(!window._aiSet){setupAI();window._aiSet=1}
  $('#trade').style.display='none';
  const aiW=t<14.6?340*eio(seg(t,2.7,3.3)):340*(1-eio(seg(t,14.6,15.1)));const edW=540,railW=56;
@@ -635,9 +658,10 @@ SC.ai={cam:[[0,720,405,1],[3.0,1215,470,1.32,.9],[8.3,930,400,1.15,1],[13.9,720,
  const cs=$('#cstat');if(t<13.55)cs.__h=t>9?`<span style="width:7px;height:7px;border-radius:50%;background:#f5a524"></span>Pending review`:'';else if(t<14.1)cs.__h=`<span class="spin" style="width:11px;height:11px"></span><span style="color:var(--text)">Compiling…</span>`;else cs.__h=`<span style="color:#7adc9e">${P('<path d="M5 12.5l4.5 4.5L19 7.5"/>',13,2.4)}</span><span style="color:#7adc9e">Compiled · 0 problems</span>`;
  $('#ai').__h=aiW>1?aiHTML(t):'';
  const vwap=eio(seg(t,15.0,17.2));
- layout(pw,0,0,{t,vwap});
+ const {mainW,mainH}=layout(pw,0,0,{t,vwap});
  legend({ind:vwap>0?`<div class="ind" style="opacity:${seg(t,15,15.4)}"><span style="width:8px;height:8px;border-radius:2px;background:#f4f6f8"></span>VWAP Bands <span class="tag">1 2 hlc3</span> <span style="color:#f4f6f8">${fmt(CH.vw||0)}</span></div>`:''});
- cursorAt(t,[[0,[860,470]],[.3,{sel:'#rCode'},.8],[2.0,{sel:'#aiBtn'},.6],[3.7,{sel:'#aiTa',fx:.3},.55],[7.4,{sel:'#aiSend'},.4],[8.2,[1300,330],.8],[12.8,{sel:'#acceptBtn'},.6],[14.0,{sel:'#aiClose'},.55],[15.4,[600,560],1.2]],[1.2,2.7,4.3,7.9,13.5,14.6]);
+ showConfirmation(t,15.1,19.5,'On chart · ETHUSDT 5m',46+mainW-230,44+mainH);
+ cursorAt(t,[[0,[860,scaleSceneY(470)]],[.3,{sel:'#rCode'},.8],[2.0,{sel:'#aiBtn'},.6],[3.7,{sel:'#aiTa',fx:.3},.55],[7.4,{sel:'#aiSend'},.4],[8.2,[1300,330],.8],[12.8,{sel:'#acceptBtn'},.6],[14.0,{sel:'#aiClose'},.55],[15.4,[600,scaleSceneY(560)],1.2]],[1.2,2.7,4.3,7.9,13.5,14.6]);
 }};
 
 
@@ -647,8 +671,7 @@ const FADE = $('#fade');
 const scene = SC[SCENE];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const embedded = parent !== window;
-const fillHeatmapFrame = embedded && SCENE === 'l2';
-document.documentElement.classList.toggle('heatmap-embed', fillHeatmapFrame);
+document.documentElement.classList.toggle('heatmap-embed', embedded && SCENE === 'l2');
 const HOLD = 0.6;
 let K = 1;
 let ready = false;
@@ -672,11 +695,13 @@ function draw() {
 function fit() {
   const w = innerWidth, h = innerHeight;
   if (!w || !h) return;
-  K = Math.min(w / STAGE_WIDTH, h / BASE_STAGE_HEIGHT);
-  // Reflow the Heatmap chart to the frame's height while preserving its proportions.
-  if (fillHeatmapFrame) {
+  K = w / STAGE_WIDTH;
+  // Reflow embedded scenes to the frame's height while preserving their proportions.
+  if (embedded) {
     stageHeight = h / K;
     STAGE.style.height = `${stageHeight}px`;
+  } else {
+    K = Math.min(K, h / BASE_STAGE_HEIGHT);
   }
   STAGE.style.transform = `translate(${(w - STAGE_WIDTH * K) / 2}px,${(h - stageHeight * K) / 2}px) scale(${K})`;
   SS = Math.max(1, Math.min(3, (devicePixelRatio || 1) * K * 1.6));
