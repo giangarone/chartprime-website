@@ -372,7 +372,7 @@
                   </a>
                 </div>
                 <div class="cp-right">
-                  <iframe class="product-showcase__frame" data-showcase-scene="l2" title="MarketStream Heatmap walkthrough" loading="lazy" sandbox="allow-scripts" tabindex="-1"></iframe>
+                  <iframe class="product-showcase__frame" data-showcase-scene="l2-liquidity-heatmap" title="MarketStream Heatmap walkthrough" loading="lazy" sandbox="allow-scripts" tabindex="-1"></iframe>
                 </div>
               </div>
               <div class="cp-panel marketstream-demo" id="panel0" role="tabpanel" aria-labelledby="marketstream-tab-0">
@@ -403,7 +403,7 @@
                   </a>
                 </div>
                 <div class="cp-right">
-                  <iframe class="product-showcase__frame" data-showcase-scene="trade" title="MarketStream demo of trading with take-profit and stop-loss orders" loading="lazy" sandbox="allow-scripts" tabindex="-1"></iframe>
+                  <iframe class="product-showcase__frame" data-showcase-scene="trade-take-profit-stop-loss" title="MarketStream demo of trading with take-profit and stop-loss orders" loading="lazy" sandbox="allow-scripts" tabindex="-1"></iframe>
                 </div>
               </div>
               <div class="cp-panel marketstream-demo" id="panel1" role="tabpanel" aria-labelledby="marketstream-tab-1">
@@ -434,7 +434,7 @@
                   </a>
                 </div>
                 <div class="cp-right">
-                  <iframe class="product-showcase__frame" data-showcase-scene="ai" title="MarketStream Prism AI demo of building a VWAP indicator" loading="lazy" sandbox="allow-scripts" tabindex="-1"></iframe>
+                  <iframe class="product-showcase__frame" data-showcase-scene="prism-ai-vwap-builder" title="MarketStream Prism AI demo of building a VWAP indicator" loading="lazy" sandbox="allow-scripts" tabindex="-1"></iframe>
                 </div>
               </div>
               <div class="cp-panel" id="market-data" role="tabpanel" aria-labelledby="marketstream-tab-3">
@@ -481,7 +481,7 @@
   const frames = section.querySelectorAll('iframe[data-showcase-scene]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const visibleFrames = new Set();
-  const demoPath = 'demos/showcase.html';
+  const demoPath = 'demos/marketstream-walkthroughs.html';
   const scenePlaceholder = 'const requestedScene = location.hash.slice(1);';
   let demo;
   let heightAnimation;
