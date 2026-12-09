@@ -1831,44 +1831,27 @@ video.product-showcase__frame {
   outline: 2px solid var(--soft-white, #fff);
   outline-offset: 2px;
 }
-.marketstream-indicators .cp-left > .cp-bullets {
-  margin-bottom: 12px;
+.marketstream-indicators .cp-left {
+  container: marketstream-indicators / inline-size;
 }
 .marketstream-indicators .cp-bullet {
   align-items: flex-start;
+  line-height: 1.45;
 }
 .marketstream-indicators .cp-bullet strong {
+  display: block;
   color: var(--soft-white, #fff);
   font-weight: 600;
 }
 .marketstream-indicators .cp-bullet img {
-  margin-top: 3px;
+  margin-top: 2px;
 }
-.marketstream-indicators__more {
-  margin-bottom: 24px;
-}
-.marketstream-indicators__more summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  min-height: 32px;
-  cursor: pointer;
-  color: var(--soft-white, #fff);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.marketstream-indicators__more summary::-webkit-details-marker {
-  display: none;
-}
-.marketstream-indicators__more summary:hover {
-  text-decoration: underline;
-}
-.marketstream-indicators__more[open] summary img {
-  transform: rotate(180deg);
-}
-.marketstream-indicators__more .cp-bullets {
-  margin: 12px 0 0;
+@container marketstream-indicators (min-width: 360px) {
+  .marketstream-indicators .cp-bullets {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
 }
 /* ANIMATION */
 @keyframes cpUp{
