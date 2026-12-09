@@ -1840,6 +1840,9 @@ video.product-showcase__frame {
 .marketstream-indicators .cp-left {
   container: marketstream-indicators / inline-size;
 }
+.marketstream-indicators__data-levels {
+  white-space: nowrap;
+}
 .marketstream-indicators__lists {
   display: grid;
   gap: 8px 20px;
@@ -1854,6 +1857,7 @@ video.product-showcase__frame {
 .marketstream-indicators .cp-bullet > span {
   font-size: 12.5px;
   line-height: 1.35;
+  text-wrap: pretty;
 }
 .marketstream-indicators .cp-bullet strong {
   display: flex;
@@ -1873,11 +1877,11 @@ video.product-showcase__frame {
   line-height: 1;
 }
 .marketstream-indicators__level[data-level="1"] {
-  background-color: #2b2040;
+  background-color: #39275a;
   color: #d5beff;
 }
 .marketstream-indicators__level[data-level="2"] {
-  background-color: #382614;
+  background-color: #462f18;
   color: #ffce88;
 }
 .marketstream-indicators .cp-bullet img {
