@@ -55,16 +55,6 @@
       .chart [data-reveal-at]:not(.signal, #sentiment-panel) {
         transition: opacity 160ms ease-out;
       }
-
-      .chart.is-revealing .signal:not(.awaiting-candle) {
-        animation: signal-brighten 480ms ease-out;
-      }
-
-      @keyframes signal-brighten {
-        from, 25% {
-          filter: brightness(1.25);
-        }
-      }
     }
 
     .chart .awaiting-candle {
@@ -185,7 +175,7 @@
         <path d="M941.5 471.15H1083.3Q1087 471.15 1087 474.85V502.8Q1087 506.4 1083.3 506.4H941.5Q937.8 506.4 937.8 502.8V499.3L929.55 488.6L937.8 478.3V474.85Q937.8 471.15 941.5 471.15Z"
               fill="#363a42" fill-opacity=".94"/>
         <text class="callout-text" x="1010.8" y="496.0" textLength="121.15" lengthAdjust="spacingAndGlyphs">Pattern Break</text>
-        <circle cx="909.3" cy="488.45" r="8.15" fill="url(#market-break-dot)" stroke="#34742a" stroke-width=".65"/>
+        <circle data-signal-anchor="" cx="909.3" cy="488.45" r="8.15" fill="url(#market-break-dot)" stroke="#34742a" stroke-width=".65"/>
       </g>
       <g id="market-target-hit" class="signal" data-reveal-at="141">
         <path d="M740 162.8H850.85Q853 162.8 853 165V171L858.9 180.2L853 189.65V195.7Q853 197.75 850.9 197.75H740Q737.4 197.75 737.4 195.3V165.2Q737.4 162.8 740 162.8Z"
@@ -380,7 +370,6 @@
 
     document.getElementById("market-candles").append(candles);
 
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const staticPreview = new URLSearchParams(window.location.search).has("static");
 
     if (!staticPreview && !motionPreference.matches) {
@@ -394,7 +383,6 @@
 
       clip.setAttribute("width", 0);
       milestones.forEach(milestone => milestone.classList.add("awaiting-candle"));
-      chart.classList.add("is-revealing");
 
       function revealFrame(time) {
         startTime ??= time;
@@ -410,7 +398,7 @@
           lastCandle = index;
 
           for (const milestone of milestones) {
-            if (index >= Number(milestone.dataset.revealAt)) milestone.classList.remove("awaiting-candle");
+            if (index >= Number(milestone.dataset.revealAt)) revealIndicatorAnnotation(milestone, "awaiting-candle");
           }
         }
 

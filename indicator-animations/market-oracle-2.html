@@ -71,18 +71,6 @@
       letter-spacing: .45px;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .chart.is-revealing .badge:not(.awaiting-candle) {
-        animation: signal-brighten 480ms ease-out;
-      }
-
-      @keyframes signal-brighten {
-        from, 25% {
-          filter: brightness(1.25);
-        }
-      }
-    }
-
     .awaiting-candle {
       visibility: hidden;
     }
@@ -608,7 +596,6 @@
 
   <script src="playback.js"></script>
   <script>
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (!motionPreference.matches) {
       const plot = document.getElementById("plot");
@@ -628,7 +615,6 @@
       revealWindow.setAttribute("width", 0);
       plot.setAttribute("clip-path", "url(#plot-reveal)");
       for (const { element } of annotations) element.classList.add("awaiting-candle");
-      document.querySelector(".chart").classList.add("is-revealing");
 
       function revealCandles(now) {
         startedAt ??= now;
@@ -646,7 +632,7 @@
           }
 
           for (const { element, candleIndex } of annotations) {
-            if (candleIndex <= index) element.classList.remove("awaiting-candle");
+            if (candleIndex <= index) revealIndicatorAnnotation(element, "awaiting-candle");
           }
           previousIndex = index;
         }

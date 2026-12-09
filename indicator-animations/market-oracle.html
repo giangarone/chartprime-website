@@ -46,16 +46,6 @@
       .chart [data-reveal-at]:not(.signal, #target-zone) {
         transition: opacity 160ms ease-out;
       }
-
-      .chart.is-revealing .signal:not(.awaiting-candle) {
-        animation: signal-brighten 480ms ease-out;
-      }
-
-      @keyframes signal-brighten {
-        from, 25% {
-          filter: brightness(1.25);
-        }
-      }
     }
 
     .chart .awaiting-candle {
@@ -189,14 +179,14 @@
               fill="#46812e" stroke="#559d39" stroke-width="2.4"/>
         <text class="callout-text" x=".6" y="39.8" font-family="Arial, sans-serif" font-size="22">B</text>
       </g>
-      <g id="pattern-break" class="signal" data-reveal-at="173" transform="translate(1559.5 475)">
-        <path d="M-95 0H95Q99 0 99 4V43.6Q99 47.6 95 47.6H11.6L2.5 53.8Q0 55.3-2.5 53.8L-11.6 47.6H-95Q-99 47.6-99 43.6V4Q-99 0-95 0Z"
-              fill="#363943"/>
-        <text class="callout-text break-text" x="-2.2" y="33.2" textLength="162.8"
-              lengthAdjust="spacingAndGlyphs">Pattern Break</text>
-      </g>
-      <g id="break-marker" class="signal" data-reveal-at="173">
-        <circle cx="1559.7" cy="560.4" r="12.9" fill="url(#break-dot)"/>
+      <g id="pattern-break" class="signal" data-reveal-at="173">
+        <g transform="translate(1559.5 475)">
+          <path d="M-95 0H95Q99 0 99 4V43.6Q99 47.6 95 47.6H11.6L2.5 53.8Q0 55.3-2.5 53.8L-11.6 47.6H-95Q-99 47.6-99 43.6V4Q-99 0-95 0Z"
+                fill="#363943"/>
+          <text class="callout-text break-text" x="-2.2" y="33.2" textLength="162.8"
+                lengthAdjust="spacingAndGlyphs">Pattern Break</text>
+        </g>
+        <circle id="break-marker" data-signal-anchor="" cx="1559.7" cy="560.4" r="12.9" fill="url(#break-dot)"/>
       </g>
       <g id="target-hit" class="signal" data-reveal-at="181" transform="translate(1432.1 808.8)">
         <path d="M-75 0H75Q77 0 77 2V43Q77 48.1 73 48.1H12L2.6 54.4Q0 56-2.6 54.4L-12 48.1H-73Q-77 48.1-77 43V2Q-77 0-75 0Z"
@@ -459,7 +449,6 @@
 
     document.getElementById("candles").append(candles);
 
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     if (!motionPreference.matches) {
       const chart = document.querySelector(".chart");
@@ -472,7 +461,6 @@
 
       clip.setAttribute("width", 0);
       callouts.forEach(callout => callout.classList.add("awaiting-candle"));
-      chart.classList.add("is-revealing");
 
       function revealFrame(time) {
         startTime ??= time;
@@ -488,7 +476,7 @@
           lastCandle = index;
 
           for (const callout of callouts) {
-            if (index >= Number(callout.dataset.revealAt)) callout.classList.remove("awaiting-candle");
+            if (index >= Number(callout.dataset.revealAt)) revealIndicatorAnnotation(callout, "awaiting-candle");
           }
         }
 

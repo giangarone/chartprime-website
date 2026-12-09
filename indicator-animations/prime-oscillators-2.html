@@ -51,18 +51,6 @@
       opacity: 0;
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .chart.is-revealing .signal:not(.awaiting-signal) {
-        animation: signal-brighten 480ms ease-out;
-      }
-
-      @keyframes signal-brighten {
-        from, 25% {
-          filter: brightness(1.25);
-        }
-      }
-    }
-
     @media (max-width: 650px) {
       .chart [filter] {
         filter: none;
@@ -554,7 +542,6 @@
     const candleLayer = document.getElementById("candles");
     candleLayer.append(candles);
 
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const staticPreview = new URLSearchParams(window.location.search).has("static");
 
     if (!staticPreview && !motionPreference.matches) {
@@ -571,7 +558,6 @@
       oscillatorWindow.setAttribute("width", 0);
       candleElements.forEach(candle => candle.classList.add("awaiting-candle"));
       signalMarkers.forEach(marker => marker.classList.add("awaiting-signal"));
-      chart.classList.add("is-revealing");
 
       function revealFrame(time) {
         firstFrameTime ??= time;
@@ -589,7 +575,7 @@
           revealedIndex = index;
 
           for (const marker of signalMarkers) {
-            if (Number(marker.dataset.revealX) <= width) marker.classList.remove("awaiting-signal");
+            if (Number(marker.dataset.revealX) <= width) revealIndicatorAnnotation(marker, "awaiting-signal");
           }
         }
 

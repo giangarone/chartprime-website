@@ -44,18 +44,6 @@
       transform: scale(1.25);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .chart.is-revealing .signal:not(.awaiting-candle) {
-        animation: signal-brighten 480ms ease-out;
-      }
-
-      @keyframes signal-brighten {
-        from, 25% {
-          filter: brightness(1.25);
-        }
-      }
-    }
-
     .chart .awaiting-candle {
       opacity: 0;
     }
@@ -680,7 +668,6 @@
 
     drawRibbon();
 
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const staticPreview = new URLSearchParams(window.location.search).has("static");
 
     if (!staticPreview && !motionPreference.matches) {
@@ -694,7 +681,6 @@
 
       clip.setAttribute("width", 0);
       markers.forEach(marker => marker.classList.add("awaiting-candle"));
-      chart.classList.add("is-revealing");
 
       function revealFrame(time) {
         startTime ??= time;
@@ -710,7 +696,7 @@
           lastCandle = index;
 
           for (const marker of markers) {
-            if (index >= Number(marker.dataset.revealAt)) marker.classList.remove("awaiting-candle");
+            if (index >= Number(marker.dataset.revealAt)) revealIndicatorAnnotation(marker, "awaiting-candle");
           }
         }
 

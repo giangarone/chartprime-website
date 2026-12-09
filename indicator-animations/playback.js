@@ -1,10 +1,45 @@
 const indicatorParent = window.parent;
 const indicatorTargetOrigin = window.origin === 'null' ? '*' : window.origin;
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (indicatorParent !== window) {
   window.addEventListener('load', () => {
     indicatorParent.postMessage('indicator-animation-ready', indicatorTargetOrigin);
   }, { once: true });
+}
+
+function revealIndicatorAnnotation(annotation, waitingClass) {
+  if (!annotation.classList.contains(waitingClass)) return;
+  annotation.classList.remove(waitingClass);
+  if (motionPreference.matches || annotation.closest('#oscillator-markers')) return;
+
+  const point = annotation.querySelector('[data-signal-anchor]');
+  if (!point && !annotation.matches('.signal, .badge')) return;
+  glowIndicatorSignal(point || annotation);
+}
+
+function glowIndicatorSignal(marker) {
+  const shape = marker.querySelector('use, path, circle') || marker;
+  const { fill } = getComputedStyle(shape);
+  const gradientId = fill.match(/^url\(.*#([^"')]+)["']?\)$/)?.[1];
+  const stop = gradientId && document.getElementById(gradientId)?.querySelector('stop');
+  const color = stop ? getComputedStyle(stop).stopColor : fill;
+
+  // Keep the blur consistent across the different chart viewBoxes.
+  const matrix = marker.getScreenCTM();
+  const scale = matrix && Math.hypot(matrix.a, matrix.b);
+  if (!scale || color === 'none') return;
+
+  const shadowRadii = [2.5, 5.5, 11];
+  const shadow = (spread, tint) => shadowRadii
+    .map(radius => `drop-shadow(0 0 ${radius * spread / scale}px ${tint})`)
+    .join(' ');
+
+  marker.animate([
+    { filter: shadow(.4, 'transparent'), easing: 'ease-out' },
+    { filter: shadow(1, color), offset: .34, easing: 'ease-in-out' },
+    { filter: shadow(1.15, 'transparent') }
+  ], { id: 'indicator-signal-glow', duration: 650 });
 }
 
 async function finishIndicatorAnimation() {
