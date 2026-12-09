@@ -1343,8 +1343,8 @@ text-decoration: underline dotted #b3b3b3;
   --aurora-highlight: #c479ff;
 }
 .product-showcase__row[aria-labelledby="prime-oscillators-title"] {
-  --aurora-base: #fcaa4a;
-  --aurora-highlight: #fdc480;
+  --aurora-base: #ba152e;
+  --aurora-highlight: #ff5266;
 }
 .product-showcase__row[aria-labelledby="prime-automation-connect"] {
   --aurora-base: #d97757;
@@ -1572,12 +1572,12 @@ video.product-showcase__frame {
 }
 .home-features > .product-showcase__aurora {
   --aurora-background: var(--soft-black);
-  --aurora-base: #ba152e;
-  --aurora-highlight: #ff5266;
+  --aurora-base: #fcaa4a;
+  --aurora-highlight: #fdc480;
   inset-block: 100px auto;
   inset-inline: max(clamp(20px, 4vw, 64px), calc((100% - 1200px) / 2));
   height: clamp(260px, 36vw, 480px);
-  background: radial-gradient(ellipse 54% 62% at 76% 38%, #ba152e40, transparent 80%);
+  background: radial-gradient(ellipse 54% 62% at 76% 38%, #fcaa4a40, transparent 80%);
 }
 
 /* == Join the community == */
