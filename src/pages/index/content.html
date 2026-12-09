@@ -159,7 +159,7 @@
                   </a>
                 </div>
                 <div class="cp-right">
-                  <video class="product-showcase__frame" data-src="videos/resting-orders.mp4" aria-label="MarketStream Heatmap walkthrough" width="1920" height="1080" muted loop playsinline preload="metadata"></video>
+                  <iframe class="product-showcase__frame" data-showcase-scene="l2" title="MarketStream Heatmap walkthrough" loading="lazy" sandbox="allow-scripts" tabindex="-1"></iframe>
                 </div>
               </div>
               <div class="cp-panel" id="panel0" role="tabpanel" aria-labelledby="marketstream-tab-0">
@@ -265,9 +265,9 @@
   const panelGroup = section.querySelector('.cp-panels');
   const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-  const media = section.querySelectorAll('[data-showcase-scene], video[data-src]');
+  const frames = section.querySelectorAll('iframe[data-showcase-scene]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const visibleMedia = new Set();
+  const visibleFrames = new Set();
   const demoPath = 'demos/showcase.html';
   const scenePlaceholder = 'const requestedScene = location.hash.slice(1);';
   let demo;
@@ -299,27 +299,18 @@
     );
   }
 
-  function syncMedia(element) {
-    const visible = element.closest('.cp-panel').classList.contains('active') && visibleMedia.has(element) && !document.hidden;
+  function syncFrame(frame) {
+    const visible = frame.closest('.cp-panel').classList.contains('active') && visibleFrames.has(frame) && !document.hidden;
     const playing = visible && !motion.matches;
-    if (element instanceof HTMLVideoElement) {
-      if (visible && !element.hasAttribute('src')) element.src = element.dataset.src;
-      if (playing) {
-        element.play().catch(() => {}); // Autoplay may be blocked by browser settings.
-      } else if (!element.paused) {
-        element.pause();
-      }
-      return;
-    }
-    if (visible && !element.hasAttribute('srcdoc') && !element.hasAttribute('src')) {
-      loadFrame(element).catch(error => console.error('Showcase demo could not load.', error));
+    if (visible && !frame.hasAttribute('srcdoc') && !frame.hasAttribute('src')) {
+      loadFrame(frame).catch(error => console.error('Showcase demo could not load.', error));
     }
     // The iframe is sandboxed and has an opaque origin. Target only its window.
-    element.contentWindow?.postMessage({ type: 'showcase-demo-playback', playing }, '*');
+    frame.contentWindow?.postMessage({ type: 'showcase-demo-playback', playing }, '*');
   }
 
   function updatePlayback() {
-    media.forEach(syncMedia);
+    frames.forEach(syncFrame);
   }
 
   function stopHeightAnimation() {
@@ -381,22 +372,18 @@
     });
   });
 
-  media.forEach(element => {
-    if (element instanceof HTMLIFrameElement) {
-      element.addEventListener('load', () => syncMedia(element));
-    }
-  });
+  frames.forEach(frame => frame.addEventListener('load', () => syncFrame(frame)));
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) visibleMedia.add(target);
-        else visibleMedia.delete(target);
+        if (isIntersecting) visibleFrames.add(target);
+        else visibleFrames.delete(target);
       }
       updatePlayback();
     });
-    media.forEach(element => observer.observe(element));
+    frames.forEach(frame => observer.observe(frame));
   } else {
-    media.forEach(element => visibleMedia.add(element));
+    frames.forEach(frame => visibleFrames.add(frame));
     updatePlayback();
   }
   motion.addEventListener('change', () => {

@@ -12,7 +12,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#080808;font-family:jakarta,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
 #stage{position:absolute;left:0;top:0;width:1440px;height:810px;overflow:hidden;background:var(--bg);transform-origin:0 0}#fade{position:absolute;inset:0;background:#080808;pointer-events:none;z-index:200;opacity:0}
-#app{position:absolute;left:0;top:0;width:1440px;height:810px;transform-origin:0 0;background:var(--bg);overflow:hidden}
+#app{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;background:var(--bg);overflow:hidden}
 .abs{position:absolute}
 svg{display:block}
 /* top bar */
@@ -79,6 +79,7 @@ svg{display:block}
 /* modal */
 #mwrap{position:absolute;inset:0;background:rgba(0,0,0,.55);display:none}
 #modal{position:absolute;left:162px;top:30px;width:1116px;height:752px;background:#101114;border:1px solid var(--line2);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.heatmap-embed #modal{top:50%;margin-top:-376px}
 #modal h2{position:absolute;left:30px;top:22px;font-size:21px;font-weight:700}
 #msearch{position:absolute;left:28px;right:28px;top:72px;height:48px;border:1px solid #2a2d34;border-radius:10px;background:#16181c;display:flex;align-items:center;padding:0 16px;gap:12px;font-size:14px;color:var(--mut)}
 #msearch.foc{border-color:#2fa463;box-shadow:0 0 0 3px rgba(34,197,94,.12)}
@@ -150,6 +151,9 @@ html:not(.is-playing) :is(.spin, .spn) {
 // The four source animations differ only in their scene selection.
 const requestedScene = location.hash.slice(1);
 const SCENE = ['trade', 'code', 'ai', 'l2'].includes(requestedScene) ? requestedScene : 'trade';
+const STAGE_WIDTH = 1440;
+const BASE_STAGE_HEIGHT = 810;
+let stageHeight = BASE_STAGE_HEIGHT;
 const $=s=>document.querySelector(s);
 Object.defineProperty(Element.prototype,'__h',{set(v){if(this._h!==v){this._h=v;this.innerHTML=v}}});
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -425,7 +429,15 @@ function tradeHTML(s){const cost=s.cost||'98.70';const eth=(parseFloat(cost.repl
 /* ---------- camera / cursor ---------- */
 let cam={x:720,y:405,s:1};
 function camAt(t,keys){let c={x:keys[0][1],y:keys[0][2],s:keys[0][3]};for(let i=1;i<keys.length;i++){const[t0,,,,]=keys[i];const dur=keys[i][4]||1;const u=eio(seg(t,t0,t0+dur));c={x:lerp(c.x,keys[i][1],u),y:lerp(c.y,keys[i][2],u),s:lerp(c.s,keys[i][3],u)}}return c}
-function applyCam(c){const s=c.s;let tx=720-c.x*s,ty=405-c.y*s;tx=clamp(tx,1440-1440*s,0);ty=clamp(ty,810-810*s,0);$('#app').style.transform=`translate(${tx}px,${ty}px) scale(${s})`;cam={tx,ty,s}}
+function scaleSceneY(y) {
+  return y * stageHeight / BASE_STAGE_HEIGHT;
+}
+function applyCam({ x, y, s }) {
+  const tx = clamp(STAGE_WIDTH / 2 - x * s, STAGE_WIDTH * (1 - s), 0);
+  const ty = clamp(stageHeight / 2 - scaleSceneY(y) * s, stageHeight * (1 - s), 0);
+  $('#app').style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  cam = { tx, ty, s };
+}
 function posOf(tg){if(Array.isArray(tg))return{x:tg[0],y:tg[1]};const el=$(tg.sel);if(!el)return{x:720,y:405};const r=el.getBoundingClientRect(),sr=STAGE.getBoundingClientRect();
  return{x:((r.left-sr.left)/K+r.width/K*(tg.fx??.5)-cam.tx)/cam.s+(tg.dx||0),y:((r.top-sr.top)/K+r.height/K*(tg.fy??.5)-cam.ty)/cam.s+(tg.dy||0)}}
 function cursorAt(t,keys,clicks){let a=posOf(keys[0][1]),cur=a;
@@ -435,10 +447,10 @@ function cursorAt(t,keys,clicks){let a=posOf(keys[0][1]),cur=a;
  const r=$('#ripple');if(rip!=null){const R=6+eo(rip)*22;r.style.display='block';r.style.left=(cur.x-R)+'px';r.style.top=(cur.y-R)+'px';r.style.width=r.style.height=2*R+'px';r.style.opacity=1-rip}else r.style.display='none';
  return cur}
 /* ---------- layout ---------- */
-function layout(panelW,posH,rsiH,opts){const cw=1440-46-panelW;
+function layout(panelW,posH,rsiH,opts){const cw=STAGE_WIDTH-46-panelW;
  $('#top').style.width=cw+'px';
  document.querySelectorAll('.nw2').forEach(e=>e.style.display=cw<1150?'none':'');document.querySelectorAll('.nw1').forEach(e=>e.style.display=cw<900?'none':'');
- const mainW=cw-46,mainH=810-44-24-32-28-posH;$('#main').style.width=mainW+'px';$('#main').style.height=mainH+'px';
+ const mainW=cw-46,mainH=stageHeight-44-24-32-28-posH;$('#main').style.width=mainW+'px';$('#main').style.height=mainH+'px';
  $('#rangebar').style.top=(44+mainH)+'px';$('#rangebar').style.width=mainW+'px';
  $('#pos').style.top=(44+mainH+28)+'px';$('#pos').style.height=posH+'px';$('#pos').style.width=cw+'px';$('#pos').style.display=posH>0?'block':'none';
  $('#tabs').style.bottom='24px';$('#tabs').style.width=cw+'px';
@@ -475,7 +487,7 @@ SC.code={cam:[[0,720,405,1],[2.5,1040,250,1.42,1.1],[5.6,1040,330,1.42,2.2],[8.2
  legend({ind:rsiH>2?`<div class="ind" style="position:absolute;top:${L0.mainH-rsiH-7+6}px;left:0;opacity:${seg(t,11.6,12)}"><span style="width:8px;height:8px;border-radius:2px;background:#a855f7"></span>Glow RSI <span class="tag">14 close</span> <span style="color:#a855f7">${RSI[N-1].toFixed(2)}</span> <span style="color:#f5a524">${SIG[N-1].toFixed(2)}</span></div>`:''});
  cursorAt(t,[[0,[860,470]],[.35,{sel:'#rCode'},.9],[2.15,{sel:'#newBtn'},.75],[3.4,{sel:'#ped',fx:.85,fy:.9},.8],[11.6,{sel:'#main',fx:.35,fy:.78},1.2]],[1.4,2.98]);
 }};
-SC.l2={cam:[[0,720,405,1],[2.2,720,300,1.28,.9],[4.4,720,380,1.28,.8],[6.9,720,405,1,.9],[9.4,1000,300,1.45,1.7],[12.2,1060,330,1.6,2.6]],dur:15,render(t){
+SC.l2={cam:[[0,720,405,1],[2.2,720,405,1.18,.9],[6.9,720,405,1,.9],[9.4,1000,340,1.3,1.7],[12.2,1060,370,1.4,2.6]],dur:15,render(t){
  $('#prism').style.display='none';$('#trade').style.display='none';
  const heat=eio(seg(t,7.5,9.6));
  layout(0,0,0,{t,heat});
@@ -486,7 +498,8 @@ SC.l2={cam:[[0,720,405,1],[2.2,720,300,1.28,.9],[4.4,720,380,1.28,.8],[6.9,720,4
   const gop=typed?.35+.65*eo(seg(t,lastK,lastK+.25)):1;
   $('#modal').__h=modalHTML({q:typed,foc:t>2.5,blink:t<4.2||Math.floor(t*2.2)%2===0,gop,hover:eo(seg(t,4.6,4.9)),added:t>=6.0})}
  if(t>=6&&t<6.5){const b=$('#addBtn');if(b)b.style.transform=`scale(${1-.05*Math.sin(seg(t,6,6.25)*Math.PI)})`}
- cursorAt(t,[[0,[820,480]],[.3,{sel:'#indBtn'},.8],[1.75,{sel:'#msearch',fx:.3},.65],[4.4,{sel:'#cards .card',fx:.6,fy:.35},.7],[5.35,{sel:'#addBtn'},.55],[6.5,[1253,52],.55],[7.6,[1060,520],1.4]],[1.2,2.5,6.0,7.1]);
+ const closeY = 52 + (stageHeight - BASE_STAGE_HEIGHT) / 2;
+ cursorAt(t,[[0,[820,scaleSceneY(480)]],[.3,{sel:'#indBtn'},.8],[1.75,{sel:'#msearch',fx:.3},.65],[4.4,{sel:'#cards .card',fx:.6,fy:.35},.7],[5.35,{sel:'#addBtn'},.55],[6.5,[1253,closeY],.55],[7.6,[1060,scaleSceneY(520)],1.4]],[1.2,2.5,6.0,7.1]);
  $('#clock').textContent=`13:40:${String(58+Math.floor(t)).padStart(2,'0').replace(/^(\d+)$/,m=>m>59?String(m-60).padStart(2,'0'):m)} UTC`;
 }};
 SC.trade={cam:[[0,720,405,1],[1.7,1180,300,1.4,.9],[6.5,720,405,1,1],[7.7,640,300,1.4,1.2],[14.4,720,405,1,1.2]],dur:18,render(t){
@@ -634,6 +647,8 @@ const FADE = $('#fade');
 const scene = SC[SCENE];
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const embedded = parent !== window;
+const fillHeatmapFrame = embedded && SCENE === 'l2';
+document.documentElement.classList.toggle('heatmap-embed', fillHeatmapFrame);
 const HOLD = 0.6;
 let K = 1;
 let ready = false;
@@ -657,8 +672,13 @@ function draw() {
 function fit() {
   const w = innerWidth, h = innerHeight;
   if (!w || !h) return;
-  K = Math.min(w / 1440, h / 810);
-  STAGE.style.transform = `translate(${(w - 1440 * K) / 2}px,${(h - 810 * K) / 2}px) scale(${K})`;
+  K = Math.min(w / STAGE_WIDTH, h / BASE_STAGE_HEIGHT);
+  // Reflow the Heatmap chart to the frame's height while preserving its proportions.
+  if (fillHeatmapFrame) {
+    stageHeight = h / K;
+    STAGE.style.height = `${stageHeight}px`;
+  }
+  STAGE.style.transform = `translate(${(w - STAGE_WIDTH * K) / 2}px,${(h - stageHeight * K) / 2}px) scale(${K})`;
   SS = Math.max(1, Math.min(3, (devicePixelRatio || 1) * K * 1.6));
   if (ready && frameId === undefined) draw();
 }
