@@ -1827,6 +1827,49 @@ video.product-showcase__frame {
   object-fit: cover;
   object-position: 40% 32%;
 }
+.marketstream-indicators:focus-visible {
+  outline: 2px solid var(--soft-white, #fff);
+  outline-offset: 2px;
+}
+.marketstream-indicators .cp-left > .cp-bullets {
+  margin-bottom: 12px;
+}
+.marketstream-indicators .cp-bullet {
+  align-items: flex-start;
+}
+.marketstream-indicators .cp-bullet strong {
+  color: var(--soft-white, #fff);
+  font-weight: 600;
+}
+.marketstream-indicators .cp-bullet img {
+  margin-top: 3px;
+}
+.marketstream-indicators__more {
+  margin-bottom: 24px;
+}
+.marketstream-indicators__more summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-height: 32px;
+  cursor: pointer;
+  color: var(--soft-white, #fff);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.marketstream-indicators__more summary::-webkit-details-marker {
+  display: none;
+}
+.marketstream-indicators__more summary:hover {
+  text-decoration: underline;
+}
+.marketstream-indicators__more[open] summary img {
+  transform: rotate(180deg);
+}
+.marketstream-indicators__more .cp-bullets {
+  margin: 12px 0 0;
+}
 /* ANIMATION */
 @keyframes cpUp{
   from{

@@ -1012,7 +1012,7 @@
                   <span class="pricing-tab-label">AI Builder</span>
                 </button>
                 <button class="pricing-tab" id="marketstream-tab-2" type="button" role="tab" aria-selected="false" aria-controls="panel2" tabindex="-1">
-                  <span class="pricing-tab-label">Heatmap</span>
+                  <span class="pricing-tab-label">Indicators</span>
                 </button>
                 <button class="pricing-tab" id="marketstream-tab-3" type="button" role="tab" aria-selected="false" aria-controls="market-data" tabindex="-1">
                   <span class="pricing-tab-label">Live Data</span>
@@ -1081,35 +1081,71 @@
                 <iframe class="product-showcase__frame" data-showcase-scene="ai" title="MarketStream AI indicator builder demo" loading="lazy" sandbox="allow-scripts" tabindex="-1"></iframe>
               </div>
             </div>
-            <div class="cp-panel" id="panel2" role="tabpanel" aria-labelledby="marketstream-tab-2">
+            <div class="cp-panel marketstream-indicators" id="panel2" role="tabpanel" aria-labelledby="marketstream-tab-2" tabindex="0">
               <div class="cp-left">
-                <h3 class="cp-ind-title">See where resting orders cluster.</h3>
-                <p class="cp-ind-desc">MarketStream’s L2 Liquidity Heatmap shows where resting bids and asks concentrate by price. See how liquidity changes as the order book updates alongside your candles.</p>
-                <ul class="cp-bullets">
+                <h3 class="cp-ind-title">See what’s moving the market.</h3>
+                <p class="cp-ind-desc">Track liquidity, spot large trades, and see where buying or selling pressure is shifting.</p>
+                <ul class="cp-bullets" role="list">
                   <li class="cp-bullet">
                     <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    See the best bid and ask
+                    <span><strong>Heatmaps</strong> · See where resting bids and asks cluster.</span>
                   </li>
                   <li class="cp-bullet">
                     <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    View total resting size at each price
+                    <span><strong>Options Flow</strong> · Track call walls, put walls, and the gamma flip.</span>
                   </li>
                   <li class="cp-bullet">
                     <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    Watch liquidity build or thin in real time
+                    <span><strong>Dark Pools</strong> · Spot potential institutional buys off-exchange.</span>
                   </li>
                   <li class="cp-bullet">
                     <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    Compare changes in the order book with price action
+                    <span><strong>Flowprint Blocks</strong> · Find zones where price could reverse.</span>
                   </li>
                 </ul>
+                <details class="marketstream-indicators__more">
+                  <summary>
+                    7 more indicators
+                    <img src="images/chevron.svg" alt="" width="16" height="16">
+                  </summary>
+                  <ul class="cp-bullets" role="list">
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>Absorption</strong> · Spot aggressive orders that barely move price.</span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>Exhaustion</strong> · Spot fading buy or sell pressure.</span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>Big Trade Detector</strong> · Spot unusually large trades in real time.</span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>Trapped Buyers &amp; Sellers</strong> · Spot traders trapped by failed moves.</span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>Footprint</strong> · See buy and sell volume by price in each candle.</span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>Institutional VWAP</strong> · Track the volume-weighted average price.</span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>Institutional Volume Profiles</strong> · Find volume clusters with tick-level data.</span>
+                    </li>
+                  </ul>
+                </details>
                 <a href="https://app.marketstream.com/terminal" target="_blank" rel="noopener" aria-label="Try MarketStream (opens in a new tab)" class="n-cta-btn w-inline-block">
                   <span class="btn-text black">Try MarketStream</span>
                   <img class="cta-btn-arrow" src="images/arrow-right.svg" loading="lazy" alt="" width="24" height="24">
                 </a>
               </div>
               <div class="cp-right">
-                <video class="product-showcase__frame" data-src="videos/resting-orders.mp4" aria-label="MarketStream L2 Liquidity Heatmap demo" width="1920" height="1080" muted loop playsinline preload="metadata"></video>
+                <video class="product-showcase__frame" data-src="videos/resting-orders.mp4" aria-label="MarketStream Heatmap walkthrough" width="1920" height="1080" muted loop playsinline preload="metadata"></video>
               </div>
             </div>
             <div class="cp-panel" id="market-data" role="tabpanel" aria-labelledby="marketstream-tab-3">
