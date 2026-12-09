@@ -121,6 +121,12 @@
     syncPlayback();
   }
 
+  function initSky(sky) {
+    if (!sky) return;
+    window.cpAurora?.createBrandScene(sky.querySelector('.hero-aurora canvas'));
+    initStarField(sky.querySelector('.hero-stars'));
+  }
+
   function initHeroEntrance(hero) {
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     if (motion.matches || !('IntersectionObserver' in window) || !('animate' in Element.prototype)) return;
@@ -257,9 +263,12 @@
   if (!hero) return;
 
   initHeroEntrance(hero);
-  window.cpAurora?.createBrandScene(hero.querySelector('.hero-aurora canvas'));
-  initStarField(hero.querySelector('.hero-stars'));
+  initSky(hero);
   initHeroStats(hero.querySelector('.hero-stats'));
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initSky(document.querySelector('.final-section-sky'));
+  }, { once: true });
 
   const videoFrame = hero.querySelector('.n-hero-video-stroke');
   if ('IntersectionObserver' in window) {

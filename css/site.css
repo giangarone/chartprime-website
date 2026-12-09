@@ -785,6 +785,7 @@ background: linear-gradient(115deg,
 
 /* == Homepage hero == */
 .homepage-hero,
+.final-section-sky,
 #home-panel .new-tag-frame,
 .cp-inner > .product-showcase__aurora {
   --aurora-background: var(--soft-black);
@@ -804,7 +805,7 @@ background: linear-gradient(115deg,
   font-family: "Plus Jakarta Sans", sans-serif;
 }
 .hero-aurora,
-.homepage-hero .hero-stars {
+.hero-stars {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -818,10 +819,12 @@ background: linear-gradient(115deg,
       color-mix(in srgb, var(--aurora-highlight) 10%, transparent),
       color-mix(in srgb, var(--aurora-amber) 8%, transparent),
       color-mix(in srgb, var(--aurora-vermilion) 12%, transparent));
+}
+.homepage-hero .hero-aurora {
   mask-image: linear-gradient(#000 78%, transparent);
 }
 .hero-aurora canvas,
-.homepage-hero .hero-stars {
+.hero-stars {
   display: block;
   width: 100%;
   height: 100%;
@@ -833,8 +836,10 @@ background: linear-gradient(115deg,
 .hero-aurora canvas.is-ready {
   visibility: visible;
 }
-.homepage-hero .hero-stars {
+.hero-stars {
   image-rendering: pixelated;
+}
+.homepage-hero .hero-stars {
   mask-image: linear-gradient(#000 62%, transparent);
 }
 .homepage-hero .hero-stage {
@@ -1599,6 +1604,19 @@ video.product-showcase__frame {
   .join-community > .product-showcase__aurora {
     opacity: 0.9;
   }
+}
+
+/* == Closing section sky == */
+#home-last-section {
+  isolation: isolate;
+}
+.final-section-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .75;
+  mask-image: linear-gradient(to bottom, transparent, #000 43%);
 }
 
 /* == MarketStream showcase == */
