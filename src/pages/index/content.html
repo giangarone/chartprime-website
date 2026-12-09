@@ -5,14 +5,16 @@
       <canvas class="hero-stars" aria-hidden="true"></canvas>
       <div class="hero-stage">
         <h1 id="homepage-title" class="new-hero-heading">See the setups <br>hiding in your chart</h1>
-        <p class="new-hero-subheading">Turn your TradingView chart into a trade plan with state‑of‑the‑art indicators, live trading classes, and daily market insights.</p>
+        <p class="new-hero-subheading">Turn any chart into a complete trade plan with state‑of‑the‑art indicators, live trading classes, and daily market insights.</p>
         <div class="hero-actions">
           <a href="#register" class="n-cta-btn w-inline-block">
             <span class="btn-text black">Get ChartPrime</span><img src="images/arrow-right.svg" alt="" class="cta-btn-arrow" width="24" height="24">
           </a>
           <p class="hero-platform">
-            Runs directly in
+            Works in
             <span class="hero-platform-brand"><img src="images/tradingview-logo.svg" alt="" width="28" height="14"> TradingView</span>
+            and
+            <span class="hero-platform-brand hero-platform-brand--marketstream"><img src="images/marketstream-logo.svg" alt="MarketStream" width="128" height="14"></span>
           </p>
         </div>
         <dl class="hero-stats" aria-label="ChartPrime community at a glance">
@@ -879,72 +881,76 @@
             <div class="cp-panel marketstream-indicators" id="panel2" role="tabpanel" aria-labelledby="marketstream-tab-2" tabindex="0">
               <div class="cp-left">
                 <h3 class="cp-ind-title">See what’s moving the market.</h3>
-                <ul class="cp-bullets" role="list">
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span>
-                      <strong>Heatmaps <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
-                      See where resting bids and asks cluster.
-                    </span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span>
-                      <strong>Options Flow <span class="marketstream-indicators__level" data-level="1" title="Level 1 order flow">L1</span></strong>
-                      Track call walls, put walls, and the gamma flip.
-                    </span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span><strong>Dark Pools</strong> Spot potential institutional buys off-exchange.</span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span>
-                      <strong>Flowprint Blocks <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
-                      Find zones where price could reverse.
-                    </span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span>
-                      <strong>Absorption <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
-                      Spot aggressive orders that barely move price.
-                    </span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span>
-                      <strong>Exhaustion <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
-                      Spot fading buying or selling pressure.
-                    </span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span>
-                      <strong>Large Trade Detector <span class="marketstream-indicators__level" data-level="1" title="Level 1 order flow">L1</span></strong>
-                      Spot unusually large trades in real time.
-                    </span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span><strong>Trapped Buyers &amp; Sellers</strong> Spot traders trapped by failed moves.</span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span>
-                      <strong>Footprint <span class="marketstream-indicators__level" data-level="1" title="Level 1 order flow">L1</span></strong>
-                      See buy and sell volume by price in each candle.
-                    </span>
-                  </li>
-                  <li class="cp-bullet">
-                    <img src="images/check-grey.svg" alt="" width="16" height="16">
-                    <span>
-                      <strong>Institutional VWAP <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
-                      Track the volume-weighted average price.
-                    </span>
-                  </li>
-                </ul>
+                <div class="marketstream-indicators__lists">
+                  <ul class="cp-bullets" role="list">
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span>
+                        <strong>Heatmaps <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
+                        See where resting bids and asks cluster.
+                      </span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span>
+                        <strong>Flowprint Blocks <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
+                        Find zones where price could reverse.
+                      </span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span>
+                        <strong>Absorption <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
+                        Spot aggressive orders that barely move price.
+                      </span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span>
+                        <strong>Exhaustion <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
+                        Spot fading buying or selling pressure.
+                      </span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span>
+                        <strong>Institutional VWAP <span class="marketstream-indicators__level" data-level="2" title="Level 2 order book">L2</span></strong>
+                        Track the volume-weighted average price.
+                      </span>
+                    </li>
+                  </ul>
+                  <ul class="cp-bullets" role="list">
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span>
+                        <strong>Options Flow <span class="marketstream-indicators__level" data-level="1" title="Level 1 order flow">L1</span></strong>
+                        Track call walls, put walls, and the gamma flip.
+                      </span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span>
+                        <strong>Large Trade Detector <span class="marketstream-indicators__level" data-level="1" title="Level 1 order flow">L1</span></strong>
+                        Spot unusually large trades in real time.
+                      </span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span>
+                        <strong>Footprint <span class="marketstream-indicators__level" data-level="1" title="Level 1 order flow">L1</span></strong>
+                        See buy and sell volume by price in each candle.
+                      </span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>Dark Pools</strong> Spot potential institutional buys off-exchange.</span>
+                    </li>
+                    <li class="cp-bullet">
+                      <img src="images/check-grey.svg" alt="" width="16" height="16">
+                      <span><strong>400+ Indicators</strong> Built by ChartPrime and the community.</span>
+                    </li>
+                  </ul>
+                </div>
                 <a href="https://app.marketstream.com/terminal" target="_blank" rel="noopener" aria-label="Try MarketStream (opens in a new tab)" class="n-cta-btn w-inline-block">
                   <span class="btn-text black">Try MarketStream</span>
                   <img class="cta-btn-arrow" src="images/arrow-right.svg" loading="lazy" alt="" width="24" height="24">

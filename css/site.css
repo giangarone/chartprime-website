@@ -870,7 +870,9 @@ background: linear-gradient(115deg,
 }
 .homepage-hero .hero-platform {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   margin: 0;
   color: #d9d9d9;
@@ -881,13 +883,17 @@ background: linear-gradient(115deg,
 .homepage-hero .hero-platform-brand {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 3px;
   color: var(--soft-white);
   font-weight: 700;
 }
 .homepage-hero .hero-platform-brand img {
   width: 22px;
   height: 11px;
+}
+.homepage-hero .hero-platform-brand--marketstream img {
+  width: auto;
+  height: 13px;
 }
 .homepage-hero .hero-stats {
   display: grid;
@@ -1834,6 +1840,14 @@ video.product-showcase__frame {
 .marketstream-indicators .cp-left {
   container: marketstream-indicators / inline-size;
 }
+.marketstream-indicators__lists {
+  display: grid;
+  gap: 8px 20px;
+  margin-bottom: 20px;
+}
+.marketstream-indicators__lists .cp-bullets {
+  margin-bottom: 0;
+}
 .marketstream-indicators .cp-bullet {
   align-items: flex-start;
 }
@@ -1870,10 +1884,8 @@ video.product-showcase__frame {
   margin-top: 2px;
 }
 @container marketstream-indicators (min-width: 360px) {
-  .marketstream-indicators .cp-bullets {
-    display: grid;
+  .marketstream-indicators__lists {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 20px;
   }
 }
 /* ANIMATION */
