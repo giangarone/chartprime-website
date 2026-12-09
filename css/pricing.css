@@ -107,10 +107,6 @@
   margin: 0;
 }
 
-.pricing-platform-note p + p {
-  margin-top: 4px;
-}
-
 .pricing-platform-note strong {
   display: inline-flex;
   align-items: center;
