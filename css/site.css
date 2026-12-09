@@ -1618,6 +1618,13 @@ video.product-showcase__frame {
   opacity: .75;
   mask-image: linear-gradient(to bottom, transparent, #000 43%);
 }
+.final-section-sky .hero-aurora {
+  overflow: clip;
+}
+.final-section-sky .hero-aurora canvas {
+  transform: scale(1.35);
+  transform-origin: center 40%;
+}
 
 /* == MarketStream showcase == */
 *{box-sizing:border-box;margin:0;padding:0;}
