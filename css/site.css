@@ -2355,7 +2355,26 @@ iframe.product-showcase__frame {
   }
 
 /* == Custom navigation (replaces the Webflow runtime) == */
+.n-nav-logo {
+  width: 168px;
+}
+
 @media (max-width: 991px) {
+  .n-nav {
+    --nav-gutter: 16px;
+    padding-inline: var(--nav-gutter);
+  }
+
+  .n-nav .w-nav-brand {
+    padding-inline-start: 0;
+  }
+
+  .n-nav .menu-button {
+    /* Align the icon with the gutter while keeping its full tap target. */
+    padding-inline: 10px;
+    margin-inline-end: -10px;
+  }
+
   body.cp-nav-open {
     overflow: hidden;
   }
@@ -2380,6 +2399,10 @@ iframe.product-showcase__frame {
 
   .n-nav.is-nav-open .nav-menu.is-open :is(.w-nav-link, .n-nav-login, ._w-navbar-dd) {
     width: 100%;
+  }
+
+  .n-nav.is-nav-open .nav-menu.is-open :is(.n-nav-link, .n-nav-dropdown, .n-nav-login) {
+    padding-inline: var(--nav-gutter);
   }
 
   .n-nav.is-nav-open .nav-menu.is-open .w-nav-link {
