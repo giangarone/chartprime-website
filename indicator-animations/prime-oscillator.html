@@ -704,16 +704,7 @@
         else finishIndicatorAnimation();
       }
 
-      if (window.parent === window && "IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(([entry]) => {
-          if (entry.intersectionRatio < .2) return;
-          observer.disconnect();
-          requestAnimationFrame(revealFrame);
-        }, { threshold: .2 });
-        observer.observe(chart);
-      } else {
-        requestAnimationFrame(revealFrame);
-      }
+      startIndicatorAnimation(revealFrame, chart);
     }
   </script>
 </body>

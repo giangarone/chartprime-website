@@ -17,7 +17,7 @@
     if (motion.matches) return;
 
     const content = document.querySelectorAll(`
-      .product-showcase .reveal-row > :is(.product-showcase__copy, .product-showcase__demo),
+      .product-showcase .reveal-row > :is(.product-showcase__copy, .product-showcase__demo:not([data-indicator-animations])),
       .homepage-section-reveal > :is(.new-section-content, .faq-section, .final-section-content)
     `);
     for (const element of content) {

@@ -1,11 +1,34 @@
 const indicatorParent = window.parent;
 const indicatorTargetOrigin = window.origin === 'null' ? '*' : window.origin;
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const waitForParent = indicatorParent !== window && new URLSearchParams(location.search).get('playback') === 'manual';
 
-if (indicatorParent !== window) {
-  window.addEventListener('load', () => {
-    indicatorParent.postMessage('indicator-animation-ready', indicatorTargetOrigin);
-  }, { once: true });
+function startIndicatorAnimation(drawFrame, chart) {
+  const start = () => requestAnimationFrame(drawFrame);
+
+  if (indicatorParent !== window) {
+    window.addEventListener('load', () => {
+      indicatorParent.postMessage('indicator-animation-ready', indicatorTargetOrigin);
+    }, { once: true });
+  }
+
+  if (waitForParent) {
+    function onStart(event) {
+      if (event.source !== indicatorParent || event.origin !== window.origin || event.data !== 'indicator-animation-start') return;
+      window.removeEventListener('message', onStart);
+      start();
+    }
+    window.addEventListener('message', onStart);
+  } else if (chart && indicatorParent === window && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < .2) return;
+      observer.disconnect();
+      start();
+    }, { threshold: .2 });
+    observer.observe(chart);
+  } else {
+    start();
+  }
 }
 
 function revealIndicatorAnnotation(annotation, waitingClass) {

@@ -1495,7 +1495,7 @@ text-decoration: underline dotted #b3b3b3;
   height: 100%;
   object-fit: contain;
 }
-.product-showcase__gallery.is-playing img {
+.product-showcase__gallery.uses-animated-chart > img {
   visibility: hidden;
 }
 .product-showcase__animation {
