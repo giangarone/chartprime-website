@@ -370,10 +370,6 @@
   border-color: #3983f7;
 }
 
-.plan-badge--placeholder {
-  visibility: hidden;
-}
-
 .pricing-plans .plan-badge:not(.is-popular) {
   background-color: #212b12;
   border-color: #a7ff33;
