@@ -291,6 +291,167 @@
         </div>
       </div>
     </section>
+    <section aria-label="More ChartPrime indicators" class="new-section product-showcase">
+      <div class="product-showcase__content">
+        <div class="w-embed">
+          <section class="reveal-row product-showcase__row product-showcase__row--reverse" aria-labelledby="market-oracle-title">
+            <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
+            <div class="product-showcase__copy">
+              <h2 id="market-oracle-title">Know when to act and when to wait.</h2>
+              <p>Market Oracle plots trend direction, buy and sell signals, and take-profit levels on your chart. Use reversal warnings to reassess a setup as it develops.</p>
+              <dl class="product-showcase__details">
+                <div><dt>Trend</dt>
+                  <dd>Direction and strength</dd>
+                </div>
+                <div><dt>Signals</dt>
+                  <dd>Buy and sell cues</dd>
+                </div>
+                <div><dt>Exits</dt>
+                  <dd>Take-profit levels</dd>
+                </div>
+              </dl>
+              <a href="#register" class="n-cta-btn product-showcase__cta w-inline-block">
+                <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
+              </a>
+            </div>
+            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Market Oracle" data-indicator-animations="market-oracle-2.html">
+              <img src="images/market-oracle-1.webp" srcset="images/market-oracle-1-p-600.webp 600w, images/market-oracle-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Oracle chart showing buy and sell signals">
+            </figure>
+          </section>
+        </div>
+        <div class="w-embed">
+          <section id="liquidity-row" class="reveal-row product-showcase__row" aria-labelledby="prime-oscillators-title">
+            <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
+            <div class="product-showcase__copy">
+              <h2 id="prime-oscillators-title">Read momentum before it turns.</h2>
+              <p>Prime Oscillators flags divergence and shows when a move is gaining or losing strength. Use overbought and oversold zones to put your next trade in context.</p>
+              <dl class="product-showcase__details">
+                <div><dt>Momentum</dt>
+                  <dd>Strength as it changes</dd>
+                </div>
+                <div><dt>Divergence</dt>
+                  <dd>Price and momentum diverge</dd>
+                </div>
+                <div><dt>Extremes</dt>
+                  <dd>Overbought and oversold zones</dd>
+                </div>
+              </dl>
+              <a href="#register" class="n-cta-btn product-showcase__cta w-inline-block">
+                <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
+              </a>
+            </div>
+            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Prime Oscillators" data-indicator-animations="prime-oscillator.html prime-oscillators-2.html">
+              <img src="images/prime-oscillators-1.webp" srcset="images/prime-oscillators-1-p-600.webp 600w, images/prime-oscillators-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Prime Oscillators chart showing momentum and divergence signals">
+            </figure>
+          </section>
+        </div>
+      </div>
+      <div class="w-embed">
+      </div>
+    </section>
+    <script src="js/indicator-animations.js" defer></script>
+    <script>
+(() => {
+  const frameIntervalMs = 40;
+  function mountShowcaseAuroras() {
+    const canvases = document.querySelectorAll('.product-showcase__aurora > canvas');
+    if (!canvases.length || !('IntersectionObserver' in window)) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const visible = new Set();
+    const palettes = new Map();
+    const source = document.createElement('canvas');
+    let renderer;
+    let initialized = false;
+    let frameId = null;
+    let lastFrame = null;
+    let needsPaint = false;
+    let time = 4;
+    function setup() {
+      // Cache each canvas's colors in the shader's linear color space.
+      for (const canvas of canvases) {
+        const style = getComputedStyle(canvas);
+        const palette = { useBrandPalette: canvas.hasAttribute('data-aurora-brand-palette') };
+        const colors = ['background', 'base', 'highlight'];
+        if (palette.useBrandPalette) colors.push('amber', 'vermilion');
+        for (const name of colors) {
+          const rgb = window.cpAurora.readColor(style, '--aurora-' + name);
+          palette[name] = name === 'background' ? rgb : window.cpAurora.toLinear(rgb);
+        }
+        palettes.set(canvas, palette);
+      }
+      renderer = window.cpAurora.createRenderer(source, { steps: 32 });
+      renderer?.resize(canvases[0].width, canvases[0].height);
+      needsPaint = true;
+    }
+    function updateMotion() {
+      const shouldPaint = renderer && visible.size && !document.hidden && (needsPaint || !motion.matches);
+      if (shouldPaint && frameId === null) {
+        frameId = requestAnimationFrame(paint);
+      } else if (!shouldPaint) {
+        if (frameId !== null) cancelAnimationFrame(frameId);
+        frameId = null;
+        lastFrame = null;
+      }
+    }
+    function paint(now) {
+      frameId = null;
+      const elapsed = lastFrame === null ? 0 : now - lastFrame;
+      if (needsPaint || lastFrame === null || elapsed >= frameIntervalMs) {
+        // Reuse one low-resolution renderer, changing only the visible pane's palette.
+        if (!motion.matches) time += Math.min(elapsed, 100) / 1000;
+        for (const canvas of visible) {
+          const context = canvas.getContext('2d', { alpha: false });
+          if (!context) continue;
+          const palette = palettes.get(canvas);
+          renderer.setUniform3('uBackground', palette.background);
+          renderer.setUniform3('uBase', palette.base);
+          renderer.setUniform3('uHighlight', palette.highlight);
+          renderer.setUniform1('uUseBrandPalette', palette.useBrandPalette ? 1 : 0);
+          if (palette.useBrandPalette) {
+            renderer.setUniform3('uAmber', palette.amber);
+            renderer.setUniform3('uVermilion', palette.vermilion);
+          }
+          renderer.draw(time);
+          context.drawImage(source, 0, 0);
+          canvas.classList.add('is-ready');
+        }
+        needsPaint = false;
+        lastFrame = now;
+      }
+      updateMotion();
+    }
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          visible.add(target);
+          needsPaint = true;
+        } else {
+          visible.delete(target);
+        }
+      }
+      if (visible.size && !initialized) {
+        initialized = true;
+        setup();
+      }
+      updateMotion();
+    });
+    canvases.forEach(canvas => observer.observe(canvas));
+    motion.addEventListener('change', updateMotion);
+    document.addEventListener('visibilitychange', updateMotion);
+    source.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      renderer = null;
+      canvases.forEach(canvas => canvas.classList.remove('is-ready'));
+      updateMotion();
+    });
+    source.addEventListener('webglcontextrestored', () => {
+      setup();
+      updateMotion();
+    });
+  }
+  document.addEventListener('DOMContentLoaded', mountShowcaseAuroras, { once: true });
+})();
+    </script>
     <section id="home-panel" class="new-section section-grid panel-section homepage-section-reveal" aria-labelledby="marketstream-title">
       <div class="new-section-content">
         <div class="section-header">
@@ -641,167 +802,6 @@
 </script>
       </div>
     </section>
-    <section aria-label="More ChartPrime indicators" class="new-section product-showcase">
-      <div class="product-showcase__content">
-        <div class="w-embed">
-          <section class="reveal-row product-showcase__row product-showcase__row--reverse" aria-labelledby="market-oracle-title">
-            <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
-            <div class="product-showcase__copy">
-              <h2 id="market-oracle-title">Know when to act and when to wait.</h2>
-              <p>Market Oracle plots trend direction, buy and sell signals, and take-profit levels on your chart. Use reversal warnings to reassess a setup as it develops.</p>
-              <dl class="product-showcase__details">
-                <div><dt>Trend</dt>
-                  <dd>Direction and strength</dd>
-                </div>
-                <div><dt>Signals</dt>
-                  <dd>Buy and sell cues</dd>
-                </div>
-                <div><dt>Exits</dt>
-                  <dd>Take-profit levels</dd>
-                </div>
-              </dl>
-              <a href="#register" class="n-cta-btn product-showcase__cta w-inline-block">
-                <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
-              </a>
-            </div>
-            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Market Oracle" data-indicator-animations="market-oracle-2.html">
-              <img src="images/market-oracle-1.webp" srcset="images/market-oracle-1-p-600.webp 600w, images/market-oracle-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Oracle chart showing buy and sell signals">
-            </figure>
-          </section>
-        </div>
-        <div class="w-embed">
-          <section id="liquidity-row" class="reveal-row product-showcase__row" aria-labelledby="prime-oscillators-title">
-            <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
-            <div class="product-showcase__copy">
-              <h2 id="prime-oscillators-title">Read momentum before it turns.</h2>
-              <p>Prime Oscillators flags divergence and shows when a move is gaining or losing strength. Use overbought and oversold zones to put your next trade in context.</p>
-              <dl class="product-showcase__details">
-                <div><dt>Momentum</dt>
-                  <dd>Strength as it changes</dd>
-                </div>
-                <div><dt>Divergence</dt>
-                  <dd>Price and momentum diverge</dd>
-                </div>
-                <div><dt>Extremes</dt>
-                  <dd>Overbought and oversold zones</dd>
-                </div>
-              </dl>
-              <a href="#register" class="n-cta-btn product-showcase__cta w-inline-block">
-                <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
-              </a>
-            </div>
-            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Prime Oscillators" data-indicator-animations="prime-oscillator.html prime-oscillators-2.html">
-              <img src="images/prime-oscillators-1.webp" srcset="images/prime-oscillators-1-p-600.webp 600w, images/prime-oscillators-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Prime Oscillators chart showing momentum and divergence signals">
-            </figure>
-          </section>
-        </div>
-      </div>
-      <div class="w-embed">
-      </div>
-    </section>
-    <script src="js/indicator-animations.js" defer></script>
-    <script>
-(() => {
-  const frameIntervalMs = 40;
-  function mountShowcaseAuroras() {
-    const canvases = document.querySelectorAll('.product-showcase__aurora > canvas');
-    if (!canvases.length || !('IntersectionObserver' in window)) return;
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const visible = new Set();
-    const palettes = new Map();
-    const source = document.createElement('canvas');
-    let renderer;
-    let initialized = false;
-    let frameId = null;
-    let lastFrame = null;
-    let needsPaint = false;
-    let time = 4;
-    function setup() {
-      // Cache each canvas's colors in the shader's linear color space.
-      for (const canvas of canvases) {
-        const style = getComputedStyle(canvas);
-        const palette = { useBrandPalette: canvas.hasAttribute('data-aurora-brand-palette') };
-        const colors = ['background', 'base', 'highlight'];
-        if (palette.useBrandPalette) colors.push('amber', 'vermilion');
-        for (const name of colors) {
-          const rgb = window.cpAurora.readColor(style, '--aurora-' + name);
-          palette[name] = name === 'background' ? rgb : window.cpAurora.toLinear(rgb);
-        }
-        palettes.set(canvas, palette);
-      }
-      renderer = window.cpAurora.createRenderer(source, { steps: 32 });
-      renderer?.resize(canvases[0].width, canvases[0].height);
-      needsPaint = true;
-    }
-    function updateMotion() {
-      const shouldPaint = renderer && visible.size && !document.hidden && (needsPaint || !motion.matches);
-      if (shouldPaint && frameId === null) {
-        frameId = requestAnimationFrame(paint);
-      } else if (!shouldPaint) {
-        if (frameId !== null) cancelAnimationFrame(frameId);
-        frameId = null;
-        lastFrame = null;
-      }
-    }
-    function paint(now) {
-      frameId = null;
-      const elapsed = lastFrame === null ? 0 : now - lastFrame;
-      if (needsPaint || lastFrame === null || elapsed >= frameIntervalMs) {
-        // Reuse one low-resolution renderer, changing only the visible pane's palette.
-        if (!motion.matches) time += Math.min(elapsed, 100) / 1000;
-        for (const canvas of visible) {
-          const context = canvas.getContext('2d', { alpha: false });
-          if (!context) continue;
-          const palette = palettes.get(canvas);
-          renderer.setUniform3('uBackground', palette.background);
-          renderer.setUniform3('uBase', palette.base);
-          renderer.setUniform3('uHighlight', palette.highlight);
-          renderer.setUniform1('uUseBrandPalette', palette.useBrandPalette ? 1 : 0);
-          if (palette.useBrandPalette) {
-            renderer.setUniform3('uAmber', palette.amber);
-            renderer.setUniform3('uVermilion', palette.vermilion);
-          }
-          renderer.draw(time);
-          context.drawImage(source, 0, 0);
-          canvas.classList.add('is-ready');
-        }
-        needsPaint = false;
-        lastFrame = now;
-      }
-      updateMotion();
-    }
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) {
-          visible.add(target);
-          needsPaint = true;
-        } else {
-          visible.delete(target);
-        }
-      }
-      if (visible.size && !initialized) {
-        initialized = true;
-        setup();
-      }
-      updateMotion();
-    });
-    canvases.forEach(canvas => observer.observe(canvas));
-    motion.addEventListener('change', updateMotion);
-    document.addEventListener('visibilitychange', updateMotion);
-    source.addEventListener('webglcontextlost', event => {
-      event.preventDefault();
-      renderer = null;
-      canvases.forEach(canvas => canvas.classList.remove('is-ready'));
-      updateMotion();
-    });
-    source.addEventListener('webglcontextrestored', () => {
-      setup();
-      updateMotion();
-    });
-  }
-  document.addEventListener('DOMContentLoaded', mountShowcaseAuroras, { once: true });
-})();
-    </script>
     <section id="home-features" class="new-section section-grid home-features homepage-section-reveal">
       <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
       <div class="new-section-content">
