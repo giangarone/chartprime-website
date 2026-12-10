@@ -260,7 +260,38 @@
       </div>
     </section>
     <script src="js/homepage-hero.js"></script>
-    <section id="home-panel" class="new-section section-grid panel-section homepage-section-reveal">
+    <section id="product-showcase" aria-label="ChartPrime indicators" class="new-section product-showcase">
+      <div class="product-showcase__content">
+        <div class="w-embed">
+          <section id="trade-row" class="reveal-row product-showcase__row" aria-labelledby="market-dynamics-title">
+            <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
+            <div class="product-showcase__copy">
+              <h2 id="market-dynamics-title">See market structure form live.</h2>
+              <p>Market Dynamics maps support, resistance, and liquidity as your chart develops. See where price may react and plan around defined breakout targets.</p>
+              <dl class="product-showcase__details">
+                <div><dt>Structure</dt>
+                  <dd>Mapped support and resistance</dd>
+                </div>
+                <div><dt>Liquidity</dt>
+                  <dd>Key reaction zones</dd>
+                </div>
+                <div><dt>Breakouts</dt>
+                  <dd>Automatic targets</dd>
+                </div>
+              </dl>
+              <a href="#register" class="n-cta-btn product-showcase__cta w-inline-block">
+                <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
+              </a>
+            </div>
+            <!-- market-oracle.html contains the Market Dynamics triangle chart. -->
+            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Market Dynamics" data-indicator-animations="market-oracle.html market-dynamics-2.html market-dynamics.html">
+              <img src="images/market-dynamics-1.webp" srcset="images/market-dynamics-1-p-600.webp 600w, images/market-dynamics-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Dynamics chart showing liquidity zones and market structure">
+            </figure>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section id="home-panel" class="new-section section-grid panel-section homepage-section-reveal" aria-labelledby="marketstream-title">
       <div class="new-section-content">
         <div class="section-header">
           <div class="new-tag-frame">
@@ -270,8 +301,8 @@
               <span class="new-tag-name">MarketStream App</span>
             </div>
           </div>
-          <h2 class="section-heading showcase-heading">Meet MarketStream, our charting app.</h2>
-          <p class="section-subheading showcase-subheading">Trade directly from your charts, analyze live market data with L1 and L2 indicators, build your own indicators with AI, and more.</p>
+          <h2 id="marketstream-title" class="section-heading showcase-heading">MarketStream is included with ChartPrime.</h2>
+          <p class="section-subheading showcase-subheading">Every plan includes access to our charting and trading app. Trade directly from your charts, analyze live market data, and build custom indicators with AI. Features vary by plan.</p>
         </div>
         <div class="w-embed">
           <div class="cp-inner">
@@ -610,35 +641,8 @@
 </script>
       </div>
     </section>
-    <section id="product-showcase" aria-label="ChartPrime indicators" class="new-section product-showcase">
+    <section aria-label="More ChartPrime indicators" class="new-section product-showcase">
       <div class="product-showcase__content">
-        <div class="w-embed">
-          <section id="trade-row" class="reveal-row product-showcase__row" aria-labelledby="market-dynamics-title">
-            <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>
-            <div class="product-showcase__copy">
-              <h2 id="market-dynamics-title">See market structure form live.</h2>
-              <p>Market Dynamics maps support, resistance, and liquidity as your chart develops. See where price may react and plan around defined breakout targets.</p>
-              <dl class="product-showcase__details">
-                <div><dt>Structure</dt>
-                  <dd>Mapped support and resistance</dd>
-                </div>
-                <div><dt>Liquidity</dt>
-                  <dd>Key reaction zones</dd>
-                </div>
-                <div><dt>Breakouts</dt>
-                  <dd>Automatic targets</dd>
-                </div>
-              </dl>
-              <a href="#register" class="n-cta-btn product-showcase__cta w-inline-block">
-                <span class="btn-text black">Get ChartPrime</span><img src="images/cta-arrow.svg" loading="lazy" alt="" class="cta-btn-arrow" width="24" height="24">
-              </a>
-            </div>
-            <!-- market-oracle.html contains the Market Dynamics triangle chart. -->
-            <figure class="product-showcase__demo product-showcase__gallery" data-indicator-name="Market Dynamics" data-indicator-animations="market-oracle.html market-dynamics-2.html market-dynamics.html">
-              <img src="images/market-dynamics-1.webp" srcset="images/market-dynamics-1-p-600.webp 600w, images/market-dynamics-1.webp 1200w" sizes="auto, (max-width: 680px) calc(100vw - 40px), (max-width: 900px) 640px, (max-width: 1280px) 55vw, 710px" width="1200" height="825" loading="lazy" decoding="async" alt="Market Dynamics chart showing liquidity zones and market structure">
-            </figure>
-          </section>
-        </div>
         <div class="w-embed">
           <section class="reveal-row product-showcase__row product-showcase__row--reverse" aria-labelledby="market-oracle-title">
             <div class="product-showcase__aurora" aria-hidden="true"><canvas width="480" height="260"></canvas></div>

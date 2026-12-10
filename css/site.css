@@ -1459,10 +1459,10 @@ text-decoration: underline dotted #b3b3b3;
   font-weight: 700;
   line-height: 1.2;
 }
-#product-showcase .product-showcase__copy {
+.product-showcase .product-showcase__copy {
   container-type: inline-size;
 }
-#product-showcase .product-showcase__details dt {
+.product-showcase .product-showcase__details dt {
   font-size: clamp(14px, 5cqi, 21px);
 }
 .product-showcase__details dd {
@@ -1557,7 +1557,7 @@ iframe.product-showcase__frame {
   }
 }
 /* Webflow adds a wrapper around each Code Embed. */
-#product-showcase > .w-embed {
+.product-showcase > .w-embed {
   display: none;
 }
 .product-showcase__content > .w-embed::before,
