@@ -422,6 +422,24 @@
   line-height: 150%;
 }
 
+.plan-feature-title--with-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+
+.plan-feature-tag {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background-color: #292929;
+  color: var(--soft-white);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .plan-feature-text {
   grid-column-gap: 2px;
   grid-row-gap: 2px;
