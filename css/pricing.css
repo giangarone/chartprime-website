@@ -433,6 +433,14 @@
   white-space: nowrap;
 }
 
+.plan-feature-tag--blue {
+  background-color: #2f5a9d;
+}
+
+.plan-feature-tag-number {
+  letter-spacing: -.04em;
+}
+
 .plan-feature-text {
   grid-column-gap: 2px;
   grid-row-gap: 2px;
