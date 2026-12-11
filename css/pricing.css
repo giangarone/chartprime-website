@@ -380,6 +380,15 @@
   color: #a7ff33;
 }
 
+.pricing-plans .plan-badge.plan-badge--neutral {
+  background-color: #1a1a1a;
+  border-color: #454545;
+}
+
+.pricing-plans .plan-badge.plan-badge--neutral .plan-badge-text {
+  color: #ccc;
+}
+
 .plan-badge-text {
   color: var(--soft-white);
   letter-spacing: -.5px;
