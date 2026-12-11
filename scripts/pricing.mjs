@@ -2,13 +2,18 @@ const plans = ['pro', 'plus', 'elite', 'ultra'];
 
 const whalePass = {
   title: 'Whale Pass Discord',
-  note: 'Bravo access and daily calls on explosive low caps',
+  note: 'daily trade calls on explosive low caps',
   badge: '1 free month',
 };
 
 const aiBuilder = {
   title: 'AI Builder',
   note: 'build your own indicators with AI',
+};
+
+const privateCommunity = {
+  title: 'Private trading community',
+  note: 'learn directly from seasoned traders',
 };
 
 const bravoFeatures = [
@@ -55,11 +60,12 @@ export function pricingSlots(pricing) {
   const isBravo = pricing === 'bravo';
 
   return {
-    'pro-extra-features': isBravo ? cardFeature(aiBuilder) : '',
+    'pro-extra-features': cardFeature(privateCommunity) + (isBravo ? cardFeature(aiBuilder) : ''),
     'plus-extra-features': isBravo ? bravoFeatures.map(feature => cardFeature(feature)).join('') : '',
     'ultra-whale-pass': cardFeature(whalePass, true),
     'ai-builder-comparison': comparisonRow(aiBuilder.title, isBravo ? 'pro' : 'ultra'),
     'extra-indicator-comparison': isBravo ? bravoFeatures.map(({ title }) => comparisonRow(title, 'plus')).join('') : '',
+    'community-comparison': comparisonRow(privateCommunity.title, 'pro'),
     'whale-pass-comparison': comparisonRow(whalePass.title, 'ultra', whalePass.badge),
   };
 }
