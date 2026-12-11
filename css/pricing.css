@@ -75,14 +75,10 @@
   text-wrap: pretty;
 }
 
-.plan-tagline {
+.plan-platforms {
+  margin: 16px 0 0;
   color: var(--text-muted);
-  margin-top: 16px;
-  margin-bottom: 0;
-  font-family: Plus Jakarta Sans, sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 160%;
+  font: 600 11px/1.6 "Plus Jakarta Sans", sans-serif;
 }
 
 .pricing-header-intro {
