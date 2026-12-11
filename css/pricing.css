@@ -378,7 +378,7 @@
 }
 
 .plan-comparison-table .plan-comparison-category th {
-  padding: 32px 0 12px;
+  padding: 24px 0 12px;
   border-bottom: 0;
   color: #858585;
   font-size: 11px;
@@ -386,7 +386,7 @@
 }
 
 .plan-comparison-unavailable {
-  color: #4d4d4d;
+  color: #424242;
 }
 
 .plan-comparison-switcher {

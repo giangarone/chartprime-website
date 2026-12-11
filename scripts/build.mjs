@@ -1,10 +1,14 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pricingSlots } from './pricing.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pagesDir = join(root, 'src/pages');
-const pagesWithPricing = new Set(['index']);
+const pagesWithPricing = new Set(['index', 'bravo']);
+const pageVariants = [
+  { name: 'bravo', template: 'index', pricing: 'bravo' },
+];
 const args = process.argv.slice(2);
 const check = args[0] === '--check';
 
@@ -31,11 +35,12 @@ const navbar = read('src/partials/navbar.html');
 const footer = read('src/partials/footer.html');
 const pages = readdirSync(pagesDir, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
-  .map(entry => entry.name)
-  .sort();
+  .map(({ name }) => ({ name, template: name, pricing: 'standard' }))
+  .concat(pageVariants)
+  .sort((a, b) => a.name.localeCompare(b.name));
 
-const outputs = pages.map(name => {
-  const pageDir = join(pagesDir, name);
+const outputs = pages.map(({ name, template, pricing }) => {
+  const pageDir = join(pagesDir, template);
   const isHomepage = name === 'index';
   const html = render(layout, {
     head: read('head.html', pageDir),
@@ -44,7 +49,7 @@ const outputs = pages.map(name => {
       'home-class': isHomepage ? ' w--current' : '',
       'cta-href': pagesWithPricing.has(name) ? '#register' : './#register',
     }),
-    content: read('content.html', pageDir),
+    content: render(read('content.html', pageDir), pricingSlots(pricing)),
     footer,
     'after-footer': read('after-footer.html', pageDir),
   });

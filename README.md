@@ -13,6 +13,6 @@ node scripts/build.mjs
 node scripts/build.mjs --check
 ```
 
-The build writes `index.html` at the repository root. Commit the generated HTML alongside its template changes so the site can still be served as static files. The check command detects missing or stale output.
+The build writes `index.html` and `bravo.html` at the repository root. Both pages use the homepage templates. Pricing differences for Bravo are defined in [`scripts/pricing.mjs`](scripts/pricing.mjs), which generates the relevant plan card features and comparison rows for both pages. Commit the generated HTML alongside its template changes so the site can still be served as static files. The check command detects missing or stale output.
 
 To add another root-level page, create a folder under `src/pages/` with the three page files. The folder name becomes the HTML filename. The navbar CTA links to the homepage's pricing section by default. If the new page has its own `#register` section, add its name to `pagesWithPricing` in the build script.
