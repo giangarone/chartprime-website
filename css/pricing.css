@@ -711,6 +711,10 @@
 }
 
 @media screen and (max-width: 767px) {
+  .plan-card .plan-cta {
+    border-width: 1px;
+  }
+
   .pricing-heading {
     font-size: 2.25rem;
   }
