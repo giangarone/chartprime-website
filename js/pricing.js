@@ -214,7 +214,7 @@ void main() {
   }
 
   const checkout = document.getElementById('n-checkout');
-  const [monthlyTab, yearlyTab] = checkout.querySelectorAll('.pricing-tab');
+  const [monthlyTab, yearlyTab] = checkout.querySelectorAll('.pricing-header .pricing-tab');
   const monthly = checkout.querySelector('.pricing-plans--monthly');
   const yearly = checkout.querySelector('.pricing-plans--yearly');
   const aurora = checkout.querySelector('.pricing-aurora');
@@ -253,4 +253,14 @@ void main() {
 
   switchPlans(true);
   initCheckoutAurora(aurora);
+
+  const comparison = checkout.querySelector('.plan-comparison');
+  const navigation = document.querySelector('.n-nav');
+
+  function updateComparisonOffset() {
+    comparison.style.setProperty('--comparison-sticky-top', `${navigation.getBoundingClientRect().height}px`);
+  }
+
+  updateComparisonOffset();
+  new ResizeObserver(updateComparisonOffset).observe(navigation, { box: 'border-box' });
 })();
