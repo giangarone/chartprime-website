@@ -12,9 +12,9 @@ const aiBuilder = {
 };
 
 const bravoFeatures = [
-  { title: 'Whale Kit', note: 'A full lineup of trading indicators built with J Bravo.' },
-  { title: 'Bravo Kit', note: 'Tools and indicators built with J Bravo.' },
-  { title: 'Bravo Breakout Indicator', note: 'Spot when price is poised to break a pattern or make a sharp move.' },
+  { title: 'Whale Kit', note: 'a full lineup of trading indicators built with J Bravo.' },
+  { title: 'Bravo Kit', note: 'tools and indicators built with J Bravo.' },
+  { title: 'Bravo Breakout Indicator', note: 'spot setups for breakouts and sharp moves.' },
 ];
 
 function cardFeature({ title, note, badge }, featured = false) {

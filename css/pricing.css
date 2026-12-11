@@ -373,7 +373,7 @@
   color: var(--soft-white);
 }
 
-.plan-comparison-table td:nth-child(5) img {
+.plan-comparison-table td img {
   filter: brightness(1.9);
 }
 
