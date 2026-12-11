@@ -505,7 +505,7 @@
 
 .plan-summary {
   margin: 16px 0 0;
-  color: var(--soft-white);
+  color: var(--text-muted);
   font: 700 14px/1.4 "Plus Jakarta Sans", sans-serif;
   text-wrap: pretty;
 }
