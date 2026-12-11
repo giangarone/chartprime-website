@@ -22,17 +22,19 @@ function read(file, directory = root) {
 }
 
 function render(template, values) {
-  return template.replace(/<!-- @([a-z-]+) -->(?:\r?\n)?/g, (marker, name) => {
+  return template.replace(/(^[ \t]+)?<!-- @([a-z-]+) -->(?:\r?\n)?/gm, (marker, indent, name) => {
     if (!Object.hasOwn(values, name)) {
       throw new Error(`Unknown template placeholder: ${marker.trim()}`);
     }
-    return values[name];
+    const value = values[name];
+    return indent ? value.replace(/^(?=.)/gm, indent) : value;
   });
 }
 
 const layout = read('src/layout.html');
 const navbar = read('src/partials/navbar.html');
 const footer = read('src/partials/footer.html');
+const heroPlatform = read('src/partials/hero-platform.html');
 const pages = readdirSync(pagesDir, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(({ name }) => ({ name, template: name, pricing: 'standard' }))
@@ -49,7 +51,10 @@ const outputs = pages.map(({ name, template, pricing }) => {
       'home-class': isHomepage ? ' w--current' : '',
       'cta-href': pagesWithPricing.has(name) ? '#register' : './#register',
     }),
-    content: render(read('content.html', pageDir), pricingSlots(pricing)),
+    content: render(read('content.html', pageDir), {
+      'hero-platform': heroPlatform,
+      ...pricingSlots(pricing),
+    }),
     footer,
     'after-footer': read('after-footer.html', pageDir),
   });
