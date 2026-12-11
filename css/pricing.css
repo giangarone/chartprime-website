@@ -169,6 +169,7 @@
   font-size: 11px;
   font-weight: 500;
   line-height: 150%;
+  text-wrap: pretty;
 }
 
 .plan-feature-note.is-popular {
@@ -486,16 +487,16 @@
 }
 
 .is-featured .plan-card-header {
-  container: elite-plan / inline-size;
+  container: featured-plan / inline-size;
 }
 
-@container elite-plan (max-width: 235px) {
+@container featured-plan (max-width: 235px) {
   .plan-card-name {
     flex-basis: 100%;
   }
 }
 
-@container elite-plan (max-width: 132px) {
+@container featured-plan (max-width: 132px) {
   .plan-card-title-row {
     /* Allow for two stacked badges in either billing view. */
     min-block-size: 84px;
