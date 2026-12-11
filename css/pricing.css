@@ -318,7 +318,7 @@
   flex-flow: column;
   justify-content: flex-start;
   align-items: flex-start;
-  padding: 24px 24px 8px;
+  padding: 24px 24px 4px;
   display: flex;
   position: relative;
 }
@@ -400,12 +400,31 @@
 }
 
 .plan-body {
+  gap: 16px;
   flex-flow: column;
   justify-content: flex-start;
   align-items: center;
   height: 100%;
   padding: 20px;
   display: flex;
+}
+
+.plan-feature-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 16px;
+  color: var(--text-muted);
+  font: 600 11px/1.4 "Plus Jakarta Sans", sans-serif;
+  text-align: center;
+}
+
+.plan-feature-divider::before,
+.plan-feature-divider:not(:empty)::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--stroke);
 }
 
 .plan-feature-title {
