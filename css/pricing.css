@@ -424,6 +424,7 @@
 .plan-feature-divider:not(:empty)::after {
   content: "";
   flex: 1;
+  min-width: 8px;
   border-top: 1px solid var(--stroke);
 }
 
