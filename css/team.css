@@ -11,7 +11,7 @@
 .team-hero {
   position: relative;
   isolation: isolate;
-  border-bottom: 1px solid var(--stroke);
+  border-bottom: .5px solid var(--stroke);
   background-color: var(--soft-black);
 }
 
@@ -34,13 +34,11 @@
   padding-block: clamp(54px, 6.8vw, 98px);
 }
 
-.team-intro h1 {
-  margin: 0;
-  font: 700 clamp(42px, 5.2vw, 74px)/1.08 "Plus Jakarta Sans", sans-serif;
-  letter-spacing: -.055em;
+.team-intro .new-hero-heading {
+  text-align: left;
 }
 
-.team-intro h1 span {
+.team-intro .new-hero-heading span {
   display: block;
   width: fit-content;
 }
@@ -65,7 +63,7 @@
 .team-feature {
   margin: 0;
   padding: 7px;
-  border: 1px solid var(--stroke);
+  border: .5px solid var(--stroke);
   border-radius: 22px;
   background-color: var(--gray-5);
   box-shadow: 0 20px 64px #0006;
@@ -94,7 +92,7 @@
 .team-feature figcaption::before {
   content: "";
   width: 22px;
-  height: 1px;
+  height: .5px;
   background-color: var(--stroke);
 }
 
@@ -116,7 +114,7 @@
 .team-profiles h2::after {
   content: "";
   flex: 1;
-  height: 1px;
+  height: .5px;
   background: var(--stroke);
 }
 
@@ -136,7 +134,7 @@
   height: 88px;
   object-fit: cover;
   border-radius: 50%;
-  box-shadow: 0 0 0 4px #ffffff0b, 0 0 0 5px #ffffff14;
+  box-shadow: 0 0 0 4px #ffffff0b, 0 0 0 4.5px #ffffff14;
 }
 
 .team-member h3 {
@@ -157,7 +155,7 @@
 .team-bio {
   margin: 20px 0 0;
   padding-top: 18px;
-  border-top: 1px solid var(--stroke);
+  border-top: .5px solid var(--stroke);
   font-size: 15px;
   line-height: 1.75;
   color: var(--text-muted);
@@ -170,7 +168,6 @@
 @media (max-width: 767px) {
   .team-container { width: calc(100% - 40px); }
   .team-intro { grid-template-columns: 1fr; gap: 32px; padding-block: 44px; }
-  .team-intro h1 { font-size: clamp(42px, 8vw, 58px); }
   .team-intro-copy p { margin-block: 16px 22px; }
   .team-feature { max-width: 540px; }
 }
