@@ -101,6 +101,11 @@ transform: translate3d(0, 0, 0);
 html {
         overscroll-behavior: none;
 }
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
   body {-webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
        }
@@ -1178,12 +1183,6 @@ text-decoration: underline dotted #b3b3b3;
   background-color: #bcff63;
   border-color: #bcff63;
   color: #000;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:has(#n-checkout:target, #subscription-checkout:target) {
-    scroll-behavior: smooth;
-  }
 }
 
 #subscription-checkout .bf-checkout-countdown {
