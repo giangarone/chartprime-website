@@ -2423,7 +2423,8 @@ img {
 }
 
 .n-review,
-.team-member {
+.team-member,
+.team-product {
   border: .5px solid var(--stroke);
   background-color: var(--gray-5);
   border-radius: 20px;
