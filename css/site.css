@@ -425,6 +425,26 @@ background: linear-gradient(115deg,
     .link.footer-link_v2 {
       font-family: Plus Jakarta Sans;
     }
+
+    .n-nav-dropdown:hover {
+      opacity: .8;
+    }
+
+    /* Nudge the desktop dropdown below its toggle. The invisible bridge
+       keeps the menu hovered while the pointer crosses the gap. */
+    @media screen and (min-width: 992px) {
+      .nav-dd-list.w--open {
+        margin-top: 8px;
+      }
+      .navbar-dd:has(> .nav-dd-list.w--open)::before {
+        content: "";
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        height: 8px;
+      }
+    }
   
 
 /* == Webflow slider dots == */
