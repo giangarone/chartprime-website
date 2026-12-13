@@ -2422,10 +2422,14 @@ img {
   overflow: hidden;
 }
 
-.n-review {
+.n-review,
+.team-member {
   border: .5px solid var(--stroke);
-  background-image: linear-gradient(to bottom, var(--gray-5), var(--gray-5));
+  background-color: var(--gray-5);
   border-radius: 20px;
+}
+
+.n-review {
   flex-flow: column;
   justify-content: flex-start;
   align-items: flex-start;

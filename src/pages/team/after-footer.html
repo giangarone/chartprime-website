@@ -1,1 +1,11 @@
   <script src="js/site-ui.js"></script>
+  <script>
+    window.cpAurora?.createScene(document.querySelector('.team-aurora canvas'), {
+      palette: [
+        ['uBackground', '--aurora-background', false],
+        ['uBase', '--aurora-base', true],
+        ['uHighlight', '--aurora-highlight', true],
+        ['uStarsColor', '--aurora-stars', false]
+      ]
+    });
+  </script>

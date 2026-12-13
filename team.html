@@ -71,9 +71,10 @@
   </div>
   <main class="team-page" id="main-content">
     <header class="team-hero">
+      <div class="hero-aurora team-aurora" aria-hidden="true"><canvas></canvas></div>
       <div class="team-container team-intro">
         <div class="team-intro-copy">
-          <h1>The team behind <span class="new-rainbow-text">ChartPrime.</span></h1>
+          <h1>The team behind <span>ChartPrime.</span></h1>
           <p>We’re traders, developers, and educators who build tools for the markets we trade and teach others how to use them.</p>
           <a href="#profiles" class="n-cta-btn w-inline-block">
             <span class="btn-text black">Meet the team</span>
@@ -178,5 +179,15 @@
     </div>
   </footer>
   <script src="js/site-ui.js"></script>
+  <script>
+    window.cpAurora?.createScene(document.querySelector('.team-aurora canvas'), {
+      palette: [
+        ['uBackground', '--aurora-background', false],
+        ['uBase', '--aurora-base', true],
+        ['uHighlight', '--aurora-highlight', true],
+        ['uStarsColor', '--aurora-stars', false]
+      ]
+    });
+  </script>
 </body>
 </html>
