@@ -1,6 +1,6 @@
 /*
  * Small, dependency-free replacements for the Webflow runtime features used on
- * this site: mobile navigation, the Indicators dropdown, and the newsletter /
+ * this site: mobile navigation, the Products dropdown, and the newsletter /
  * checkout popups.
  */
 (() => {
