@@ -2193,7 +2193,7 @@ img {
 }
 
 .n-nav-link {
-  color: #fff;
+  color: var(--text-muted);
   margin: 0;
   padding: 0;
   font-family: Plus Jakarta Sans, sans-serif;
@@ -2205,11 +2205,13 @@ img {
   display: flex;
 }
 
-.n-nav-link:hover {
-  opacity: .8;
+.n-nav-link.w--current {
+  color: var(--text-muted);
 }
 
-.n-nav-link.w--current {
+.n-nav-link:hover,
+.n-nav-link:focus-visible,
+.n-nav-dropdown[aria-expanded="true"] {
   color: var(--white);
 }
 
