@@ -38,23 +38,19 @@
         <a href="https://discord.gg/chartprime" target="_blank" class="n-nav-link w-nav-link">Discord</a>
         <a href="affiliate-program.html" class="n-nav-link w-nav-link">Affiliate</a>
         <a href="./#register" class="n-nav-link w-nav-link">Pricing</a>
-        <div class="_w-navbar-dd">
-          <div data-delay="0" data-hover="true" class="navbar-dd w-dropdown">
-            <div id="products-toggle" class="n-nav-dropdown w-dropdown-toggle" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="products-menu">
-              <div>Products</div>
-              <div class="nav-dropdown-icon w-icon-dropdown-toggle" aria-hidden="true"></div>
-            </div>
-            <nav id="products-menu" class="nav-dd-list w-dropdown-list">
-              <a href="https://docs.chartprime.com/" target="_blank" class="nav-dropdown-link nav-dropdown-link-top w-dropdown-link">Documentation</a>
-              <a href="https://app.marketstream.com/" target="_blank" class="nav-dropdown-link w-dropdown-link">MarketStream</a>
-              <a href="https://www.primeautomation.ai/" target="_blank" class="nav-dropdown-link nav-dropdown-link-btm w-dropdown-link">Prime Automation</a>
-            </nav>
+        <div data-delay="0" data-hover="true" class="navbar-dd w-dropdown">
+          <div id="products-toggle" class="n-nav-link n-nav-dropdown w-dropdown-toggle" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="products-menu">
+            <span>Products</span>
+            <div class="nav-dropdown-icon w-icon-dropdown-toggle" aria-hidden="true"></div>
           </div>
+          <nav id="products-menu" class="nav-dd-list w-dropdown-list">
+            <a href="https://docs.chartprime.com/" target="_blank" class="nav-dropdown-link nav-dropdown-link-top w-dropdown-link">Documentation</a>
+            <a href="https://app.marketstream.com/" target="_blank" class="nav-dropdown-link w-dropdown-link">MarketStream</a>
+            <a href="https://www.primeautomation.ai/" target="_blank" class="nav-dropdown-link nav-dropdown-link-btm w-dropdown-link">Prime Automation</a>
+          </nav>
         </div>
         <a href="testimonials.html" class="n-nav-link w-nav-link">Testimonials</a>
-        <div class="n-nav-login w-embed">
-          <a style="color: white; text-decoration: none; font-weight: 500;" href="https://chartprime.com/login">Login</a>
-        </div>
+        <a href="https://chartprime.com/login" class="n-nav-link w-nav-link">Login</a>
       </nav>
       <a href="./#register" class="cta-btn nav-btn w-inline-block">
         <div class="btn-glow-hover"></div>
@@ -79,16 +75,6 @@
           <a href="#profiles" class="n-cta-btn w-inline-block">
             <span class="btn-text black">Meet the team</span>
           </a>
-          <dl class="team-hero-stats" aria-label="ChartPrime community">
-            <div>
-              <dt>Monthly users</dt>
-              <dd>100K+</dd>
-            </div>
-            <div>
-              <dt>Average user rating</dt>
-              <dd>4.9 <span class="testimonial-rating-star" aria-hidden="true">★</span></dd>
-            </div>
-          </dl>
         </div>
         <figure class="team-feature">
           <img src="images/team-nasdaq.webp" alt="Four ChartPrime team members standing behind the Nasdaq desk" width="1280" height="960" fetchpriority="high">
@@ -116,7 +102,7 @@
           <a href="https://app.marketstream.com/">Open MarketStream <span aria-hidden="true">↗</span></a>
         </article>
         <article class="team-product">
-          <h3><img src="images/prime-automation-icon.svg" width="48" height="26" alt="" loading="lazy">Prime Automation</h3>
+          <h3><img src="images/prime-automation-icon.png" width="97" height="91" alt="" loading="lazy">Prime Automation</h3>
           <p>Build a trading bot from your own rules or start with a preset strategy. Follow each bot’s trades and performance from one dashboard.</p>
           <a href="https://www.primeautomation.ai/">Explore Prime Automation <span aria-hidden="true">↗</span></a>
         </article>
@@ -219,14 +205,7 @@
   <script src="js/site-ui.js"></script>
   <script>
     document.querySelectorAll('.team-aurora canvas').forEach(canvas => {
-      window.cpAurora?.createScene(canvas, {
-        starGain: 0,
-        palette: [
-          ['uBackground', '--aurora-background', false],
-          ['uBase', '--aurora-base', true],
-          ['uHighlight', '--aurora-highlight', true]
-        ]
-      });
+      window.cpAurora?.createBrandScene(canvas, { brandHero: false });
     });
   </script>
 </body>

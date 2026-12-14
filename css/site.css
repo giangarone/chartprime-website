@@ -431,10 +431,6 @@ background: linear-gradient(115deg,
       font-family: Plus Jakarta Sans;
     }
 
-    .n-nav-dropdown:hover {
-      opacity: .8;
-    }
-
     /* Nudge the desktop dropdown below its toggle. The invisible bridge
        keeps the menu hovered while the pointer crosses the gap. */
     @media screen and (min-width: 992px) {
@@ -810,6 +806,7 @@ background: linear-gradient(115deg,
 
 /* == Homepage hero == */
 .homepage-hero,
+.team-aurora,
 .final-section-sky,
 #home-panel .new-tag-frame,
 .cp-inner > .product-showcase__aurora {
@@ -2414,17 +2411,12 @@ iframe.product-showcase__frame {
     background-color: #080808;
   }
 
-  .n-nav.is-nav-open .nav-menu.is-open :is(.w-nav-link, .n-nav-login, ._w-navbar-dd) {
+  .n-nav.is-nav-open .nav-menu.is-open :is(.n-nav-link, .navbar-dd) {
     width: 100%;
   }
 
-  .n-nav.is-nav-open .nav-menu.is-open :is(.n-nav-link, .n-nav-dropdown, .n-nav-login) {
+  .n-nav.is-nav-open .nav-menu.is-open .n-nav-link {
     padding-inline: var(--nav-gutter);
-  }
-
-  .n-nav.is-nav-open .nav-menu.is-open .w-nav-link {
-    margin-right: 0;
-    margin-left: 0;
   }
 }
 

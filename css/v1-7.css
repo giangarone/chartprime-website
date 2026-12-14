@@ -1388,6 +1388,8 @@ img {
 }
 
 .navbar-dd {
+  margin: 0;
+  display: block;
   position: relative;
   overflow: visible;
 }
@@ -2192,11 +2194,15 @@ img {
 
 .n-nav-link {
   color: #fff;
+  margin: 0;
   padding: 0;
   font-family: Plus Jakarta Sans, sans-serif;
   font-size: 15px;
   font-weight: 500;
   line-height: 100%;
+  text-decoration: none;
+  align-items: center;
+  display: flex;
 }
 
 .n-nav-link:hover {
@@ -2210,22 +2216,6 @@ img {
 .n-nav-dropdown {
   grid-column-gap: 3px;
   grid-row-gap: 3px;
-  color: #fff;
-  align-items: center;
-  padding: 0;
-  font-family: Plus Jakarta Sans, sans-serif;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 100%;
-  display: flex;
-}
-
-.n-nav-login {
-  color: var(--white);
-  padding-top: 0;
-  padding-bottom: 0;
-  font-family: Plus Jakarta Sans, sans-serif;
-  text-decoration: none;
 }
 
 .features-track-left {
@@ -3498,10 +3488,6 @@ html.w-mod-js [data-ix="show-chart"] {
     display: flex;
   }
 
-  ._w-navbar-dd {
-    display: flex;
-  }
-
   ._w-footer-social-links_v2 {
     margin-top: 0%;
   }
@@ -3649,16 +3635,10 @@ html.w-mod-js [data-ix="show-chart"] {
     grid-column-gap: 5px;
     grid-row-gap: 5px;
     width: 100%;
-    padding: 16px 32px;
   }
 
   .n-nav-dropdown.w--open {
     margin-left: 0;
-  }
-
-  .n-nav-login {
-    text-align: left;
-    padding: 16px 32px;
   }
 
   .faq-section {

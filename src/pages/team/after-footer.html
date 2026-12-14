@@ -1,13 +1,6 @@
   <script src="js/site-ui.js"></script>
   <script>
     document.querySelectorAll('.team-aurora canvas').forEach(canvas => {
-      window.cpAurora?.createScene(canvas, {
-        starGain: 0,
-        palette: [
-          ['uBackground', '--aurora-background', false],
-          ['uBase', '--aurora-base', true],
-          ['uHighlight', '--aurora-highlight', true]
-        ]
-      });
+      window.cpAurora?.createBrandScene(canvas, { brandHero: false });
     });
   </script>

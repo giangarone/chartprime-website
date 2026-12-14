@@ -277,10 +277,11 @@ window.cpAurora = (() => {
   /* Self-contained animated canvas.
    * options.palette: [[uniformName, cssProperty, linearSpace], ...]
    * options.starGain: 0-1 star brightness (default 0.22).
-   * options.brandHero: use the four-color hero shader with a separate star canvas.
+   * options.brandHero: use the homepage hero's curtain framing.
+   * options.useBrandPalette: use the four-color rainbow palette independently of framing.
    * Animation pauses offscreen, in hidden tabs and under reduced motion. */
   function createScene(canvas, options = {}) {
-    const { steps = 44, palette = [], starGain = 0.22, brandHero = false } = options;
+    const { steps = 44, palette = [], starGain = 0.22, brandHero = false, useBrandPalette = brandHero } = options;
     let renderer = null;
 
     function build() {
@@ -292,6 +293,7 @@ window.cpAurora = (() => {
         renderer.setUniform3(uniform, linear ? toLinear(rgb) : rgb);
       }
       renderer.setUniform1('uStarGain', starGain);
+      renderer.setUniform1('uUseBrandPalette', useBrandPalette ? 1 : 0);
       return true;
     }
 
@@ -367,9 +369,10 @@ window.cpAurora = (() => {
     return { resize, updateMotion };
   }
 
-  function createBrandScene(canvas) {
+  function createBrandScene(canvas, { brandHero = true } = {}) {
     return createScene(canvas, {
-      brandHero: true,
+      brandHero,
+      useBrandPalette: true,
       palette: [
         ['uBackground', '--aurora-background', false],
         ['uBase', '--aurora-base', true],
