@@ -2463,3 +2463,55 @@ img {
 .plan-feature-icon {
   height: auto;
 }
+
+/* Shared links to the trading guides, indicators, and comparisons. */
+.aeo-footer-resources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 26px 32px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  text-align: left;
+}
+
+.aeo-footer-resources p {
+  margin: 0 0 .6rem;
+  color: #f3f5fc;
+  font-size: .83rem;
+  font-weight: 700;
+}
+
+.aeo-footer-resources ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aeo-footer-resources a {
+  display: inline-block;
+  padding-block: .12rem;
+  color: #bdc3d1;
+  font-size: .78rem;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.aeo-footer-resources a:hover,
+.aeo-footer-resources a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 640px) {
+  .aeo-footer-resources {
+    grid-template-columns: 1fr;
+    gap: .85rem;
+    padding-inline: 22px;
+  }
+}

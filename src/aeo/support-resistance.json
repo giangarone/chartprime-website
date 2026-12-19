@@ -1,0 +1,371 @@
+{
+  "route": "/products/support-resistance",
+  "title": "Auto Support and Resistance Indicator | ChartPrime",
+  "description": "Automatically identify support and resistance levels on TradingView with ChartPrime. Visualize key price zones, liquidity and market structure.",
+  "heading": "Automatic Support and Resistance Indicator for TradingView",
+  "label": "Support and Resistance",
+  "family": "product",
+  "tagline": "See the Levels That Matter. Skip the Manual Drawing.",
+  "visual": {
+    "image": "feature-support-resistance.webp",
+    "caption": "Automatic support and resistance",
+    "alt": "ChartPrime indicator plotting support and resistance levels"
+  },
+  "intro": [
+    "Stop redrawing the same levels every time you change charts. Our automatic support and resistance indicators map potential price reaction zones in TradingView, so you can focus on how price responds. Add trend, market structure and momentum to assess breakouts, retests and reversals in context.",
+    "Keep the important price zones visible as you move between timeframes."
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "What Is an Automatic Support and Resistance Indicator?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "An automatic support and resistance indicator analyzes chart data to identify significant price levels and potential reaction zones. Instead of manually drawing horizontal lines, you can use these indicators to visualize areas where price has previously encountered buying or selling pressure."
+        },
+        {
+          "type": "p",
+          "text": "At ChartPrime, we automatically highlight key support and resistance zones across multiple timeframes directly in your TradingView charts."
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "title": "Spend Less Time Drawing. See More Market Context.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Manually mapping levels takes time, especially when you analyze several markets. We plot potential reaction areas automatically so you can spend more time reviewing the behavior of price around those zones."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "<strong>Feature</strong>",
+            "<strong>Description</strong>"
+          ],
+          "rows": [
+            [
+              "<strong>Automatic Support &amp; Resistance</strong>",
+              "Identify significant price zones without manually drawing every level."
+            ],
+            [
+              "<strong>Multi-Timeframe Analysis</strong>",
+              "Evaluate intraday price movements alongside broader daily and weekly structure."
+            ],
+            [
+              "<strong>Dynamic Price Zones</strong>",
+              "Visualize structural and high-activity price areas as market conditions evolve."
+            ],
+            [
+              "<strong>Liquidity Analysis</strong>",
+              "Identify potential areas of liquidity and evaluate their relationship to key price levels."
+            ],
+            [
+              "<strong>Momentum Analysis</strong>",
+              "Assess whether momentum is strengthening or weakening as price approaches a zone."
+            ],
+            [
+              "<strong>Trading Signals</strong>",
+              "Add bullish and bearish technical signals to your support and resistance analysis."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "understand-support-resistance-and-breakouts",
+      "title": "Understand Support, Resistance and Breakouts",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Support and resistance provide a framework for understanding how price behaves around significant market levels."
+        },
+        {
+          "type": "topic",
+          "title": "Support Zones",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify areas where falling prices have previously encountered buying pressure or slowed their downward movement."
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Resistance Zones",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify areas where rising prices have previously encountered selling pressure or slowed their upward movement."
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Breakouts and Retests",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Monitor price movements beyond established support or resistance zones and evaluate whether those areas become relevant during subsequent retests."
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Support and Resistance Flips",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify situations where former resistance may become support or former support may become resistance as market structure evolves."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combine-key-price-levels-with-trading-signals",
+      "title": "Combine Key Price Levels With Trading Signals",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Support and resistance provide valuable context, but price levels alone don&#x27;t tell the entire story. Combine our automatically plotted zones with <a href=\"/products/buy-sell-signals\">buy and sell signals</a>, trend analysis and momentum indicators to evaluate potential setups from multiple perspectives."
+        },
+        {
+          "type": "link",
+          "label": "Explore Buy/Sell Signals",
+          "href": "/products/buy-sell-signals"
+        }
+      ]
+    },
+    {
+      "id": "identify-market-structure-beyond-support-and-resistance",
+      "title": "Identify Market Structure Beyond Support and Resistance",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Take your analysis further by identifying breaks of structure, changes of character, order blocks, fair value gaps and potential liquidity sweeps."
+        },
+        {
+          "type": "p",
+          "text": "Our <a href=\"/products/smart-money-concepts\">Smart Money Concepts</a> tools complement support and resistance analysis by helping you understand how significant price levels fit into broader market structure."
+        },
+        {
+          "type": "link",
+          "label": "Explore Smart Money Concepts",
+          "href": "/products/smart-money-concepts"
+        }
+      ]
+    },
+    {
+      "id": "support-and-resistance-for-your-trading-style",
+      "title": "Support and Resistance for Your Trading Style",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Different trading strategies require different perspectives on price levels. We help you evaluate support and resistance across your preferred timeframes."
+        },
+        {
+          "type": "topic",
+          "title": "Support and Resistance for Day Trading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify significant intraday price zones, monitor potential breakouts and evaluate price reactions throughout the trading session. Combine session-level analysis with momentum indicators and higher-timeframe context."
+            },
+            {
+              "type": "link",
+              "label": "Explore Day Trading Indicators",
+              "href": "/use-cases/day-trading"
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Support and Resistance for Swing Trading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify significant daily and weekly price levels to evaluate developing trends, pullbacks and potential multi-<a href=\"/use-cases/day-trading\">day trading</a> setups. Use broader market structure to put shorter-term price movements into perspective."
+            },
+            {
+              "type": "link",
+              "label": "Explore Swing Trading Indicators",
+              "href": "/use-cases/swing-trading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analyze-key-price-levels-across-markets",
+      "title": "Analyze Key Price Levels Across Markets",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Our TradingView indicators help you analyze support and resistance across compatible stock, futures, forex and cryptocurrency charts."
+        },
+        {
+          "type": "topic",
+          "title": "Support and Resistance for Forex Trading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Monitor significant price levels across currency pairs, evaluate price reactions during different trading sessions and identify potential breakout and retest scenarios."
+            },
+            {
+              "type": "link",
+              "label": "Explore Forex Trading Indicators",
+              "href": "/industries/forex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chartprime-vs-traditional-technical-analysis-tools",
+      "title": "ChartPrime vs. Traditional Technical Analysis Tools",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Why manually map every price level when your indicators can help identify significant areas automatically?"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "<strong>Feature</strong>",
+            "<strong>ChartPrime</strong>",
+            "<strong>Manual Level Drawing</strong>"
+          ],
+          "rows": [
+            [
+              "Automatically identify support and resistance zones",
+              "✅ Yes",
+              "❌ No"
+            ],
+            [
+              "Visualize levels as market conditions evolve",
+              "✅ Yes",
+              "Manual updates"
+            ],
+            [
+              "Analyze multiple timeframes",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Identify potential liquidity zones",
+              "✅ Yes",
+              "Manual analysis"
+            ],
+            [
+              "Overlay technical trading signals",
+              "✅ Yes",
+              "Requires additional tools"
+            ],
+            [
+              "Combine momentum and divergence analysis",
+              "✅ Yes",
+              "Requires additional tools"
+            ],
+            [
+              "Customize chart analysis",
+              "✅ Yes",
+              "✅ Yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Looking for automated technical analysis software? See how ChartPrime compares with TrendSpider across indicators, charting and trading capabilities."
+        },
+        {
+          "type": "link",
+          "label": "Compare ChartPrime vs. TrendSpider",
+          "href": "/compare/chartprime-vs-trendspider"
+        }
+      ]
+    }
+  ],
+  "onPage": [
+    {
+      "label": "Overview",
+      "id": "overview"
+    },
+    {
+      "id": "features",
+      "label": "Indicator features"
+    },
+    {
+      "id": "understand-support-resistance-and-breakouts",
+      "label": "Levels and breakouts"
+    },
+    {
+      "id": "chartprime-vs-traditional-technical-analysis-tools",
+      "label": "Manual vs. automatic"
+    },
+    {
+      "id": "faq",
+      "label": "FAQs"
+    }
+  ],
+  "featureLink": "Explore Indicator Features",
+  "faq": [
+    {
+      "question": "How does an automatic support and resistance indicator work?",
+      "answer": [
+        "An automatic support and resistance indicator applies predefined calculations to price data to identify potentially significant levels and zones. We display these areas directly on your TradingView charts."
+      ]
+    },
+    {
+      "question": "What is the best support and resistance indicator for TradingView?",
+      "answer": [
+        "We offer automated support and resistance tools alongside market structure, liquidity, momentum and trading signals, providing multiple ways to evaluate significant price levels within TradingView."
+      ]
+    },
+    {
+      "question": "What is the difference between a support and resistance level and a zone?",
+      "answer": [
+        "A level represents a specific price, while a zone represents a range of prices. Zones can provide additional context when accounting for market volatility and price fluctuations."
+      ]
+    },
+    {
+      "question": "Can I automatically identify support and resistance across multiple timeframes?",
+      "answer": [
+        "Yes. Our support and resistance tools help visualize significant price areas across multiple timeframes, allowing you to evaluate shorter-term movements alongside broader market structure."
+      ]
+    },
+    {
+      "question": "Can I use ChartPrime's support and resistance indicators for day trading?",
+      "answer": [
+        "Yes. Day you can use ChartPrime to identify intraday price zones, evaluate potential breakouts and monitor reactions around significant levels."
+      ]
+    },
+    {
+      "question": "Does support always become resistance after a breakout?",
+      "answer": [
+        "No. Former support may become resistance, or vice versa, but price does not always retest or react to previously established levels."
+      ]
+    },
+    {
+      "question": "Can I combine support and resistance with other ChartPrime indicators?",
+      "answer": [
+        "Yes. Our complementary toolkits allow traders to combine price levels with market structure, liquidity analysis, momentum and technical trading signals."
+      ]
+    },
+    {
+      "question": "Does ChartPrime guarantee that support and resistance levels will hold?",
+      "answer": [
+        "No. Support and resistance indicators identify areas of potential interest. Market conditions can change, and price can move beyond any established level."
+      ]
+    }
+  ],
+  "closing": {
+    "title": "Build Your Support and Resistance Toolkit",
+    "body": [
+      "Automatically map significant price zones, identify market structure and combine support and resistance with powerful technical analysis tools.",
+      "Compare our plans to get the tools you need to map price levels and interpret the market around them."
+    ],
+    "legal": "Trading involves risk. ChartPrime provides technical analysis software and educational information, not personalized investment advice. Past performance does not guarantee future results."
+  }
+}

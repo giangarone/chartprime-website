@@ -1,6 +1,7 @@
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aeoFooterLinks, readAeoPages, renderAeo } from './aeo.mjs';
 import { pricingSlots } from './pricing.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -35,31 +36,74 @@ const layout = read('src/layout.html');
 const navbar = read('src/partials/navbar.html');
 const footer = read('src/partials/footer.html');
 const heroPlatform = read('src/partials/hero-platform.html');
+const aeoPages = readAeoPages(new URL('../src/aeo/', import.meta.url));
+const resourceLinks = aeoFooterLinks(aeoPages);
 const pages = readdirSync(pagesDir, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(({ name }) => ({ name, template: name, pricing: 'standard' }))
   .concat(pageVariants)
   .sort((a, b) => a.name.localeCompare(b.name));
 
-const outputs = pages.map(({ name, template, pricing }) => {
-  const pageDir = join(pagesDir, template);
-  const isHomepage = name === 'index';
-  const html = render(layout, {
-    head: read('head.html', pageDir),
+function renderPage({ content, head, afterFooter, isHomepage = false, aeo = false, ctaHref }) {
+  const shared = {
+    'asset-base': aeo ? '/' : '',
+    'marketing-prefix': aeo ? 'https://chartprime.com/' : '',
+    'marketing-suffix': aeo ? '' : '.html',
+    'home-href': aeo ? '/' : 'index.html',
+    'login-href': aeo ? 'https://my.chartprime.com/' : 'https://chartprime.com/login',
+  };
+  return render(layout, {
+    ...shared,
+    head: head.trimEnd() + '\n',
+    'page-styles': aeo ? '  <link rel="stylesheet" href="/css/aeo.css">\n' : '',
+    'visual-scripts': aeo ? '' : '  <script src="js/reveal.js"></script>\n  <script src="js/aurora.js"></script>\n',
+    'chargebee-script': aeo ? '' : '  <script async src="https://js.chargebee.com/v2/chargebee.js" data-cb-site="chartprime" data-cb-ga-enabled="false" data-cb-refersion-enabled="false"></script>\n',
+    'body-class': aeo ? ' aeo-layout' : '',
+    'before-navbar': aeo ? '  <a class="aeo-skip" href="#main-content">Skip to content</a>\n' : '',
     navbar: render(navbar, {
+      ...shared,
       'home-current': isHomepage ? 'aria-current="page" ' : '',
       'home-class': isHomepage ? ' w--current' : '',
-      'cta-href': pagesWithPricing.has(name) ? '#register' : './#register',
+      'cta-href': ctaHref,
     }),
+    content: content.trimEnd() + '\n',
+    footer: render(footer, {
+      ...shared,
+      'resource-links': resourceLinks + '\n',
+      'register-href': aeo ? '/pricing' : './#register',
+    }),
+    'after-footer': afterFooter.trimEnd() + '\n',
+  });
+}
+
+const outputs = pages.map(({ name, template, pricing }) => {
+  const pageDir = join(pagesDir, template);
+  const html = renderPage({
+    isHomepage: name === 'index',
+    ctaHref: pagesWithPricing.has(name) ? '#register' : './#register',
+    head: read('head.html', pageDir),
     content: render(read('content.html', pageDir), {
       'hero-platform': heroPlatform,
       ...pricingSlots(pricing),
     }),
-    footer,
-    'after-footer': read('after-footer.html', pageDir),
+    afterFooter: read('after-footer.html', pageDir),
   });
   return { file: `${name}.html`, html };
 });
+
+for (const page of aeoPages) {
+  const { head, content, 'after-footer': afterFooter } = renderAeo(page);
+  outputs.push({
+    file: join(page.route.slice(1), 'index.html'),
+    html: renderPage({
+      aeo: true,
+      ctaHref: page.plans ? '#plans' : '/pricing',
+      head,
+      content,
+      afterFooter,
+    }),
+  });
+}
 
 for (const { file, html } of outputs) {
   const destination = join(root, file);
@@ -69,6 +113,7 @@ for (const { file, html } of outputs) {
     console.error(`${file} is missing or out of date. Run node scripts/build.mjs.`);
     process.exitCode = 1;
   } else {
+    mkdirSync(dirname(destination), { recursive: true });
     writeFileSync(destination, html);
     console.log(`Generated ${file}`);
   }

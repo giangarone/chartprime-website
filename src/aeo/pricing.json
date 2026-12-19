@@ -1,0 +1,73 @@
+{
+  "route": "/pricing",
+  "title": "ChartPrime Pricing | Compare Pro, Plus, Elite & Ultra",
+  "description": "Compare ChartPrime Pro, Plus, Elite and Ultra plans. Choose TradingView indicators, MarketStream tools, market data and trading education.",
+  "heading": "Find Your ChartPrime Plan",
+  "label": "Pricing",
+  "intro": "Start with our core trading indicators or unlock advanced order flow and live market data in MarketStream. Every plan includes access to our TradingView indicators and MarketStream app, with features that expand as you upgrade.",
+  "refund": "Choose your plan. Explore the tools. Request a refund within 7 days of your first payment if ChartPrime isn't the right fit.",
+  "legal": "Trading involves risk. Our tools support technical analysis and education; they do not guarantee trading results. Plan features, data entitlements and promotions may vary. Review your total and renewal terms at checkout.",
+  "plans": [
+    {
+      "name": "Pro",
+      "summary": "Our core indicator toolkit",
+      "monthly": 67,
+      "annual": 489,
+      "features": [
+        "Market Oracle: identify trend direction, signals and reversals.",
+        "Market Dynamics: map support, resistance and potential liquidity zones.",
+        "Prime Oscillators: evaluate momentum and divergence.",
+        "Live technical trading signals.",
+        "Five expert-led strategy sessions each week.",
+        "Daily market insights and access to our private trading community.",
+        "MarketStream and TradingView access."
+      ]
+    },
+    {
+      "name": "Plus",
+      "summary": "More control over your technical analysis",
+      "monthly": 117,
+      "annual": 708,
+      "includes": "Everything in Pro, plus:",
+      "features": [
+        "Two additional premium indicators.",
+        "Featured creator indicators.",
+        "Weekly TA Plus classes.",
+        "Custom signal builder.",
+        "Early access to new indicators.",
+        "MarketStream and TradingView access."
+      ]
+    },
+    {
+      "name": "Elite",
+      "summary": "Our Plus toolkit with MarketStream Level 1 order flow",
+      "monthly": 149,
+      "annual": 1428,
+      "includes": "Everything in Plus, plus MarketStream-exclusive tools:",
+      "features": [
+        "Level 1 trade flow and volume indicators.",
+        "Options Flow and Large Trade Detector.",
+        "Footprint charts showing executed volume by price.",
+        "Institutional print tracking.",
+        "Session and economic-event context.",
+        "Pattern T+ Engine.",
+        "MarketStream and TradingView access."
+      ]
+    },
+    {
+      "name": "Ultra",
+      "summary": "Our most comprehensive toolkit, with MarketStream Level 2 order book tools",
+      "monthly": 199,
+      "annual": 2028,
+      "includes": "Everything in Elite, plus eligible MarketStream-exclusive features:",
+      "features": [
+        "Real-time Nasdaq and CME data, subject to applicable entitlements.",
+        "AI Builder with 1,000,000 AI credits, subject to current plan terms.",
+        "Level 2 indicators and order book heatmaps.",
+        "Exhaustion, Flowprint Blocks and Absorption.",
+        "Hidden order detection and dark pool activity tools.",
+        "MarketStream and TradingView access."
+      ]
+    }
+  ]
+}

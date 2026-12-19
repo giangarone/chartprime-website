@@ -1,0 +1,389 @@
+{
+  "route": "/products/buy-sell-signals",
+  "title": "Buy/Sell Signal Indicators for TradingView | ChartPrime",
+  "description": "Understand ChartPrime's technical-analysis buy and sell signals on TradingView and combine them with trend, price structure and momentum.",
+  "heading": "Buy and Sell Signal Indicators for TradingView",
+  "label": "Buy and Sell Signals",
+  "family": "product",
+  "tagline": "Find the Signal. Understand the Setup.",
+  "visual": {
+    "image": "feature-signals.webp",
+    "caption": "Buy and sell signals",
+    "alt": "ChartPrime signals plotted alongside price action"
+  },
+  "intro": [
+    "A buy or sell arrow is a starting point, not a complete strategy. Our signal indicators highlight potential bullish and bearish conditions on TradingView. Read each signal alongside trend, market structure, <a href=\"/products/support-resistance\">support and resistance</a>, and momentum.",
+    "See the conditions behind the signal before deciding whether it belongs in your trading plan."
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "What Is a Buy and Sell Signal Indicator?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A buy and sell signal indicator is a technical analysis tool that identifies chart conditions associated with potential bullish or bearish trading opportunities."
+        },
+        {
+          "type": "p",
+          "text": "At ChartPrime, our Prophecy Signals and Market Oracle toolkit identify these conditions on TradingView charts. Combine a signal with market structure, trend direction and momentum to evaluate the setup and its potential invalidation."
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "title": "More Than a Buy or Sell Arrow",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A trading signal tells you that certain market conditions have occurred. Understanding the context behind that signal helps you determine how it fits into your trading strategy."
+        },
+        {
+          "type": "p",
+          "text": "We bring complementary analytical tools together so you can evaluate trading signals alongside broader market conditions."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "<strong>Feature</strong>",
+            "<strong>Description</strong>"
+          ],
+          "rows": [
+            [
+              "<strong>Bullish &amp; Bearish Signals</strong>",
+              "Identify chart conditions associated with potential long and short trading opportunities."
+            ],
+            [
+              "<strong>Trend Identification</strong>",
+              "Understand how signals relate to developing trends and potential directional changes."
+            ],
+            [
+              "<strong>Momentum Analysis</strong>",
+              "Evaluate whether market momentum is strengthening or weakening around a potential setup."
+            ],
+            [
+              "<strong>Market Structure</strong>",
+              "Interpret signals in relation to significant highs, lows and structural changes."
+            ],
+            [
+              "<strong>Support &amp; Resistance</strong>",
+              "Evaluate signals near significant price levels and potential reaction zones."
+            ],
+            [
+              "<strong>TradingView Alerts</strong>",
+              "Receive notifications when supported indicator conditions occur using configurable alerts."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "identify-potential-long-and-short-trading-setups",
+      "title": "Identify Potential Long and Short Trading Setups",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Our signals highlight potential bullish and bearish conditions automatically, so you can focus on evaluating the setup instead of looking for every condition manually."
+        },
+        {
+          "type": "topic",
+          "title": "Buy Signals",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify potential bullish setups based on predefined technical conditions. Evaluate these signals alongside trend direction, support zones and momentum to understand the broader market context."
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Sell Signals",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify potential bearish setups and monitor changing market conditions. Use resistance zones, trend analysis and momentum indicators to evaluate whether a signal aligns with your trading strategy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "give-every-trading-signal-more-context",
+      "title": "Give Every Trading Signal More Context",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Where the signal appears matters. A bullish signal near established support may prompt you to watch for a reaction. The same signal just below resistance raises a different question: is price strong enough to challenge the level? Use our support and resistance tools to put both signals in context."
+        },
+        {
+          "type": "p",
+          "text": "Our automatic support and resistance indicators help you identify these important price areas and evaluate signals within the surrounding market structure."
+        },
+        {
+          "type": "link",
+          "label": "Explore Support & Resistance",
+          "href": "/products/support-resistance"
+        }
+      ]
+    },
+    {
+      "id": "combine-trading-signals-with-smart-money-concepts",
+      "title": "Combine Trading Signals With Smart Money Concepts",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Take your signal analysis beyond traditional trend indicators. Evaluate potential bullish and bearish setups alongside breaks of structure, changes of character, order blocks, fair value gaps and liquidity zones."
+        },
+        {
+          "type": "p",
+          "text": "Our <a href=\"/products/smart-money-concepts\">Smart Money Concepts</a> indicators help you understand how technical signals relate to broader price action and market structure."
+        },
+        {
+          "type": "link",
+          "label": "Explore Smart Money Concepts",
+          "href": "/products/smart-money-concepts"
+        }
+      ]
+    },
+    {
+      "id": "how-to-read-chartprime-s-buy-and-sell-signals",
+      "title": "How to Read ChartPrime's Buy and Sell Signals",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Build a consistent technical analysis process by combining our complementary indicators."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "term": "Identify the Trend",
+              "description": "Use Market Oracle to evaluate the prevailing market direction and potential trend changes."
+            },
+            {
+              "term": "Map Key Price Levels",
+              "description": "Identify significant support, resistance and market structure surrounding the potential setup."
+            },
+            {
+              "term": "Evaluate the Signal",
+              "description": "Review bullish or bearish signals in relation to price action and your strategy&#x27;s criteria."
+            },
+            {
+              "term": "Assess Momentum",
+              "description": "Use Prime Oscillators to evaluate momentum, divergences and changing market conditions."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Use these perspectives together to evaluate potential setups rather than relying on any individual signal as an instruction to trade."
+        }
+      ]
+    },
+    {
+      "id": "trading-signals-for-your-trading-strategy",
+      "title": "Trading Signals for Your Trading Strategy",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Whether you focus on intraday price movements or longer-term trends, our technical signals can complement your preferred trading style."
+        },
+        {
+          "type": "topic",
+          "title": "Buy and Sell Signals for Day Trading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Monitor short-term trend changes, intraday momentum and potential entry and exit points. Use technical signals alongside VWAP and significant price levels to evaluate developing trading setups throughout the session."
+            },
+            {
+              "type": "link",
+              "label": "Explore Day Trading Indicators",
+              "href": "/use-cases/day-trading"
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Buy and Sell Signals for Swing Trading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify potential bullish and bearish setups within broader market trends. Combine technical signals with daily price structure, momentum divergences and significant support and resistance zones."
+            },
+            {
+              "type": "link",
+              "label": "Explore Swing Trading Indicators",
+              "href": "/use-cases/swing-trading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-trading-signals-across-markets",
+      "title": "Find Trading Signals Across Markets",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Our proprietary indicators work across compatible TradingView charts, allowing you to apply a consistent analytical framework to different asset classes."
+        },
+        {
+          "type": "topic",
+          "title": "Buy and Sell Signals for Crypto Trading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Monitor potential bullish and bearish setups across cryptocurrency pairs. Combine trading signals with liquidity analysis, momentum and market structure to evaluate fast-moving crypto markets."
+            },
+            {
+              "type": "link",
+              "label": "Explore Crypto Trading Indicators",
+              "href": "/industries/crypto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "why-choose-chartprime-for-tradingview-signals",
+      "title": "Why Choose ChartPrime for TradingView Signals?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We combine trading signals with complementary indicator toolkits, giving you more ways to analyze market conditions without leaving your TradingView workspace."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "<strong>Capability</strong>",
+            "<strong>ChartPrime</strong>"
+          ],
+          "rows": [
+            [
+              "Identify potential bullish and bearish setups",
+              "✅ Yes"
+            ],
+            [
+              "Analyze trends alongside trading signals",
+              "✅ Yes"
+            ],
+            [
+              "Identify significant support and resistance zones",
+              "✅ Yes"
+            ],
+            [
+              "Analyze momentum and divergences",
+              "✅ Yes"
+            ],
+            [
+              "Visualize market structure and liquidity",
+              "✅ Yes"
+            ],
+            [
+              "Configure supported TradingView alerts",
+              "✅ Yes"
+            ],
+            [
+              "Access complementary indicator toolkits",
+              "✅ Yes"
+            ],
+            [
+              "Access trading education and community resources",
+              "✅ Yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Explore how ChartPrime compares with another leading provider of TradingView indicators, technical signals and automated analysis tools."
+        },
+        {
+          "type": "link",
+          "label": "Compare ChartPrime vs. LuxAlgo",
+          "href": "/compare/chartprime-vs-luxalgo"
+        }
+      ]
+    }
+  ],
+  "onPage": [
+    {
+      "label": "Overview",
+      "id": "overview"
+    },
+    {
+      "id": "features",
+      "label": "Signal features"
+    },
+    {
+      "id": "identify-potential-long-and-short-trading-setups",
+      "label": "Buy and sell setups"
+    },
+    {
+      "id": "how-to-read-chartprime-s-buy-and-sell-signals",
+      "label": "How to read signals"
+    },
+    {
+      "id": "faq",
+      "label": "FAQs"
+    }
+  ],
+  "featureLink": "Explore Signal Features",
+  "faq": [
+    {
+      "question": "What is a buy and sell indicator on TradingView?",
+      "answer": [
+        "A buy and sell indicator identifies predefined technical conditions associated with potential bullish or bearish market movements. We display these signals directly on TradingView charts alongside complementary technical analysis tools."
+      ]
+    },
+    {
+      "question": "What is the best buy and sell indicator on TradingView?",
+      "answer": [
+        "We offer buy and sell signals alongside trend identification, market structure, liquidity analysis and momentum indicators. This combination helps traders evaluate signals in context rather than relying solely on individual chart markers."
+      ]
+    },
+    {
+      "question": "Do ChartPrime's buy and sell signals repaint?",
+      "answer": [
+        "Signal behavior depends on the specific indicator, its settings and candle confirmation requirements. Review our indicator documentation to understand how each script evaluates and confirms signals."
+      ]
+    },
+    {
+      "question": "Can I set alerts for buy and sell signals?",
+      "answer": [
+        "Yes. Where your selected indicator supports them, TradingView alerts can notify you when defined bullish or bearish conditions occur."
+      ]
+    },
+    {
+      "question": "Can I use buy and sell indicators for forex, stocks and crypto?",
+      "answer": [
+        "Yes. You can use our indicators across compatible TradingView charts, including forex pairs, stocks, futures and cryptocurrencies."
+      ]
+    },
+    {
+      "question": "Does a sell signal mean I should open a short position?",
+      "answer": [
+        "Not necessarily. A sell signal identifies predefined bearish market conditions. Use this information alongside your own strategy, additional analysis and risk management rules."
+      ]
+    },
+    {
+      "question": "Can ChartPrime automatically execute trades based on signals?",
+      "answer": [
+        "Our TradingView indicator suite focuses on technical analysis and signal generation. Automated strategy deployment and execution are available separately through the broader Prime Automation ecosystem."
+      ]
+    },
+    {
+      "question": "Do buy and sell indicators guarantee profitable trades?",
+      "answer": [
+        "No. Trading signals provide analytical information, not guaranteed outcomes. Market conditions, indicator settings, timeframes and trading strategies influence how signals behave."
+      ]
+    }
+  ],
+  "closing": {
+    "title": "See the Opportunity Behind Every Signal",
+    "body": [
+      "Combine our buy and sell signals with structure, levels and momentum in the charting workflow you already use. Compare our plans to get the right toolkit for your analysis."
+    ],
+    "legal": "Trading involves risk. ChartPrime provides technical analysis software and educational information, not personalized investment advice. Past performance does not guarantee future results."
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "route": "/compare/chartprime-vs-trendspider",
+  "title": "ChartPrime vs TrendSpider: Which Fits Your Workflow?",
+  "description": "Compare ChartPrime's TradingView indicators with TrendSpider's standalone charting, scanning, strategy testing and automation platform.",
+  "heading": "ChartPrime vs TrendSpider",
+  "label": "ChartPrime vs TrendSpider",
+  "family": "comparison",
+  "tagline": "Keep Your TradingView Charts. Expand Your Trading Toolkit.",
+  "visual": {
+    "image": "prime-oscillators-2.webp",
+    "caption": "ChartPrime on TradingView",
+    "alt": "Prime Oscillators chart with momentum and trend analysis"
+  },
+  "intro": [
+    "Keep the TradingView layout you know and add the tools you need. Our indicators map significant levels, highlight market structure and provide technical signals and momentum context. You can build on that workflow rather than starting over on another charting platform.",
+    "TrendSpider provides a standalone research and charting environment. We give you the option to keep TradingView for analysis, use MarketStream for a dedicated charting and trading workspace, or explore separate automation tools in Prime Automation."
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "What Is the Difference Between ChartPrime and TrendSpider?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ChartPrime and TrendSpider both provide advanced technical analysis tools, but they take different approaches to the trading experience."
+        },
+        {
+          "type": "p",
+          "text": "At ChartPrime, we enhance TradingView with our Market Oracle, Market Dynamics and Prime Oscillators toolkits. Use structure, signals, levels, liquidity and momentum on your existing charts. MarketStream and Prime Automation extend our ecosystem with distinct charting and strategy automation workflows."
+        },
+        {
+          "type": "p",
+          "text": "TrendSpider operates its own market research and charting platform, offering automated technical analysis, market scanning, strategy testing and trading automation."
+        },
+        {
+          "type": "p",
+          "text": "If you already use TradingView, our indicator suite lets you keep your existing chart layouts and watchlists."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Side-by-Side Comparison",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Compare the tools by workflow: we focus our core suite on TradingView, while TrendSpider offers standalone research and scanning. Additional capabilities depend on the product and plan."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "<strong>Features &amp; Capabilities</strong>",
+            "<strong>ChartPrime</strong>",
+            "<strong>TrendSpider</strong>"
+          ],
+          "rows": [
+            [
+              "Use proprietary indicators directly within TradingView",
+              "✅ Yes",
+              "❌ No"
+            ],
+            [
+              "Access proprietary indicators across two charting platforms",
+              "✅ Yes",
+              "❌ No"
+            ],
+            [
+              "Generate buy and sell signals",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Automatically identify support and resistance levels",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Identify market structure and liquidity zones",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Automatically detect chart patterns",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Identify potential trend reversals",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Detect momentum shifts and divergences",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Analyze multiple timeframes",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Scan markets for trading opportunities",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Create custom indicators using AI",
+              "✅ Yes*",
+              "✅ Yes"
+            ],
+            [
+              "Automate and deploy trading strategies",
+              "✅ Yes*",
+              "✅ Yes"
+            ],
+            [
+              "Configure custom trading alerts",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Access a standalone charting platform",
+              "✅ Yes",
+              "✅ Yes"
+            ],
+            [
+              "Participate in a trading community",
+              "✅ Yes",
+              "✅ Yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<em>Feature availability varies by subscription and product. Certain ChartPrime capabilities require MarketStream, Prime Automation or an eligible subscription tier.</em>"
+        }
+      ]
+    },
+    {
+      "id": "get-more-out-of-your-tradingview-charts",
+      "title": "Get More Out of Your TradingView Charts",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Upgrade your technical analysis without switching charting platforms or rebuilding your existing workflow. We bring powerful trading signals, automated <a href=\"/products/support-resistance\">support and resistance</a>, and <a href=\"/products/smart-money-concepts\">Smart Money Concepts</a> directly into your TradingView workspace."
+        },
+        {
+          "type": "topic",
+          "title": "Find Trading Opportunities in Real Time",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify potential long and short trading setups with proprietary <a href=\"/products/buy-sell-signals\">buy and sell signals</a> supported by trend and momentum analysis."
+            },
+            {
+              "type": "link",
+              "label": "Explore Buy/Sell Signals",
+              "href": "/products/buy-sell-signals"
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Automate Market Structure Analysis",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Automatically visualize structural changes, order blocks, fair value gaps and potential liquidity zones without manually marking up your charts."
+            },
+            {
+              "type": "link",
+              "label": "Explore Smart Money Concepts",
+              "href": "/products/smart-money-concepts"
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Map Key Price Levels Automatically",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify dynamic support and resistance zones across multiple timeframes to monitor potential breakouts, retests and reversals."
+            },
+            {
+              "type": "link",
+              "label": "Explore Support & Resistance",
+              "href": "/products/support-resistance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "find-the-right-tools-for-your-trading-style",
+      "title": "Find the Right Tools for Your Trading Style",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We support multiple trading styles, timeframes and markets. Whether you monitor short-term price movements or develop positions over several days, combine indicators to complement your preferred approach."
+        },
+        {
+          "type": "topic",
+          "title": "Day Trading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Identify intraday trends, momentum shifts and potential entry and exit points using real-time technical indicators."
+            },
+            {
+              "type": "link",
+              "label": "Explore Day Trading Indicators",
+              "href": "/use-cases/day-trading"
+            }
+          ]
+        },
+        {
+          "type": "topic",
+          "title": "Swing Trading",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Evaluate multi-day trends, divergences and significant price levels to identify potential <a href=\"/use-cases/swing-trading\">swing trading</a> setups."
+            },
+            {
+              "type": "link",
+              "label": "Explore Swing Trading Indicators",
+              "href": "/use-cases/swing-trading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "go-beyond-indicators-with-the-chartprime-ecosystem",
+      "title": "Go Beyond Indicators With the ChartPrime Ecosystem",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We offer more than premium TradingView indicators. Our ecosystem combines technical analysis, advanced charting, AI-powered tools, trading automation and ongoing education."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "<strong>Product</strong>",
+            "<strong>Capabilities</strong>"
+          ],
+          "rows": [
+            [
+              "<strong>ChartPrime Suite</strong>",
+              "Access proprietary indicators, trading signals, market structure tools and momentum analysis."
+            ],
+            [
+              "<strong>MarketStream</strong>",
+              "Analyze markets, build custom indicators with AI and manage trades within our own charting platform."
+            ],
+            [
+              "<strong>Prime Automation</strong>",
+              "Build and deploy automated trading strategies through a dedicated automation product."
+            ],
+            [
+              "<strong>ChartPrime Community</strong>",
+              "Participate in expert-led strategy sessions, access daily market insights and connect with experienced traders."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Start with the indicators that fit your trading style and expand your capabilities as your strategy evolves."
+        },
+        {
+          "type": "link",
+          "label": "Explore Prime Automation",
+          "href": "https://www.primeautomation.ai/"
+        },
+        {
+          "type": "link",
+          "label": "Join The Community",
+          "href": "https://discord.com/invite/chartprime"
+        }
+      ]
+    },
+    {
+      "id": "trade-across-markets-with-chartprime",
+      "title": "Trade Across Markets With ChartPrime",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Your technical analysis tools shouldn&#x27;t limit the markets you can explore. We support TradingView markets including stocks, futures, forex, cryptocurrencies and commodities."
+        },
+        {
+          "type": "topic",
+          "title": "Navigate the 24-Hour Forex Market",
+          "blocks": [
+            {
+              "type": "p",
+              "text": "Monitor currency pair trends, identify significant price levels and evaluate potential trading opportunities throughout global <a href=\"/industries/forex\">forex trading</a> sessions."
+            },
+            {
+              "type": "link",
+              "label": "Explore Forex Trading Indicators",
+              "href": "/industries/forex"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chartprime-vs-trendspider-pricing-and-value",
+      "title": "ChartPrime vs. TrendSpider: Pricing and Value",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Our Pro plan starts at $67 per month or $489 per year at standard pricing. It includes our core TradingView indicators, MarketStream access, live strategy sessions, market insights and community access. Plus adds indicators and education; Elite and Ultra unlock additional MarketStream order flow tools."
+        },
+        {
+          "type": "p",
+          "text": "Compare <a href=\"/pricing\">our pricing page</a> with <a href=\"https://trendspider.com/pricing/\">TrendSpider&#x27;s pricing</a> and review the actual tools, data and platform costs you would use. We keep the plan options and active offers in one place."
+        },
+        {
+          "type": "p",
+          "text": "If you prefer TradingView, our suite extends the workspace you already know. If your priority is standalone scanning and research, review <a href=\"https://trendspider.com/pricing/\">TrendSpider&#x27;s current plans</a>."
+        },
+        {
+          "type": "link",
+          "label": "View ChartPrime Pricing",
+          "href": "/pricing"
+        }
+      ]
+    }
+  ],
+  "onPage": [
+    {
+      "label": "Overview",
+      "id": "overview"
+    },
+    {
+      "id": "comparison",
+      "label": "Compare features"
+    },
+    {
+      "id": "get-more-out-of-your-tradingview-charts",
+      "label": "TradingView tools"
+    },
+    {
+      "id": "chartprime-vs-trendspider-pricing-and-value",
+      "label": "Pricing and value"
+    },
+    {
+      "id": "faq",
+      "label": "FAQs"
+    }
+  ],
+  "featureLink": "Compare Features",
+  "faq": [
+    {
+      "question": "Is ChartPrime the same as TrendSpider?",
+      "answer": [
+        "No. We provide proprietary TradingView indicators alongside our charting platform, MarketStream, and our separate automation product, Prime Automation. TrendSpider operates a standalone trading and market research platform."
+      ]
+    },
+    {
+      "question": "Does TrendSpider work inside TradingView?",
+      "answer": [
+        "TrendSpider&#x27;s proprietary analysis tools primarily operate within its own charting platform. We designed our core indicator suite for TradingView, so you can keep your existing chart layouts and workflows."
+      ]
+    },
+    {
+      "question": "Is ChartPrime a TrendSpider alternative?",
+      "answer": [
+        "Yes. If you prefer TradingView, our indicator suite offers an alternative workflow for technical analysis, signals and momentum. MarketStream and Prime Automation provide separate charting and automation options."
+      ]
+    },
+    {
+      "question": "Is ChartPrime or TrendSpider better for day trading?",
+      "answer": [
+        "If you prefer TradingView for day trading, our toolkit gives you integrated signals, momentum analysis and automated price levels that you can combine with native VWAP. TrendSpider offers <a href=\"/use-cases/day-trading\">day trading</a> tools within its independent charting and research platform."
+      ]
+    },
+    {
+      "question": "Can I use ChartPrime for swing trading?",
+      "answer": [
+        "Yes. We offer trend indicators, divergence detection, support and resistance, liquidity analysis and market structure tools that traders can apply to multi-day trading setups."
+      ]
+    },
+    {
+      "question": "Does ChartPrime have its own charting platform?",
+      "answer": [
+        "Yes. MarketStream is our dedicated charting and trading platform. It provides market analysis, AI-powered indicator creation and chart-based trading capabilities. MarketStream access is included with ChartPrime plans, with features varying by subscription tier."
+      ]
+    },
+    {
+      "question": "Does ChartPrime offer automated trading?",
+      "answer": [
+        "Yes. Prime Automation extends the ChartPrime ecosystem with automated strategy development and trading bot deployment. Access and capabilities depend on the selected product or subscription."
+      ]
+    },
+    {
+      "question": "Does ChartPrime offer trading education?",
+      "answer": [
+        "Yes. We provide five expert-led strategy sessions each week, daily market insights and a private trading community. Eligible subscription tiers also include additional technical analysis classes."
+      ]
+    },
+    {
+      "question": "Does ChartPrime guarantee better trading results than TrendSpider?",
+      "answer": [
+        "No. Neither ChartPrime nor TrendSpider can guarantee profitable trades. Trading results depend on market conditions, strategy, risk management and individual trading decisions."
+      ]
+    }
+  ],
+  "closing": {
+    "title": "Choose the Tools That Fit Your Trading Workflow",
+    "body": [
+      "Get more from your charts with powerful technical indicators, automated market analysis, AI-powered tools and expert-led trading education.",
+      "Compare our four plans and choose the toolkit that fits your existing charts and analysis."
+    ],
+    "legal": "Trading involves risk. ChartPrime provides technical analysis software and educational information, not personalized investment advice. Past performance does not guarantee future results."
+  }
+}
