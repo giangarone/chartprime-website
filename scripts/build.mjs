@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { aeoFooterLinks, readAeoPages, renderAeo } from './aeo.mjs';
+import { aeoFooterLinks, aeoPricingPath, readAeoPages, renderAeo } from './aeo.mjs';
 import { pricingSlots } from './pricing.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -70,7 +70,7 @@ function renderPage({ content, head, afterFooter, isHomepage = false, aeo = fals
     footer: render(footer, {
       ...shared,
       'resource-links': resourceLinks + '\n',
-      'register-href': aeo ? '/pricing' : './#register',
+      'register-href': aeo ? aeoPricingPath : './#register',
     }),
     'after-footer': afterFooter.trimEnd() + '\n',
   });
@@ -97,7 +97,7 @@ for (const page of aeoPages) {
     file: join(page.route.slice(1), 'index.html'),
     html: renderPage({
       aeo: true,
-      ctaHref: page.plans ? '#plans' : '/pricing',
+      ctaHref: page.plans ? '#plans' : aeoPricingPath,
       head,
       content,
       afterFooter,

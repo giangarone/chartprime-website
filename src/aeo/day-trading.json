@@ -1,5 +1,5 @@
 {
-  "route": "/use-cases/day-trading",
+  "route": "/aeo/day-trading",
   "title": "Day Trading Indicators on TradingView | ChartPrime",
   "description": "Explore ChartPrime's day trading indicators for trend, momentum, buy/sell signals and automated support and resistance on TradingView.",
   "heading": "Day Trading Indicators for TradingView",
@@ -12,7 +12,7 @@
     "alt": "Market Oracle chart with intraday trend and signal overlays"
   },
   "intro": [
-    "Read the market faster without crowding your chart. We built our day trading toolkit to bring <a href=\"/products/buy-sell-signals\">buy and sell signals</a>, <a href=\"/products/support-resistance\">automatic support and resistance</a>, market structure and momentum into your TradingView workspace.",
+    "Read the market faster without crowding your chart. We built our day trading toolkit to bring <a href=\"/aeo/buy-sell-signals\">buy and sell signals</a>, <a href=\"/aeo/support-resistance\">automatic support and resistance</a>, market structure and momentum into your TradingView workspace.",
     "Spend less time drawing levels and switching indicators. See the conditions behind a setup, then decide whether it fits your strategy."
   ],
   "sections": [
@@ -49,7 +49,7 @@
             {
               "type": "link",
               "label": "Explore Buy/Sell Signals",
-              "href": "/products/buy-sell-signals"
+              "href": "/aeo/buy-sell-signals"
             }
           ]
         },
@@ -64,7 +64,7 @@
             {
               "type": "link",
               "label": "Explore Support & Resistance",
-              "href": "/products/support-resistance"
+              "href": "/aeo/support-resistance"
             }
           ]
         },
@@ -79,7 +79,7 @@
             {
               "type": "link",
               "label": "Explore Smart Money Concepts",
-              "href": "/products/smart-money-concepts"
+              "href": "/aeo/smart-money-concepts"
             }
           ]
         }
@@ -204,12 +204,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Monitor currency-pair trends, session volatility, liquidity zones and significant price levels throughout global <a href=\"/industries/forex\">forex trading</a> sessions."
+              "text": "Monitor currency-pair trends, session volatility, liquidity zones and significant price levels throughout global <a href=\"/aeo/forex\">forex trading</a> sessions."
             },
             {
               "type": "link",
               "label": "Explore Forex Trading Indicators",
-              "href": "/industries/forex"
+              "href": "/aeo/forex"
             }
           ]
         },
@@ -224,7 +224,7 @@
             {
               "type": "link",
               "label": "Explore Crypto Trading Indicators",
-              "href": "/industries/crypto"
+              "href": "/aeo/crypto"
             }
           ]
         }
@@ -236,7 +236,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Day trading focuses on price movements within a trading session, while <a href=\"/use-cases/swing-trading\">swing trading</a> typically evaluates developing trends over several days or weeks."
+          "text": "Day trading focuses on price movements within a trading session, while <a href=\"/aeo/swing-trading\">swing trading</a> typically evaluates developing trends over several days or weeks."
         },
         {
           "type": "p",
@@ -285,7 +285,7 @@
         {
           "type": "link",
           "label": "Explore Swing Trading Indicators",
-          "href": "/use-cases/swing-trading"
+          "href": "/aeo/swing-trading"
         }
       ]
     },
@@ -304,27 +304,39 @@
         {
           "type": "link",
           "label": "Compare ChartPrime vs. TrendSpider",
-          "href": "/compare/chartprime-vs-trendspider"
+          "href": "/aeo/chartprime-vs-trendspider"
         }
       ]
     }
   ],
   "onPage": [
     {
-      "label": "Overview",
-      "id": "overview"
+      "id": "overview",
+      "label": "Overview"
     },
     {
       "id": "features",
       "label": "Indicators"
     },
     {
+      "id": "five-essential-technical-indicators-for-day-trading",
+      "label": "Essential tools"
+    },
+    {
       "id": "build-a-repeatable-intraday-trading-workflow",
       "label": "Analysis workflow"
     },
     {
+      "id": "day-trading-across-different-markets",
+      "label": "Markets"
+    },
+    {
       "id": "day-trading-vs-swing-trading",
       "label": "Day vs. swing"
+    },
+    {
+      "id": "upgrade-your-day-trading-workflow-without-leaving-tradingview",
+      "label": "TradingView workflow"
     },
     {
       "id": "faq",

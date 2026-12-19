@@ -124,33 +124,7 @@
     radial-gradient(ellipse at 92% 97%, rgb(var(--aeo-accent) / .12), transparent 44%),
     #0a0b12;
   border-bottom: 1px solid var(--aeo-line);
-  padding-block: clamp(30px, 3.6vw, 60px) clamp(48px, 5.3vw, 82px);
-}
-
-.aeo-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .45rem .7rem;
-  margin-bottom: clamp(23px, 2.8vw, 48px);
-  color: var(--aeo-muted);
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .004em;
-}
-
-.aeo-breadcrumb a {
-  color: var(--aeo-muted-strong);
-  text-decoration: none;
-}
-
-.aeo-breadcrumb a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-
-.aeo-breadcrumb [aria-hidden] {
-  color: #7b879d;
+  padding-block: clamp(40px, 5vw, 76px) clamp(48px, 5.3vw, 82px);
 }
 
 .aeo-hero-grid {
@@ -301,8 +275,11 @@
 }
 
 .aeo-rail ul {
+  max-height: calc(100dvh - 148px);
+  overflow: auto;
   margin: 0;
-  padding: 0;
+  padding: 3px;
+  scrollbar-width: thin;
   list-style: none;
 }
 
@@ -317,12 +294,17 @@
 }
 
 .aeo-rail li a:hover,
-.aeo-page:has(#overview:target) .aeo-rail a[href="#overview"],
-.aeo-page:has(#features:target) .aeo-rail a[href="#features"],
-.aeo-page:has(#comparison:target) .aeo-rail a[href="#comparison"],
-.aeo-page:has(#faq:target) .aeo-rail a[href="#faq"] {
+.aeo-rail a[aria-current="location"] {
   background: #151c2c;
   color: var(--aeo-blue);
+}
+
+.aeo-rail a[aria-current="location"] {
+  box-shadow: inset 0 0 0 1px #39496a;
+}
+
+.aeo-rail a:focus-visible {
+  outline-offset: -2px;
 }
 
 .aeo-section {
@@ -978,8 +960,12 @@
   }
 
   .aeo-rail {
-    position: static;
-    margin: 0 0 1.5rem;
+    z-index: 2;
+    top: 76px;
+    margin: 0 0 1.15rem;
+    padding-block: 6px;
+    border-bottom: 1px solid var(--aeo-line);
+    background: var(--aeo-bg);
   }
 
   .aeo-rail nav {
@@ -988,17 +974,22 @@
   }
 
   .aeo-rail p {
-    margin-left: 0;
+    display: none;
   }
 
   .aeo-rail ul {
     display: flex;
-    flex-wrap: wrap;
     gap: .48rem;
+    max-height: none;
+    white-space: nowrap;
   }
 
   .aeo-rail li a {
     border: 1px solid var(--aeo-line);
+  }
+
+  .aeo-section {
+    scroll-margin-top: 144px;
   }
 }
 

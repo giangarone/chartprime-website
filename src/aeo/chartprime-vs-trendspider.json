@@ -1,5 +1,5 @@
 {
-  "route": "/compare/chartprime-vs-trendspider",
+  "route": "/aeo/chartprime-vs-trendspider",
   "title": "ChartPrime vs TrendSpider: Which Fits Your Workflow?",
   "description": "Compare ChartPrime's TradingView indicators with TrendSpider's standalone charting, scanning, strategy testing and automation platform.",
   "heading": "ChartPrime vs TrendSpider",
@@ -143,7 +143,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Upgrade your technical analysis without switching charting platforms or rebuilding your existing workflow. We bring powerful trading signals, automated <a href=\"/products/support-resistance\">support and resistance</a>, and <a href=\"/products/smart-money-concepts\">Smart Money Concepts</a> directly into your TradingView workspace."
+          "text": "Upgrade your technical analysis without switching charting platforms or rebuilding your existing workflow. We bring powerful trading signals, automated <a href=\"/aeo/support-resistance\">support and resistance</a>, and <a href=\"/aeo/smart-money-concepts\">Smart Money Concepts</a> directly into your TradingView workspace."
         },
         {
           "type": "topic",
@@ -151,12 +151,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Identify potential long and short trading setups with proprietary <a href=\"/products/buy-sell-signals\">buy and sell signals</a> supported by trend and momentum analysis."
+              "text": "Identify potential long and short trading setups with proprietary <a href=\"/aeo/buy-sell-signals\">buy and sell signals</a> supported by trend and momentum analysis."
             },
             {
               "type": "link",
               "label": "Explore Buy/Sell Signals",
-              "href": "/products/buy-sell-signals"
+              "href": "/aeo/buy-sell-signals"
             }
           ]
         },
@@ -171,7 +171,7 @@
             {
               "type": "link",
               "label": "Explore Smart Money Concepts",
-              "href": "/products/smart-money-concepts"
+              "href": "/aeo/smart-money-concepts"
             }
           ]
         },
@@ -186,7 +186,7 @@
             {
               "type": "link",
               "label": "Explore Support & Resistance",
-              "href": "/products/support-resistance"
+              "href": "/aeo/support-resistance"
             }
           ]
         }
@@ -211,7 +211,7 @@
             {
               "type": "link",
               "label": "Explore Day Trading Indicators",
-              "href": "/use-cases/day-trading"
+              "href": "/aeo/day-trading"
             }
           ]
         },
@@ -221,12 +221,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Evaluate multi-day trends, divergences and significant price levels to identify potential <a href=\"/use-cases/swing-trading\">swing trading</a> setups."
+              "text": "Evaluate multi-day trends, divergences and significant price levels to identify potential <a href=\"/aeo/swing-trading\">swing trading</a> setups."
             },
             {
               "type": "link",
               "label": "Explore Swing Trading Indicators",
-              "href": "/use-cases/swing-trading"
+              "href": "/aeo/swing-trading"
             }
           ]
         }
@@ -295,12 +295,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Monitor currency pair trends, identify significant price levels and evaluate potential trading opportunities throughout global <a href=\"/industries/forex\">forex trading</a> sessions."
+              "text": "Monitor currency pair trends, identify significant price levels and evaluate potential trading opportunities throughout global <a href=\"/aeo/forex\">forex trading</a> sessions."
             },
             {
               "type": "link",
               "label": "Explore Forex Trading Indicators",
-              "href": "/industries/forex"
+              "href": "/aeo/forex"
             }
           ]
         }
@@ -316,7 +316,7 @@
         },
         {
           "type": "p",
-          "text": "Compare <a href=\"/pricing\">our pricing page</a> with <a href=\"https://trendspider.com/pricing/\">TrendSpider&#x27;s pricing</a> and review the actual tools, data and platform costs you would use. We keep the plan options and active offers in one place."
+          "text": "Compare <a href=\"/aeo/pricing\">our pricing page</a> with <a href=\"https://trendspider.com/pricing/\">TrendSpider&#x27;s pricing</a> and review the actual tools, data and platform costs you would use. We keep the plan options and active offers in one place."
         },
         {
           "type": "p",
@@ -325,15 +325,15 @@
         {
           "type": "link",
           "label": "View ChartPrime Pricing",
-          "href": "/pricing"
+          "href": "/aeo/pricing"
         }
       ]
     }
   ],
   "onPage": [
     {
-      "label": "Overview",
-      "id": "overview"
+      "id": "overview",
+      "label": "Overview"
     },
     {
       "id": "comparison",
@@ -342,6 +342,18 @@
     {
       "id": "get-more-out-of-your-tradingview-charts",
       "label": "TradingView tools"
+    },
+    {
+      "id": "find-the-right-tools-for-your-trading-style",
+      "label": "Trading styles"
+    },
+    {
+      "id": "go-beyond-indicators-with-the-chartprime-ecosystem",
+      "label": "ChartPrime ecosystem"
+    },
+    {
+      "id": "trade-across-markets-with-chartprime",
+      "label": "Markets"
     },
     {
       "id": "chartprime-vs-trendspider-pricing-and-value",
@@ -375,7 +387,7 @@
     {
       "question": "Is ChartPrime or TrendSpider better for day trading?",
       "answer": [
-        "If you prefer TradingView for day trading, our toolkit gives you integrated signals, momentum analysis and automated price levels that you can combine with native VWAP. TrendSpider offers <a href=\"/use-cases/day-trading\">day trading</a> tools within its independent charting and research platform."
+        "If you prefer TradingView for day trading, our toolkit gives you integrated signals, momentum analysis and automated price levels that you can combine with native VWAP. TrendSpider offers <a href=\"/aeo/day-trading\">day trading</a> tools within its independent charting and research platform."
       ]
     },
     {

@@ -1,5 +1,5 @@
 {
-  "route": "/industries/forex",
+  "route": "/aeo/forex",
   "title": "Forex Indicators on TradingView | ChartPrime",
   "description": "Analyze currency pairs with ChartPrime's TradingView indicators for trend, support and resistance, liquidity, market structure and momentum.",
   "heading": "Forex Trading Indicators for TradingView",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Forex trading indicators are technical analysis tools that use currency-pair price data to identify trends, momentum, <a href=\"/products/support-resistance\">support and resistance</a>, market structure and potential trading opportunities."
+          "text": "Forex trading indicators are technical analysis tools that use currency-pair price data to identify trends, momentum, <a href=\"/aeo/support-resistance\">support and resistance</a>, market structure and potential trading opportunities."
         },
         {
           "type": "p",
@@ -49,7 +49,7 @@
             {
               "type": "link",
               "label": "Explore Buy/Sell Signals",
-              "href": "/products/buy-sell-signals"
+              "href": "/aeo/buy-sell-signals"
             }
           ]
         },
@@ -64,7 +64,7 @@
             {
               "type": "link",
               "label": "Explore Support & Resistance",
-              "href": "/products/support-resistance"
+              "href": "/aeo/support-resistance"
             }
           ]
         },
@@ -79,7 +79,7 @@
             {
               "type": "link",
               "label": "Explore Smart Money Concepts",
-              "href": "/products/smart-money-concepts"
+              "href": "/aeo/smart-money-concepts"
             }
           ]
         }
@@ -250,7 +250,7 @@
             {
               "type": "link",
               "label": "Explore Day Trading Indicators",
-              "href": "/use-cases/day-trading"
+              "href": "/aeo/day-trading"
             }
           ]
         },
@@ -265,7 +265,7 @@
             {
               "type": "link",
               "label": "Explore Swing Trading Indicators",
-              "href": "/use-cases/swing-trading"
+              "href": "/aeo/swing-trading"
             }
           ]
         }
@@ -320,32 +320,48 @@
         },
         {
           "type": "p",
-          "text": "Compare ChartPrime with LuxAlgo across <a href=\"/products/smart-money-concepts\">Smart Money Concepts</a>, market structure indicators, technical signals and complementary trading tools."
+          "text": "Compare ChartPrime with LuxAlgo across <a href=\"/aeo/smart-money-concepts\">Smart Money Concepts</a>, market structure indicators, technical signals and complementary trading tools."
         },
         {
           "type": "link",
           "label": "Compare ChartPrime vs. LuxAlgo",
-          "href": "/compare/chartprime-vs-luxalgo"
+          "href": "/aeo/chartprime-vs-luxalgo"
         }
       ]
     }
   ],
   "onPage": [
     {
-      "label": "Overview",
-      "id": "overview"
+      "id": "overview",
+      "label": "Overview"
     },
     {
       "id": "features",
       "label": "Indicators"
     },
     {
+      "id": "technical-analysis-tools-built-for-forex-traders",
+      "label": "Forex analysis tools"
+    },
+    {
       "id": "analyze-forex-across-global-trading-sessions",
       "label": "Forex sessions"
     },
     {
+      "id": "analyze-your-preferred-forex-currency-pairs",
+      "label": "Currency pairs"
+    },
+    {
+      "id": "forex-indicators-for-your-trading-style",
+      "label": "Trading styles"
+    },
+    {
       "id": "build-a-repeatable-forex-analysis-workflow",
       "label": "Analysis workflow"
+    },
+    {
+      "id": "get-more-from-your-forex-charts",
+      "label": "Compare platforms"
     },
     {
       "id": "faq",

@@ -19,6 +19,6 @@ To add another root-level page, create a folder under `src/pages/` with the thre
 
 ## Edit the AEO pages
 
-The ten pages use the copy and metadata in [`src/aeo/`](src/aeo/) and share [`scripts/aeo.mjs`](scripts/aeo.mjs) and [`css/aeo.css`](css/aeo.css). The build writes each route as a directory index, so `/use-cases/day-trading` comes from `use-cases/day-trading/index.html`. Commit the generated route files with the source changes.
+The ten pages use the copy and metadata in [`src/aeo/`](src/aeo/) and share [`scripts/aeo.mjs`](scripts/aeo.mjs) and [`css/aeo.css`](css/aeo.css). The build puts every page under [`aeo/`](aeo/). Each page is a directory index, so `/aeo/day-trading` comes from `aeo/day-trading/index.html`. Commit the generated route files with the source changes.
 
 Serve the repository root with a static HTTP server to preview the pages and their shared assets. The pricing page uses the standard rates in [`src/aeo/pricing.json`](src/aeo/pricing.json) and sends visitors to the live ChartPrime signup entry.

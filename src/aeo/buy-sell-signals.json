@@ -1,5 +1,5 @@
 {
-  "route": "/products/buy-sell-signals",
+  "route": "/aeo/buy-sell-signals",
   "title": "Buy/Sell Signal Indicators for TradingView | ChartPrime",
   "description": "Understand ChartPrime's technical-analysis buy and sell signals on TradingView and combine them with trend, price structure and momentum.",
   "heading": "Buy and Sell Signal Indicators for TradingView",
@@ -12,7 +12,7 @@
     "alt": "ChartPrime signals plotted alongside price action"
   },
   "intro": [
-    "A buy or sell arrow is a starting point, not a complete strategy. Our signal indicators highlight potential bullish and bearish conditions on TradingView. Read each signal alongside trend, market structure, <a href=\"/products/support-resistance\">support and resistance</a>, and momentum.",
+    "A buy or sell arrow is a starting point, not a complete strategy. Our signal indicators highlight potential bullish and bearish conditions on TradingView. Read each signal alongside trend, market structure, <a href=\"/aeo/support-resistance\">support and resistance</a>, and momentum.",
     "See the conditions behind the signal before deciding whether it belongs in your trading plan."
   ],
   "sections": [
@@ -122,7 +122,7 @@
         {
           "type": "link",
           "label": "Explore Support & Resistance",
-          "href": "/products/support-resistance"
+          "href": "/aeo/support-resistance"
         }
       ]
     },
@@ -136,12 +136,12 @@
         },
         {
           "type": "p",
-          "text": "Our <a href=\"/products/smart-money-concepts\">Smart Money Concepts</a> indicators help you understand how technical signals relate to broader price action and market structure."
+          "text": "Our <a href=\"/aeo/smart-money-concepts\">Smart Money Concepts</a> indicators help you understand how technical signals relate to broader price action and market structure."
         },
         {
           "type": "link",
           "label": "Explore Smart Money Concepts",
-          "href": "/products/smart-money-concepts"
+          "href": "/aeo/smart-money-concepts"
         }
       ]
     },
@@ -199,7 +199,7 @@
             {
               "type": "link",
               "label": "Explore Day Trading Indicators",
-              "href": "/use-cases/day-trading"
+              "href": "/aeo/day-trading"
             }
           ]
         },
@@ -214,7 +214,7 @@
             {
               "type": "link",
               "label": "Explore Swing Trading Indicators",
-              "href": "/use-cases/swing-trading"
+              "href": "/aeo/swing-trading"
             }
           ]
         }
@@ -239,7 +239,7 @@
             {
               "type": "link",
               "label": "Explore Crypto Trading Indicators",
-              "href": "/industries/crypto"
+              "href": "/aeo/crypto"
             }
           ]
         }
@@ -301,15 +301,15 @@
         {
           "type": "link",
           "label": "Compare ChartPrime vs. LuxAlgo",
-          "href": "/compare/chartprime-vs-luxalgo"
+          "href": "/aeo/chartprime-vs-luxalgo"
         }
       ]
     }
   ],
   "onPage": [
     {
-      "label": "Overview",
-      "id": "overview"
+      "id": "overview",
+      "label": "Overview"
     },
     {
       "id": "features",
@@ -320,8 +320,28 @@
       "label": "Buy and sell setups"
     },
     {
+      "id": "give-every-trading-signal-more-context",
+      "label": "Price levels"
+    },
+    {
+      "id": "combine-trading-signals-with-smart-money-concepts",
+      "label": "Smart Money Concepts"
+    },
+    {
       "id": "how-to-read-chartprime-s-buy-and-sell-signals",
       "label": "How to read signals"
+    },
+    {
+      "id": "trading-signals-for-your-trading-strategy",
+      "label": "Trading styles"
+    },
+    {
+      "id": "find-trading-signals-across-markets",
+      "label": "Markets"
+    },
+    {
+      "id": "why-choose-chartprime-for-tradingview-signals",
+      "label": "Why ChartPrime"
     },
     {
       "id": "faq",

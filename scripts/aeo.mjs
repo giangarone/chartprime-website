@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 
 const origin = 'https://chartprime.com';
-const pricingPath = '/pricing';
+export const aeoPricingPath = '/aeo/pricing';
 const checkIcon = '<img src="/images/check-blue.svg" width="16" height="16" alt="">';
 const forwardIcon = '<img src="/images/arrow-right.svg" width="20" height="20" alt="">';
 const chevron = '<img src="/images/chevron.svg" width="17" height="17" alt="">';
@@ -12,9 +12,9 @@ const money = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 2,
 });
 const toolImages = {
-  '/products/buy-sell-signals': 'feature-signals-p-500.webp',
-  '/products/support-resistance': 'feature-support-resistance-p-500.webp',
-  '/products/smart-money-concepts': 'feature-smart-money-concepts-p-500.webp',
+  '/aeo/buy-sell-signals': 'feature-signals-p-500.webp',
+  '/aeo/support-resistance': 'feature-support-resistance-p-500.webp',
+  '/aeo/smart-money-concepts': 'feature-smart-money-concepts-p-500.webp',
 };
 
 function escape(value) {
@@ -28,7 +28,7 @@ export function readAeoPages(directory) {
     .filter(file => file.endsWith('.json'))
     .map(file => {
       const page = JSON.parse(readFileSync(new URL(file, directory), 'utf8'));
-      if (!/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(page.route) || routes.has(page.route)) {
+      if (!/^\/aeo\/[a-z0-9-]+$/.test(page.route) || routes.has(page.route)) {
         throw new Error(`Invalid or duplicate route in ${file}: ${page.route}`);
       }
       routes.add(page.route);
@@ -37,14 +37,8 @@ export function readAeoPages(directory) {
     .sort((a, b) => a.route.localeCompare(b.route));
 }
 
-function primaryLink(label, href = pricingPath) {
+function primaryLink(label, href = aeoPricingPath) {
   return `<a class="n-cta-btn aeo-primary" href="${href}"><span>${escape(label)}</span>${forwardIcon}</a>`;
-}
-
-function breadcrumbs(page) {
-  return `<nav class="aeo-breadcrumb" aria-label="Breadcrumb">
-    <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">${escape(page.label)}</span>
-  </nav>`;
 }
 
 function renderFaq(items) {
@@ -149,7 +143,6 @@ function renderEditorial(page) {
   return `<main id="main-content" class="aeo-page aeo-page--${page.family}" tabindex="-1">
   <header class="aeo-hero">
     <div class="aeo-shell">
-      ${breadcrumbs(page)}
       <div class="aeo-hero-grid">
         <div class="aeo-hero-copy">
           <h1>${escape(page.heading)}</h1>
@@ -221,7 +214,6 @@ function renderPricing(page) {
   return `<main id="main-content" class="aeo-page aeo-page--pricing" tabindex="-1">
   <header class="aeo-hero aeo-pricing-hero">
     <div class="aeo-shell">
-      ${breadcrumbs(page)}
       <div class="aeo-pricing-intro">
         <h1>${escape(page.heading)}</h1>
         <p>${escape(page.intro)}</p>
@@ -261,7 +253,6 @@ function pageHead(page) {
         description: page.description,
         url,
         isPartOf: { '@id': `${origin}/#website` },
-        breadcrumb: { '@id': `${url}#breadcrumb` },
         ...(page.faq && {
           mainEntity: page.faq.map(item => ({
             '@type': 'Question',
@@ -269,14 +260,6 @@ function pageHead(page) {
             acceptedAnswer: { '@type': 'Answer', text: item.answer.map(p => `<p>${p}</p>`).join('') },
           })),
         }),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${url}#breadcrumb`,
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-          { '@type': 'ListItem', position: 2, name: page.label, item: url },
-        ],
       },
     ],
   };
@@ -302,7 +285,8 @@ export function renderAeo(page) {
   return {
     head: pageHead(page),
     content: page.plans ? renderPricing(page) : renderEditorial(page),
-    'after-footer': '  <script src="/js/site-ui.js"></script>',
+    'after-footer': '  <script src="/js/site-ui.js"></script>' +
+      (page.sections ? '\n  <script src="/js/aeo-rail.js"></script>' : ''),
   };
 }
 
