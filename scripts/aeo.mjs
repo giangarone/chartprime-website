@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 
 const origin = 'https://chartprime.com';
-export const aeoPricingPath = '/aeo/pricing';
+export const aeoPricingPath = '/pricing';
 const checkIcon = '<img src="/images/check-blue.svg" width="16" height="16" alt="">';
 const forwardIcon = '<img src="/images/arrow-right.svg" width="20" height="20" alt="">';
 const chevron = '<img src="/images/chevron.svg" width="17" height="17" alt="">';
@@ -12,9 +12,9 @@ const money = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 2,
 });
 const toolImages = {
-  '/aeo/buy-sell-signals': 'feature-signals-p-500.webp',
-  '/aeo/support-resistance': 'feature-support-resistance-p-500.webp',
-  '/aeo/smart-money-concepts': 'feature-smart-money-concepts-p-500.webp',
+  '/products/buy-sell-signals': 'feature-signals-p-500.webp',
+  '/products/support-resistance': 'feature-support-resistance-p-500.webp',
+  '/products/smart-money-concepts': 'feature-smart-money-concepts-p-500.webp',
 };
 
 function escape(value) {
@@ -28,7 +28,7 @@ export function readAeoPages(directory) {
     .filter(file => file.endsWith('.json'))
     .map(file => {
       const page = JSON.parse(readFileSync(new URL(file, directory), 'utf8'));
-      if (!/^\/aeo\/[a-z0-9-]+$/.test(page.route) || routes.has(page.route)) {
+      if (!/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(page.route) || routes.has(page.route)) {
         throw new Error(`Invalid or duplicate route in ${file}: ${page.route}`);
       }
       routes.add(page.route);

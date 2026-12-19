@@ -1,5 +1,5 @@
 {
-  "route": "/aeo/smart-money-concepts",
+  "route": "/products/smart-money-concepts",
   "title": "Smart Money Concepts Indicator | ChartPrime",
   "description": "Explore ChartPrime's Smart Money Concepts indicators for TradingView, including market structure, BOS, CHoCH and liquidity-zone analysis.",
   "heading": "Smart Money Concepts (SMC) Indicators for TradingView",
@@ -30,7 +30,7 @@
         },
         {
           "type": "p",
-          "text": "You can combine SMC analysis with momentum, trend identification and <a href=\"/aeo/support-resistance\">support and resistance indicators</a> to build a more comprehensive view of market conditions."
+          "text": "You can combine SMC analysis with momentum, trend identification and <a href=\"/products/support-resistance\">support and resistance indicators</a> to build a more comprehensive view of market conditions."
         }
       ]
     },
@@ -176,7 +176,7 @@
         {
           "type": "link",
           "label": "Explore Support & Resistance Indicators",
-          "href": "/aeo/support-resistance"
+          "href": "/products/support-resistance"
         }
       ]
     },
@@ -191,7 +191,7 @@
         {
           "type": "link",
           "label": "Explore Buy/Sell Signals",
-          "href": "/aeo/buy-sell-signals"
+          "href": "/products/buy-sell-signals"
         }
       ]
     },
@@ -214,7 +214,7 @@
             {
               "type": "link",
               "label": "Explore Forex Indicators",
-              "href": "/aeo/forex"
+              "href": "/industries/forex"
             }
           ]
         },
@@ -229,7 +229,7 @@
             {
               "type": "link",
               "label": "Explore Crypto Indicators",
-              "href": "/aeo/crypto"
+              "href": "/industries/crypto"
             }
           ]
         }
@@ -253,12 +253,12 @@
             },
             {
               "type": "p",
-              "text": "Combine Smart Money Concepts with our trend and momentum indicators to develop a more comprehensive approach to <a href=\"/aeo/swing-trading\">swing trading</a>."
+              "text": "Combine Smart Money Concepts with our trend and momentum indicators to develop a more comprehensive approach to <a href=\"/use-cases/swing-trading\">swing trading</a>."
             },
             {
               "type": "link",
               "label": "Explore Swing Trading Indicators",
-              "href": "/aeo/swing-trading"
+              "href": "/use-cases/swing-trading"
             }
           ]
         }
@@ -363,7 +363,7 @@
         {
           "type": "link",
           "label": "Compare ChartPrime vs. LuxAlgo",
-          "href": "/aeo/chartprime-vs-luxalgo"
+          "href": "/compare/chartprime-vs-luxalgo"
         }
       ]
     }

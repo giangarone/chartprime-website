@@ -1,5 +1,5 @@
 {
-  "route": "/aeo/support-resistance",
+  "route": "/products/support-resistance",
   "title": "Auto Support and Resistance Indicator | ChartPrime",
   "description": "Automatically identify support and resistance levels on TradingView with ChartPrime. Visualize key price zones, liquidity and market structure.",
   "heading": "Automatic Support and Resistance Indicator for TradingView",
@@ -129,12 +129,12 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Support and resistance provide valuable context, but price levels alone don&#x27;t tell the entire story. Combine our automatically plotted zones with <a href=\"/aeo/buy-sell-signals\">buy and sell signals</a>, trend analysis and momentum indicators to evaluate potential setups from multiple perspectives."
+          "text": "Support and resistance provide valuable context, but price levels alone don&#x27;t tell the entire story. Combine our automatically plotted zones with <a href=\"/products/buy-sell-signals\">buy and sell signals</a>, trend analysis and momentum indicators to evaluate potential setups from multiple perspectives."
         },
         {
           "type": "link",
           "label": "Explore Buy/Sell Signals",
-          "href": "/aeo/buy-sell-signals"
+          "href": "/products/buy-sell-signals"
         }
       ]
     },
@@ -148,12 +148,12 @@
         },
         {
           "type": "p",
-          "text": "Our <a href=\"/aeo/smart-money-concepts\">Smart Money Concepts</a> tools complement support and resistance analysis by helping you understand how significant price levels fit into broader market structure."
+          "text": "Our <a href=\"/products/smart-money-concepts\">Smart Money Concepts</a> tools complement support and resistance analysis by helping you understand how significant price levels fit into broader market structure."
         },
         {
           "type": "link",
           "label": "Explore Smart Money Concepts",
-          "href": "/aeo/smart-money-concepts"
+          "href": "/products/smart-money-concepts"
         }
       ]
     },
@@ -176,7 +176,7 @@
             {
               "type": "link",
               "label": "Explore Day Trading Indicators",
-              "href": "/aeo/day-trading"
+              "href": "/use-cases/day-trading"
             }
           ]
         },
@@ -186,12 +186,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Identify significant daily and weekly price levels to evaluate developing trends, pullbacks and potential multi-<a href=\"/aeo/day-trading\">day trading</a> setups. Use broader market structure to put shorter-term price movements into perspective."
+              "text": "Identify significant daily and weekly price levels to evaluate developing trends, pullbacks and potential multi-<a href=\"/use-cases/day-trading\">day trading</a> setups. Use broader market structure to put shorter-term price movements into perspective."
             },
             {
               "type": "link",
               "label": "Explore Swing Trading Indicators",
-              "href": "/aeo/swing-trading"
+              "href": "/use-cases/swing-trading"
             }
           ]
         }
@@ -216,7 +216,7 @@
             {
               "type": "link",
               "label": "Explore Forex Trading Indicators",
-              "href": "/aeo/forex"
+              "href": "/industries/forex"
             }
           ]
         }
@@ -282,7 +282,7 @@
         {
           "type": "link",
           "label": "Compare ChartPrime vs. TrendSpider",
-          "href": "/aeo/chartprime-vs-trendspider"
+          "href": "/compare/chartprime-vs-trendspider"
         }
       ]
     }

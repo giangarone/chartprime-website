@@ -1,5 +1,5 @@
 {
-  "route": "/aeo/crypto",
+  "route": "/industries/crypto",
   "title": "Crypto Trading Indicators on TradingView | ChartPrime",
   "description": "Use ChartPrime's crypto indicators on TradingView to analyze market structure, liquidity zones, technical signals and momentum across crypto charts.",
   "heading": "Crypto Trading Indicators for TradingView",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Crypto trading indicators are technical analysis tools that use cryptocurrency price and available volume data to identify trends, momentum, <a href=\"/aeo/support-resistance\">support and resistance</a>, market structure and potential trading opportunities."
+          "text": "Crypto trading indicators are technical analysis tools that use cryptocurrency price and available volume data to identify trends, momentum, <a href=\"/products/support-resistance\">support and resistance</a>, market structure and potential trading opportunities."
         },
         {
           "type": "p",
@@ -49,7 +49,7 @@
             {
               "type": "link",
               "label": "Explore Smart Money Concepts",
-              "href": "/aeo/smart-money-concepts"
+              "href": "/products/smart-money-concepts"
             }
           ]
         },
@@ -64,7 +64,7 @@
             {
               "type": "link",
               "label": "Explore Support & Resistance",
-              "href": "/aeo/support-resistance"
+              "href": "/products/support-resistance"
             }
           ]
         },
@@ -79,7 +79,7 @@
             {
               "type": "link",
               "label": "Explore Buy/Sell Signals",
-              "href": "/aeo/buy-sell-signals"
+              "href": "/products/buy-sell-signals"
             }
           ]
         }
@@ -161,7 +161,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "<a href=\"/aeo/smart-money-concepts\">Smart Money Concepts</a> (SMC) provide a structured approach to evaluating cryptocurrency price action through market structure, liquidity and price imbalances."
+          "text": "<a href=\"/products/smart-money-concepts\">Smart Money Concepts</a> (SMC) provide a structured approach to evaluating cryptocurrency price action through market structure, liquidity and price imbalances."
         },
         {
           "type": "p",
@@ -260,7 +260,7 @@
             {
               "type": "link",
               "label": "Explore Day Trading Indicators",
-              "href": "/aeo/day-trading"
+              "href": "/use-cases/day-trading"
             }
           ]
         },
@@ -270,12 +270,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Identify broader cryptocurrency trends, significant daily and weekly price levels, and developing momentum divergences across multi-<a href=\"/aeo/day-trading\">day trading</a> setups."
+              "text": "Identify broader cryptocurrency trends, significant daily and weekly price levels, and developing momentum divergences across multi-<a href=\"/use-cases/day-trading\">day trading</a> setups."
             },
             {
               "type": "link",
               "label": "Explore Swing Trading Indicators",
-              "href": "/aeo/swing-trading"
+              "href": "/use-cases/swing-trading"
             }
           ]
         }
@@ -398,7 +398,7 @@
         {
           "type": "link",
           "label": "Compare ChartPrime vs. LuxAlgo",
-          "href": "/aeo/chartprime-vs-luxalgo"
+          "href": "/compare/chartprime-vs-luxalgo"
         }
       ]
     }

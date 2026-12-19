@@ -1,5 +1,5 @@
 {
-  "route": "/aeo/chartprime-vs-luxalgo",
+  "route": "/compare/chartprime-vs-luxalgo",
   "title": "ChartPrime vs LuxAlgo: Indicator Comparison | ChartPrime",
   "description": "Compare ChartPrime and LuxAlgo for TradingView indicators, charting, technical analysis, strategy tools and subscription considerations.",
   "heading": "ChartPrime vs LuxAlgo",
@@ -158,7 +158,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Go beyond individual trading indicators with our complementary technical analysis tools. Combine <a href=\"/aeo/buy-sell-signals\">buy and sell signals</a>, automated price levels and <a href=\"/aeo/smart-money-concepts\">Smart Money Concepts</a> to evaluate trading opportunities from multiple perspectives within TradingView."
+          "text": "Go beyond individual trading indicators with our complementary technical analysis tools. Combine <a href=\"/products/buy-sell-signals\">buy and sell signals</a>, automated price levels and <a href=\"/products/smart-money-concepts\">Smart Money Concepts</a> to evaluate trading opportunities from multiple perspectives within TradingView."
         },
         {
           "type": "topic",
@@ -171,7 +171,7 @@
             {
               "type": "link",
               "label": "Explore Buy/Sell Signals",
-              "href": "/aeo/buy-sell-signals"
+              "href": "/products/buy-sell-signals"
             }
           ]
         },
@@ -186,7 +186,7 @@
             {
               "type": "link",
               "label": "Explore Support & Resistance",
-              "href": "/aeo/support-resistance"
+              "href": "/products/support-resistance"
             }
           ]
         },
@@ -201,7 +201,7 @@
             {
               "type": "link",
               "label": "Explore Smart Money Concepts",
-              "href": "/aeo/smart-money-concepts"
+              "href": "/products/smart-money-concepts"
             }
           ]
         }
@@ -253,7 +253,7 @@
             {
               "type": "link",
               "label": "Explore Day Trading Indicators",
-              "href": "/aeo/day-trading"
+              "href": "/use-cases/day-trading"
             }
           ]
         },
@@ -263,12 +263,12 @@
           "blocks": [
             {
               "type": "p",
-              "text": "Identify developing trends, momentum divergences and significant price levels to evaluate potential multi-<a href=\"/aeo/day-trading\">day trading</a> setups."
+              "text": "Identify developing trends, momentum divergences and significant price levels to evaluate potential multi-<a href=\"/use-cases/day-trading\">day trading</a> setups."
             },
             {
               "type": "link",
               "label": "Explore Swing Trading Indicators",
-              "href": "/aeo/swing-trading"
+              "href": "/use-cases/swing-trading"
             }
           ]
         }
@@ -342,7 +342,7 @@
             {
               "type": "link",
               "label": "Explore Crypto Trading Indicators",
-              "href": "/aeo/crypto"
+              "href": "/industries/crypto"
             }
           ]
         }
@@ -354,7 +354,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Our Pro plan starts at $67 per month or $489 per year at standard pricing. Pro includes the core indicator suite, MarketStream access, live strategy sessions, market insights and our private community. Plus expands the indicator toolkit; Elite and Ultra add MarketStream order flow capabilities. Compare all four plans on <a href=\"/aeo/pricing\">our pricing page</a>, then review <a href=\"https://www.luxalgo.com/pricing/\">LuxAlgo&#x27;s pricing</a> for equivalent features and billing terms."
+          "text": "Our Pro plan starts at $67 per month or $489 per year at standard pricing. Pro includes the core indicator suite, MarketStream access, live strategy sessions, market insights and our private community. Plus expands the indicator toolkit; Elite and Ultra add MarketStream order flow capabilities. Compare all four plans on <a href=\"/pricing\">our pricing page</a>, then review <a href=\"https://www.luxalgo.com/pricing/\">LuxAlgo&#x27;s pricing</a> for equivalent features and billing terms."
         },
         {
           "type": "p",
@@ -367,7 +367,7 @@
         {
           "type": "link",
           "label": "View ChartPrime Pricing",
-          "href": "/aeo/pricing"
+          "href": "/pricing"
         }
       ]
     }
