@@ -9,7 +9,8 @@
   "visual": {
     "image": "market-dynamics-2.webp",
     "caption": "Market Dynamics",
-    "alt": "Market Dynamics chart with automatic price zones and key levels"
+    "alt": "Market Dynamics chart with automatic price zones and key levels",
+    "aurora": "gold"
   },
   "intro": [
     "Follow currency-pair trends as liquidity and volatility shift from one session to the next. Our forex indicators bring price structure, trend and momentum directly into your TradingView charts.",

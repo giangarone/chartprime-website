@@ -9,7 +9,8 @@
   "visual": {
     "image": "market-dynamics-3.webp",
     "caption": "Market Dynamics",
-    "alt": "Market Dynamics chart with market structure and liquidity overlays"
+    "alt": "Market Dynamics chart with market structure and liquidity overlays",
+    "aurora": "amber"
   },
   "intro": [
     "Crypto doesn&#x27;t close when you step away from your charts. Our TradingView indicators help you map structure, identify potential liquidity zones, track momentum and evaluate bullish or bearish signals as markets move.",

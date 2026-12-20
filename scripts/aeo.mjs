@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 
 const origin = 'https://chartprime.com';
 export const aeoPricingPath = '/pricing';
-const checkIcon = '<img src="/images/check-blue.svg" width="16" height="16" alt="">';
+const checkIcon = '<img src="/images/check-grey.svg" width="16" height="16" alt="">';
 const forwardIcon = '<img src="/images/arrow-right.svg" width="20" height="20" alt="">';
 const chevron = '<img src="/images/chevron.svg" width="17" height="17" alt="">';
 const toolImages = {
@@ -138,6 +138,9 @@ function renderEditorial(page) {
   <header class="aeo-hero">
     <div class="aeo-shell">
       <div class="aeo-hero-grid">
+        <div class="aeo-hero-aurora" data-aurora="${escape(visual.aurora)}" aria-hidden="true">
+          <canvas width="480" height="260"></canvas>
+        </div>
         <div class="aeo-hero-copy">
           <h1>${escape(page.heading)}</h1>
           <p class="aeo-tagline">${escape(page.tagline)}</p>
@@ -226,7 +229,7 @@ export function renderAeo(page, checkout) {
   return {
     head: pageHead(page) + (page.plans
       ? '\n  <link href="/css/pricing.css" rel="stylesheet">\n  <script src="/js/pricing.js" defer></script>'
-      : ''),
+      : '\n  <script src="/js/aurora.js" defer></script>\n  <script src="/js/aeo-aurora.js" defer></script>'),
     content: page.plans
       ? `  <main id="main-content" tabindex="-1">\n${checkout}  </main>`
       : renderEditorial(page),

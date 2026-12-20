@@ -108,6 +108,8 @@
   ]
 }
   </script>
+  <script src="/js/aurora.js" defer></script>
+  <script src="/js/aeo-aurora.js" defer></script>
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <link href="/css/normalize.css" rel="stylesheet" type="text/css">
   <link href="/css/components.css" rel="stylesheet" type="text/css">
@@ -162,6 +164,9 @@
   <header class="aeo-hero">
     <div class="aeo-shell">
       <div class="aeo-hero-grid">
+        <div class="aeo-hero-aurora" data-aurora="azure" aria-hidden="true">
+          <canvas width="480" height="260"></canvas>
+        </div>
         <div class="aeo-hero-copy">
           <h1>ChartPrime vs TrendSpider</h1>
           <p class="aeo-tagline">Keep Your TradingView Charts. Expand Your Trading Toolkit.</p>
@@ -204,21 +209,21 @@
     <table class="aeo-table">
       <thead><tr><th scope="col"><strong>Features &amp; Capabilities</strong></th><th scope="col"><strong>ChartPrime</strong></th><th scope="col"><strong>TrendSpider</strong></th></tr></thead>
       <tbody>
-        <tr><th scope="row">Use proprietary indicators directly within TradingView</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status aeo-table-status--muted">No</span></td></tr>
-        <tr><th scope="row">Access proprietary indicators across two charting platforms</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status aeo-table-status--muted">No</span></td></tr>
-        <tr><th scope="row">Generate buy and sell signals</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Automatically identify support and resistance levels</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Identify market structure and liquidity zones</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Automatically detect chart patterns</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Identify potential trend reversals</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Detect momentum shifts and divergences</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Analyze multiple timeframes</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Scan markets for trading opportunities</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Create custom indicators using AI</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes*</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Automate and deploy trading strategies</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes*</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Configure custom trading alerts</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Access a standalone charting platform</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
-        <tr><th scope="row">Participate in a trading community</th><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-blue.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Use proprietary indicators directly within TradingView</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status aeo-table-status--muted">No</span></td></tr>
+        <tr><th scope="row">Access proprietary indicators across two charting platforms</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status aeo-table-status--muted">No</span></td></tr>
+        <tr><th scope="row">Generate buy and sell signals</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Automatically identify support and resistance levels</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Identify market structure and liquidity zones</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Automatically detect chart patterns</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Identify potential trend reversals</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Detect momentum shifts and divergences</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Analyze multiple timeframes</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Scan markets for trading opportunities</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Create custom indicators using AI</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes*</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Automate and deploy trading strategies</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes*</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Configure custom trading alerts</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Access a standalone charting platform</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
+        <tr><th scope="row">Participate in a trading community</th><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td><td><span class="aeo-table-status"><img src="/images/check-grey.svg" width="16" height="16" alt="">Yes</span></td></tr>
       </tbody>
     </table>
   </div>

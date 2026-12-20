@@ -9,7 +9,8 @@
   "visual": {
     "image": "feature-support-resistance.webp",
     "caption": "Automatic support and resistance",
-    "alt": "ChartPrime indicator plotting support and resistance levels"
+    "alt": "ChartPrime indicator plotting support and resistance levels",
+    "aurora": "indigo"
   },
   "intro": [
     "Stop redrawing the same levels every time you change charts. Our automatic support and resistance indicators map potential price reaction zones in TradingView, so you can focus on how price responds. Add trend, market structure and momentum to assess breakouts, retests and reversals in context.",
