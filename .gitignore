@@ -1,1 +1,14 @@
 .DS_Store
+
+# Local Impeccable installations
+/.agent/skills/impeccable/
+/.agents/skills/impeccable/
+/.claude/skills/impeccable/
+/.gemini/skills/impeccable/
+/.hermes/skills/impeccable/
+/.opencode/skills/impeccable/
+/.agents/hooks.json
+/.claude/agents/impeccable-*.md
+/.codex/hooks.json
+/.gemini/settings.json
+/.opencode/commands/impeccable.md
