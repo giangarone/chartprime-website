@@ -37,7 +37,7 @@ function primaryLink(label, href = aeoPricingPath) {
 
 function renderFaq(items) {
   return `<section id="faq" class="aeo-section aeo-faq" aria-labelledby="faq-title">
-    <h2 id="faq-title">Frequently asked questions</h2>
+    <h2 id="faq-title">Frequently Asked Questions</h2>
     <div class="faq-items">
       ${items.map(({ question, answer }) => `<details class="faq-disclosure" name="aeo-faq">
         <summary class="faq-question-div"><span class="n-faq-question">${escape(question)}</span>${chevron}</summary>
