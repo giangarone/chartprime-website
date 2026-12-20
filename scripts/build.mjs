@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { aeoFooterLinks, aeoPricingPath, readAeoPages, renderAeo } from './aeo.mjs';
+import { aeoPricingPath, readAeoPages, renderAeo } from './aeo.mjs';
 import { pricingSlots } from './pricing.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -21,6 +21,11 @@ if (args.length && (!check || args.length > 1)) {
 
 function read(file, directory = root) {
   return readFileSync(join(directory, file), 'utf8');
+}
+
+function versionedAsset(path) {
+  const version = createHash('sha256').update(read(path.slice(1))).digest('hex').slice(0, 12);
+  return `${path}?v=${version}`;
 }
 
 function render(template, values) {
@@ -42,9 +47,9 @@ const checkoutTemplate = read('src/partials/checkout.html');
 const pricingSymbols = read('src/partials/pricing-symbols.html');
 const aeoPages = readAeoPages(new URL('../src/aeo/', import.meta.url));
 const { plans: rates } = aeoPages.find(page => page.route === aeoPricingPath);
-const resourceLinks = aeoFooterLinks(aeoPages);
 const aeoStylesHref = '/css/aeo.css';
-const editorialStylesVersion = createHash('sha256').update(read('css/aeo.css')).digest('hex').slice(0, 12);
+const editorialStylesHref = versionedAsset(aeoStylesHref);
+const aeoRailSrc = versionedAsset('/js/aeo-rail.js');
 const pages = readdirSync(pagesDir, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(({ name }) => ({ name, template: name, pricing: 'standard' }))
@@ -67,7 +72,7 @@ function renderPage({ content, head, afterFooter, isHomepage = false, aeo = fals
     'home-href': aeo ? '/' : 'index.html',
     'login-href': aeo ? 'https://my.chartprime.com/' : 'https://chartprime.com/login',
   };
-  const stylesHref = editorial ? `${aeoStylesHref}?v=${editorialStylesVersion}` : aeoStylesHref;
+  const stylesHref = editorial ? editorialStylesHref : aeoStylesHref;
   return render(layout, {
     ...shared,
     head: head.trimEnd() + '\n',
@@ -85,7 +90,6 @@ function renderPage({ content, head, afterFooter, isHomepage = false, aeo = fals
     content: content.trimEnd() + '\n',
     footer: render(footer, {
       ...shared,
-      'resource-links': resourceLinks + '\n',
       'register-href': aeo ? aeoPricingPath : './#register',
     }),
     'after-footer': afterFooter.trimEnd() + '\n',
@@ -110,7 +114,7 @@ const outputs = pages.map(({ name, template, pricing }) => {
 
 for (const page of aeoPages) {
   const sharedCheckout = page.plans ? pricingSymbols + checkout('standard', true) : '';
-  const { head, content, 'after-footer': afterFooter } = renderAeo(page, sharedCheckout);
+  const { head, content, 'after-footer': afterFooter } = renderAeo(page, sharedCheckout, aeoRailSrc);
   outputs.push({
     file: join(page.route.slice(1), 'index.html'),
     html: renderPage({

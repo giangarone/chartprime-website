@@ -225,7 +225,7 @@ function pageHead(page) {
   </script>`;
 }
 
-export function renderAeo(page, checkout) {
+export function renderAeo(page, checkout, railSrc) {
   return {
     head: pageHead(page) + (page.plans
       ? '\n  <link href="/css/pricing.css" rel="stylesheet">\n  <script src="/js/pricing.js" defer></script>'
@@ -234,21 +234,6 @@ export function renderAeo(page, checkout) {
       ? `  <main id="main-content" tabindex="-1">\n${checkout}  </main>`
       : renderEditorial(page),
     'after-footer': '  <script src="/js/site-ui.js"></script>' +
-      (page.sections ? '\n  <script src="/js/aeo-rail.js"></script>' : ''),
+      (page.sections ? `\n  <script src="${railSrc}"></script>` : ''),
   };
-}
-
-export function aeoFooterLinks(pages) {
-  const groups = [
-    { title: 'Trading guides', pages: ['day-trading', 'swing-trading', 'forex', 'crypto'] },
-    { title: 'Indicators', pages: ['smart-money-concepts', 'buy-sell-signals', 'support-resistance'] },
-    { title: 'Compare ChartPrime', pages: ['chartprime-vs-luxalgo', 'chartprime-vs-trendspider', 'pricing'] },
-  ];
-  const bySlug = new Map(pages.map(page => [page.route.split('/').at(-1), page]));
-  return `<nav class="aeo-footer-resources" aria-label="ChartPrime resources">
-  ${groups.map(group => `<div><p>${group.title}</p><ul>${group.pages.map(slug => {
-    const page = bySlug.get(slug);
-    return `<li><a href="${page.route}">${escape(page.label)}</a></li>`;
-  }).join('')}</ul></div>`).join('\n  ')}
-</nav>`;
 }
