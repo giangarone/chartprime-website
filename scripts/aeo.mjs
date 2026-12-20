@@ -176,7 +176,7 @@ function renderEditorial(page) {
           ${primaryLink('View ChartPrime Pricing')}
         </div>
       </section>
-      <p class="aeo-legal">${escape(page.closing.legal)}</p>
+      <p class="aeo-legal"><strong>Disclaimer:</strong> ${escape(page.closing.legal)}</p>
     </div>
   </div>
 </main>`;
