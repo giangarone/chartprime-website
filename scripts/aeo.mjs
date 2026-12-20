@@ -5,12 +5,6 @@ export const aeoPricingPath = '/pricing';
 const checkIcon = '<img src="/images/check-blue.svg" width="16" height="16" alt="">';
 const forwardIcon = '<img src="/images/arrow-right.svg" width="20" height="20" alt="">';
 const chevron = '<img src="/images/chevron.svg" width="17" height="17" alt="">';
-const money = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 2,
-});
 const toolImages = {
   '/products/buy-sell-signals': 'feature-signals-p-500.webp',
   '/products/support-resistance': 'feature-support-resistance-p-500.webp',
@@ -185,59 +179,6 @@ function renderEditorial(page) {
 </main>`;
 }
 
-function renderPrice(plan) {
-  const name = plan.name.toLowerCase();
-  return `<article id="plan-${name}" class="aeo-plan aeo-plan--${name}">
-    <div class="aeo-plan-lead">
-      <h2>${escape(plan.name)}</h2>
-      <p>${escape(plan.summary)}</p>
-      <div class="aeo-price aeo-price--monthly">
-        <p><strong>${money.format(plan.monthly)}</strong><span> / month</span></p>
-        <p class="aeo-billing-term">Billed monthly</p>
-      </div>
-      <div class="aeo-price aeo-price--yearly">
-        <p><strong>${money.format(plan.annual / 12)}</strong><span> / month</span></p>
-        <p class="aeo-billing-term">${money.format(plan.annual)} billed yearly</p>
-      </div>
-      <a class="aeo-plan-link" href="${origin}/#register">
-        <span>Get ChartPrime ${escape(plan.name)}</span>${forwardIcon}
-      </a>
-    </div>
-    <div class="aeo-plan-detail">
-      ${plan.includes ? `<p>${escape(plan.includes)}</p>` : ''}
-      <ul>${plan.features.map(feature => `<li>${checkIcon}<span>${escape(feature)}</span></li>`).join('')}</ul>
-    </div>
-  </article>`;
-}
-
-function renderPricing(page) {
-  return `<main id="main-content" class="aeo-page aeo-page--pricing" tabindex="-1">
-  <header class="aeo-hero aeo-pricing-hero">
-    <div class="aeo-shell">
-      <div class="aeo-pricing-intro">
-        <h1>${escape(page.heading)}</h1>
-        <p>${escape(page.intro)}</p>
-      </div>
-    </div>
-  </header>
-  <section id="plans" class="aeo-shell aeo-pricing" aria-label="Compare ChartPrime plans">
-    <fieldset class="aeo-billing">
-      <legend class="aeo-sr-only">Billing period</legend>
-      <input type="radio" name="billing-period" id="billing-monthly" value="monthly" checked>
-      <label for="billing-monthly">Monthly</label>
-      <input type="radio" name="billing-period" id="billing-yearly" value="yearly">
-      <label for="billing-yearly">Yearly</label>
-    </fieldset>
-    <p class="aeo-refund">${escape(page.refund)}</p>
-    <nav class="aeo-plan-jump" aria-label="Jump to a plan">
-      ${page.plans.map(plan => `<a href="#plan-${plan.name.toLowerCase()}">${escape(plan.name)}</a>`).join('')}
-    </nav>
-    <div class="aeo-plan-grid">${page.plans.map(renderPrice).join('\n    ')}</div>
-    <p class="aeo-legal">Standard rates are shown here. Confirm your plan and any offer during signup. ${escape(page.legal)}</p>
-  </section>
-</main>`;
-}
-
 function pageHead(page) {
   const url = `${origin}${page.route}`;
   const title = escape(page.title);
@@ -281,10 +222,14 @@ function pageHead(page) {
   </script>`;
 }
 
-export function renderAeo(page) {
+export function renderAeo(page, checkout) {
   return {
-    head: pageHead(page),
-    content: page.plans ? renderPricing(page) : renderEditorial(page),
+    head: pageHead(page) + (page.plans
+      ? '\n  <link href="/css/pricing.css" rel="stylesheet">\n  <script src="/js/pricing.js" defer></script>'
+      : ''),
+    content: page.plans
+      ? `  <main id="main-content" tabindex="-1">\n${checkout}  </main>`
+      : renderEditorial(page),
     'after-footer': '  <script src="/js/site-ui.js"></script>' +
       (page.sections ? '\n  <script src="/js/aeo-rail.js"></script>' : ''),
   };

@@ -35,14 +35,26 @@ function render(template, values) {
 const layout = read('src/layout.html');
 const navbar = read('src/partials/navbar.html');
 const footer = read('src/partials/footer.html');
-const heroPlatform = read('src/partials/hero-platform.html');
+const heroPlatformTemplate = read('src/partials/hero-platform.html');
+const heroPlatform = render(heroPlatformTemplate, { 'asset-base': '' });
+const checkoutTemplate = read('src/partials/checkout.html');
+const pricingSymbols = read('src/partials/pricing-symbols.html');
 const aeoPages = readAeoPages(new URL('../src/aeo/', import.meta.url));
+const { plans: rates } = aeoPages.find(page => page.route === aeoPricingPath);
 const resourceLinks = aeoFooterLinks(aeoPages);
 const pages = readdirSync(pagesDir, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(({ name }) => ({ name, template: name, pricing: 'standard' }))
   .concat(pageVariants)
   .sort((a, b) => a.name.localeCompare(b.name));
+
+function checkout(variant, standalone = false) {
+  const slots = pricingSlots({ variant, rates, standalone });
+  return render(checkoutTemplate, {
+    ...slots,
+    'hero-platform': standalone ? render(heroPlatformTemplate, slots) : heroPlatform,
+  });
+}
 
 function renderPage({ content, head, afterFooter, isHomepage = false, aeo = false, ctaHref }) {
   const shared = {
@@ -84,7 +96,8 @@ const outputs = pages.map(({ name, template, pricing }) => {
     head: read('head.html', pageDir),
     content: render(read('content.html', pageDir), {
       'hero-platform': heroPlatform,
-      ...pricingSlots(pricing),
+      'pricing-symbols': pricingSymbols,
+      checkout: pagesWithPricing.has(name) ? checkout(pricing) : '',
     }),
     afterFooter: read('after-footer.html', pageDir),
   });
@@ -92,12 +105,13 @@ const outputs = pages.map(({ name, template, pricing }) => {
 });
 
 for (const page of aeoPages) {
-  const { head, content, 'after-footer': afterFooter } = renderAeo(page);
+  const sharedCheckout = page.plans ? pricingSymbols + checkout('standard', true) : '';
+  const { head, content, 'after-footer': afterFooter } = renderAeo(page, sharedCheckout);
   outputs.push({
     file: join(page.route.slice(1), 'index.html'),
     html: renderPage({
       aeo: true,
-      ctaHref: page.plans ? '#plans' : aeoPricingPath,
+      ctaHref: page.plans ? '#register' : aeoPricingPath,
       head,
       content,
       afterFooter,

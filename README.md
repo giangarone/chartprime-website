@@ -21,4 +21,4 @@ To add another root-level page, create a folder under `src/pages/` with the thre
 
 The ten pages use the copy and metadata in [`src/aeo/`](src/aeo/) and share [`scripts/aeo.mjs`](scripts/aeo.mjs) and [`css/aeo.css`](css/aeo.css). The build writes each page as a directory index at its configured route, so `/use-cases/day-trading` comes from `use-cases/day-trading/index.html`. Commit the generated route files with the source changes.
 
-Serve the repository root with a static HTTP server to preview the pages and their shared assets. The pricing page uses the standard rates in [`src/aeo/pricing.json`](src/aeo/pricing.json) and sends visitors to the live ChartPrime signup entry.
+Serve the repository root with a static HTTP server to preview the pages and their shared assets. The homepage, Bravo, and pricing page share [`src/partials/checkout.html`](src/partials/checkout.html). The pricing page displays the standard rates in [`src/aeo/pricing.json`](src/aeo/pricing.json) and sends visitors to the live ChartPrime signup entry.
