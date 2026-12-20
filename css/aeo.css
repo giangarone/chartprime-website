@@ -9,7 +9,7 @@
   --aeo-muted: var(--text-muted);
   --aeo-muted-strong: var(--85-gray);
   --aeo-line: var(--stroke);
-  --aeo-link: var(--soft-white);
+  --aeo-link: #e0dede;
   --aeo-focus: var(--soft-white);
 }
 
@@ -353,10 +353,6 @@
   color: var(--aeo-text);
 }
 
-.aeo-rail a[aria-current="location"] {
-  box-shadow: inset 0 0 0 1px var(--30-gray);
-}
-
 .aeo-rail a:focus-visible {
   outline-offset: -2px;
 }
@@ -673,6 +669,25 @@
 .aeo-faq .faq-disclosure-answer {
   padding: 0 1rem 1.15rem;
   font-size: .94rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aeo-faq summary img {
+    transition: transform 180ms ease-out;
+  }
+
+  .aeo-faq details[open] .aeo-faq-reveal {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    overflow: clip;
+    animation: aeo-faq-expand 240ms cubic-bezier(.2, .75, .25, 1);
+  }
+
+  @keyframes aeo-faq-expand {
+    from {
+      grid-template-rows: minmax(0, 0fr);
+    }
+  }
 }
 
 .aeo-close-panel {

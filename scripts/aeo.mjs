@@ -41,7 +41,9 @@ function renderFaq(items) {
     <div class="faq-items">
       ${items.map(({ question, answer }) => `<details class="faq-disclosure" name="aeo-faq">
         <summary class="faq-question-div"><span class="n-faq-question">${escape(question)}</span>${chevron}</summary>
-        <div class="faq-disclosure-answer">${answer.map(paragraph => `<p>${paragraph}</p>`).join('')}</div>
+        <div class="aeo-faq-reveal">
+          <div class="faq-disclosure-answer">${answer.map(paragraph => `<p>${paragraph}</p>`).join('')}</div>
+        </div>
       </details>`).join('\n      ')}
     </div>
   </section>`;
