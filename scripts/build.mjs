@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,6 +43,8 @@ const pricingSymbols = read('src/partials/pricing-symbols.html');
 const aeoPages = readAeoPages(new URL('../src/aeo/', import.meta.url));
 const { plans: rates } = aeoPages.find(page => page.route === aeoPricingPath);
 const resourceLinks = aeoFooterLinks(aeoPages);
+const aeoStylesHref = '/css/aeo.css';
+const editorialStylesVersion = createHash('sha256').update(read('css/aeo.css')).digest('hex').slice(0, 12);
 const pages = readdirSync(pagesDir, { withFileTypes: true })
   .filter(entry => entry.isDirectory())
   .map(({ name }) => ({ name, template: name, pricing: 'standard' }))
@@ -56,7 +59,7 @@ function checkout(variant, standalone = false) {
   });
 }
 
-function renderPage({ content, head, afterFooter, isHomepage = false, aeo = false, ctaHref }) {
+function renderPage({ content, head, afterFooter, isHomepage = false, aeo = false, editorial = false, ctaHref }) {
   const shared = {
     'asset-base': aeo ? '/' : '',
     'marketing-prefix': aeo ? 'https://chartprime.com/' : '',
@@ -64,10 +67,11 @@ function renderPage({ content, head, afterFooter, isHomepage = false, aeo = fals
     'home-href': aeo ? '/' : 'index.html',
     'login-href': aeo ? 'https://my.chartprime.com/' : 'https://chartprime.com/login',
   };
+  const stylesHref = editorial ? `${aeoStylesHref}?v=${editorialStylesVersion}` : aeoStylesHref;
   return render(layout, {
     ...shared,
     head: head.trimEnd() + '\n',
-    'page-styles': aeo ? '  <link rel="stylesheet" href="/css/aeo.css">\n' : '',
+    'page-styles': aeo ? `  <link rel="stylesheet" href="${stylesHref}">\n` : '',
     'visual-scripts': aeo ? '' : '  <script src="js/reveal.js"></script>\n  <script src="js/aurora.js"></script>\n',
     'chargebee-script': aeo ? '' : '  <script async src="https://js.chargebee.com/v2/chargebee.js" data-cb-site="chartprime" data-cb-ga-enabled="false" data-cb-refersion-enabled="false"></script>\n',
     'body-class': aeo ? ' aeo-layout' : '',
@@ -111,6 +115,7 @@ for (const page of aeoPages) {
     file: join(page.route.slice(1), 'index.html'),
     html: renderPage({
       aeo: true,
+      editorial: Boolean(page.sections),
       ctaHref: page.plans ? '#register' : aeoPricingPath,
       head,
       content,
