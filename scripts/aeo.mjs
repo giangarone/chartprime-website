@@ -146,7 +146,7 @@ function renderEditorial(page) {
         <div class="aeo-hero-copy">
           <h1>${escape(page.heading)}</h1>
           <p class="aeo-tagline">${escape(page.tagline)}</p>
-          ${page.intro.map(paragraph => `<p>${paragraph}</p>`).join('\n          ')}
+          <p>${page.intro.join(' ')}</p>
           <div class="aeo-hero-actions">
             ${primaryLink('View ChartPrime Pricing')}
             <a class="aeo-secondary" href="#${featureAnchor}"><span>${escape(page.featureLink)}</span>${chevron}</a>

@@ -205,10 +205,6 @@
   line-height: 1.4;
 }
 
-.aeo-hero-copy p + p {
-  margin-top: .8rem;
-}
-
 .aeo-hero-copy .aeo-tagline + p {
   margin-top: 1rem;
 }
@@ -545,7 +541,7 @@
 .aeo-table-wrap {
   max-width: 100%;
   overflow: auto;
-  margin-top: 1.2rem;
+  margin-block: 1.2rem;
   border: 1px solid var(--aeo-line);
   border-radius: 13px;
 }
