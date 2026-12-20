@@ -115,16 +115,19 @@ const outputs = pages.map(({ name, template, pricing }) => {
 for (const page of aeoPages) {
   const sharedCheckout = page.plans ? pricingSymbols + checkout('standard', true) : '';
   const { head, content, 'after-footer': afterFooter } = renderAeo(page, sharedCheckout, aeoRailSrc);
+  const html = renderPage({
+    aeo: true,
+    editorial: Boolean(page.sections),
+    ctaHref: page.plans ? '#register' : aeoPricingPath,
+    head,
+    content,
+    afterFooter,
+  });
+  const siteRoot = '../'.repeat(page.route.slice(1).split('/').length);
   outputs.push({
     file: join(page.route.slice(1), 'index.html'),
-    html: renderPage({
-      aeo: true,
-      editorial: Boolean(page.sections),
-      ctaHref: page.plans ? '#register' : aeoPricingPath,
-      head,
-      content,
-      afterFooter,
-    }),
+    // Resolve assets and internal links within the site, including on GitHub Pages project URLs.
+    html: html.replace(/(\s(?:href|src)=["'])\/(?!\/)/g, `$1${siteRoot}`),
   });
 }
 
