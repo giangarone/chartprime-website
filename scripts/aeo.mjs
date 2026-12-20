@@ -167,17 +167,15 @@ function renderEditorial(page) {
     <div class="aeo-body">
       ${page.sections.map(renderSection).join('\n      ')}
       ${renderFaq(page.faq)}
-    </div>
-  </div>
-  <div class="aeo-shell aeo-close">
-    <section class="aeo-close-panel" aria-labelledby="aeo-close-title">
-      <div>
+      <section class="aeo-section aeo-close-panel" aria-labelledby="aeo-close-title">
         <h2 id="aeo-close-title">${escape(page.closing.title)}</h2>
-        ${page.closing.body.map(paragraph => `<p>${paragraph}</p>`).join('\n        ')}
-      </div>
-      ${primaryLink('View ChartPrime Pricing')}
-    </section>
-    <p class="aeo-legal">${escape(page.closing.legal)}</p>
+        <div class="aeo-section-content">
+          ${page.closing.body.map(paragraph => `<p>${paragraph}</p>`).join('\n          ')}
+          ${primaryLink('View ChartPrime Pricing')}
+        </div>
+      </section>
+      <p class="aeo-legal">${escape(page.closing.legal)}</p>
+    </div>
   </div>
 </main>`;
 }
