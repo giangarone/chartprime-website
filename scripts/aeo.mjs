@@ -60,9 +60,8 @@ function tableCell(value) {
 }
 
 function renderTable({ headers, rows }, titleId) {
-  const workflow = headers[0] === 'Step';
   return `<div class="aeo-table-wrap" role="region" aria-labelledby="${titleId}" tabindex="0">
-    <table class="aeo-table${workflow ? ' aeo-table--workflow' : ''}">
+    <table class="aeo-table">
       <thead><tr>${headers.map(value => `<th scope="col">${tableCell(value)}</th>`).join('')}</tr></thead>
       <tbody>
         ${rows.map(([label, ...cells]) => `<tr><th scope="row">${tableCell(label)}</th>${cells.map(value => `<td>${tableCell(value)}</td>`).join('')}</tr>`).join('\n        ')}
@@ -83,8 +82,15 @@ function renderBlock(block, titleId) {
       return `<dl class="aeo-definitions">${block.items.map(({ term, description }) =>
         `<div><dt>${escape(term)}</dt><dd>${description}</dd></div>`).join('')}</dl>`;
     case 'steps':
-      return `<ol class="aeo-steps">${block.items.map(({ term, description }) =>
-        `<li><h3>${escape(term)}</h3><p>${description}</p></li>`).join('')}</ol>`;
+      return `<ol class="aeo-steps" role="list">
+        ${block.items.map(({ term, description }, index) => `<li>
+          <span class="aeo-step-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>${escape(term)}</h3>
+            <p>${description}</p>
+          </div>
+        </li>`).join('\n        ')}
+      </ol>`;
     case 'table':
       return renderTable(block, titleId);
     default:

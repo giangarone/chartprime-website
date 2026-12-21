@@ -281,32 +281,28 @@
           "text": "We bring complementary indicators together so you can develop a consistent approach to analyzing currency markets."
         },
         {
-          "type": "table",
-          "headers": [
-            "<strong>Step</strong>",
-            "<strong>Action</strong>"
-          ],
-          "rows": [
-            [
-              "01",
-              "Identify the prevailing trend on a higher-timeframe currency chart."
-            ],
-            [
-              "02",
-              "Map significant support, resistance and potential liquidity zones."
-            ],
-            [
-              "03",
-              "Evaluate market structure during the relevant trading session."
-            ],
-            [
-              "04",
-              "Assess momentum, divergences and potential technical signals."
-            ],
-            [
-              "05",
-              "Review the setup against your strategy, including economic news and risk considerations."
-            ]
+          "type": "steps",
+          "items": [
+            {
+              "term": "Identify the prevailing trend",
+              "description": "Identify the prevailing trend on a higher-timeframe currency chart."
+            },
+            {
+              "term": "Map key levels and liquidity",
+              "description": "Map significant support, resistance and potential liquidity zones."
+            },
+            {
+              "term": "Evaluate session structure",
+              "description": "Evaluate market structure during the relevant trading session."
+            },
+            {
+              "term": "Assess momentum and signals",
+              "description": "Assess momentum, divergences and potential technical signals."
+            },
+            {
+              "term": "Review the setup",
+              "description": "Review the setup against your strategy, including economic news and risk considerations."
+            }
           ]
         }
       ]

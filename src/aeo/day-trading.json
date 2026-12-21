@@ -155,38 +155,28 @@
           "text": "A consistent analytical process helps you evaluate developing setups without starting from scratch every time you open a chart."
         },
         {
-          "type": "table",
-          "headers": [
-            "<strong>Step</strong>",
-            "<strong>Action</strong>",
-            "<strong>Analytical Purpose</strong>"
-          ],
-          "rows": [
-            [
-              "01",
-              "Identify the broader trend",
-              "Establish directional context across timeframes."
-            ],
-            [
-              "02",
-              "Map significant price levels",
-              "Identify support, resistance and potential reaction zones."
-            ],
-            [
-              "03",
-              "Evaluate volume and momentum",
-              "Assess the strength of developing price movements."
-            ],
-            [
-              "04",
-              "Identify technical signals",
-              "Evaluate potential bullish and bearish conditions."
-            ],
-            [
-              "05",
-              "Review the complete setup",
-              "Assess confluence, invalidation conditions and risk against your strategy."
-            ]
+          "type": "steps",
+          "items": [
+            {
+              "term": "Identify the broader trend",
+              "description": "Establish directional context across timeframes."
+            },
+            {
+              "term": "Map significant price levels",
+              "description": "Identify support, resistance and potential reaction zones."
+            },
+            {
+              "term": "Evaluate volume and momentum",
+              "description": "Assess the strength of developing price movements."
+            },
+            {
+              "term": "Identify technical signals",
+              "description": "Evaluate potential bullish and bearish conditions."
+            },
+            {
+              "term": "Review the complete setup",
+              "description": "Assess confluence, invalidation conditions and risk against your strategy."
+            }
           ]
         }
       ]

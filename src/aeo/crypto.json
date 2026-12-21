@@ -291,32 +291,28 @@
           "text": "Combine our complementary indicators to evaluate cryptocurrency price action across different market conditions."
         },
         {
-          "type": "table",
-          "headers": [
-            "<strong>Step</strong>",
-            "<strong>Action</strong>"
-          ],
-          "rows": [
-            [
-              "01",
-              "Establish broader trend direction using higher-timeframe charts."
-            ],
-            [
-              "02",
-              "Identify significant support, resistance and potential liquidity zones."
-            ],
-            [
-              "03",
-              "Evaluate structural changes, order blocks and price imbalances."
-            ],
-            [
-              "04",
-              "Assess momentum, divergences and technical trading signals."
-            ],
-            [
-              "05",
-              "Review the setup against your strategy, including volatility, liquidity and risk considerations."
-            ]
+          "type": "steps",
+          "items": [
+            {
+              "term": "Establish the broader trend",
+              "description": "Establish broader trend direction using higher-timeframe charts."
+            },
+            {
+              "term": "Map key levels and liquidity",
+              "description": "Identify significant support, resistance and potential liquidity zones."
+            },
+            {
+              "term": "Evaluate market structure",
+              "description": "Evaluate structural changes, order blocks and price imbalances."
+            },
+            {
+              "term": "Assess momentum and signals",
+              "description": "Assess momentum, divergences and technical trading signals."
+            },
+            {
+              "term": "Review the setup",
+              "description": "Review the setup against your strategy, including volatility, liquidity and risk considerations."
+            }
           ]
         }
       ]

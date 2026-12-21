@@ -472,8 +472,7 @@
   margin-top: .35rem;
 }
 
-.aeo-list li::marker,
-.aeo-steps li::marker {
+.aeo-list li::marker {
   color: var(--60-gray);
 }
 
@@ -500,17 +499,68 @@
 }
 
 .aeo-steps {
-  margin-bottom: 1.05rem;
-  padding-left: 1.55rem;
+  --aeo-step-marker-size: 2rem;
+  max-width: 70ch;
+  margin-block: 1.35rem 0;
+  padding: 0;
+  list-style: none;
 }
 
-.aeo-steps li {
-  padding: .7rem .55rem;
-  border-bottom: 1px solid var(--aeo-line);
+.aeo-section-content > .aeo-steps + p {
+  margin-block-start: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-.aeo-steps li p {
+.aeo-steps > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--aeo-step-marker-size) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(.75rem, 1.4vw, 1rem);
+}
+
+.aeo-steps > li:not(:last-child) {
+  padding-bottom: clamp(1.25rem, 2.4vw, 1.8rem);
+}
+
+.aeo-steps > li:not(:last-child)::after {
+  position: absolute;
+  inset-block: calc(var(--aeo-step-marker-size) + .3rem) .3rem;
+  inset-inline-start: calc((var(--aeo-step-marker-size) - 2px) / 2);
+  width: 2px;
+  background: var(--aeo-line);
+  content: "";
+}
+
+.aeo-step-number {
+  display: grid;
+  place-items: center;
+  width: var(--aeo-step-marker-size);
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--aeo-panel), var(--aeo-panel)) padding-box,
+    var(--cta-gradient) border-box;
+  color: var(--aeo-text);
+  font-size: .7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.aeo-steps h3 {
+  text-wrap: wrap;
+}
+
+.aeo-steps p {
   margin-top: .25rem;
+  font-size: .925rem;
+}
+
+@media (forced-colors: active) {
+  .aeo-step-number {
+    border-color: CanvasText;
+  }
 }
 
 .aeo-table-wrap {
@@ -550,12 +600,6 @@
 .aeo-table tbody th {
   width: 35%;
   color: var(--super-soft-white);
-}
-
-.aeo-table--workflow tbody th {
-  width: 1%;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
 .aeo-table tbody tr {
