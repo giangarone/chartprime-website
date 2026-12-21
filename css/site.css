@@ -448,6 +448,65 @@ background: linear-gradient(115deg,
     }
   
 
+/* == Footer resources == */
+.n-footer-resources {
+  padding: 28px 32px;
+  border-bottom: 1px solid var(--stroke);
+  text-align: left;
+}
+
+.n-footer-resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px clamp(16px, 4vw, 64px);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.n-footer-resources :is(h2, .n-footer-link) {
+  font: 500 .875rem/1.4 "Plus Jakarta Sans", sans-serif;
+}
+
+.n-footer-resources h2 {
+  margin: 0 0 6px;
+  color: var(--soft-white);
+}
+
+.n-footer-resources ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.n-footer-resources .n-footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--text-muted);
+  text-transform: none;
+}
+
+.n-footer-resources .n-footer-link:is(:hover, :focus-visible) {
+  color: var(--soft-white);
+}
+
+.n-footer-resources .n-footer-link:focus-visible {
+  outline: 2px solid var(--soft-white);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .n-footer-resources-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 479px) {
+  .n-footer-resources {
+    padding-inline: 0;
+  }
+}
+
 /* == Webflow slider dots == */
 .w-slider-dot {
   background: #726F7A;
