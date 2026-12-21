@@ -99,8 +99,10 @@
   color: var(--aeo-bg, #08090d);
 }
 
-.aeo-shell {
-  width: min(1264px, 100% - clamp(36px, 7.5vw, 128px));
+.aeo-shell,
+.aeo-page ~ .n-footer .n-footer-inner {
+  width: calc(100% - clamp(36px, 7.5vw, 128px));
+  max-width: 1264px;
   margin-inline: auto;
 }
 
