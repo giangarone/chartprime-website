@@ -448,6 +448,20 @@ background: linear-gradient(115deg,
     }
   
 
+/* == Header and footer logos == */
+.n-nav-logo,
+.n-footer-brand .n-footer-logo {
+  width: 163px;
+  max-width: 100%;
+}
+
+@media (min-width: 1280px) {
+  .n-nav-logo,
+  .n-footer-brand .n-footer-logo {
+    width: 168px;
+  }
+}
+
 /* == Site footer == */
 .n-footer {
   --footer-gutter: clamp(20px, 4vw, 64px);
@@ -476,12 +490,7 @@ background: linear-gradient(115deg,
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px 16px;
-}
-
-.n-footer-brand .n-footer-logo {
-  width: clamp(144px, 33vw, 180px);
-  max-width: 100%;
+  gap: 12px;
 }
 
 .n-footer-socials {
@@ -2477,10 +2486,6 @@ iframe.product-showcase__frame {
   }
 
 /* == Custom navigation (replaces the Webflow runtime) == */
-.n-nav-logo {
-  width: 168px;
-}
-
 @media (max-width: 991px) {
   .n-nav {
     --nav-gutter: 16px;
