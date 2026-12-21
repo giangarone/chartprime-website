@@ -548,6 +548,10 @@ background: linear-gradient(115deg,
   overflow-wrap: anywhere;
 }
 
+.n-footer-nav .n-footer-link:hover {
+  color: var(--white);
+}
+
 .n-footer-inner a:focus-visible {
   outline: 2px solid var(--soft-white);
   outline-offset: 3px;
