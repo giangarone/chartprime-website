@@ -2,7 +2,18 @@
   color-scheme: dark;
 }
 
+.aeo-layout:has(> .aeo-page) > .n-nav {
+  --nav-gutter: var(--aeo-gutter);
+  padding-inline: var(--nav-gutter);
+}
+
+.aeo-layout:has(> .aeo-page) .n-nav-content {
+  max-width: var(--aeo-content-max);
+}
+
 .aeo-layout:has(> .aeo-page) {
+  --aeo-content-max: 1200px;
+  --aeo-gutter: 32px;
   --aeo-bg: var(--soft-black);
   --aeo-panel: var(--gray-5);
   --aeo-text: var(--soft-white);
@@ -11,6 +22,12 @@
   --aeo-line: var(--stroke);
   --aeo-link: #e0dede;
   --aeo-focus: var(--soft-white);
+}
+
+@media (max-width: 991px) {
+  .aeo-layout:has(> .aeo-page) {
+    --aeo-gutter: 16px;
+  }
 }
 
 .aeo-page {
@@ -101,8 +118,8 @@
 
 .aeo-shell,
 .aeo-page ~ .n-footer .n-footer-inner {
-  width: calc(100% - clamp(36px, 7.5vw, 128px));
-  max-width: 1264px;
+  width: calc(100% - 2 * var(--aeo-gutter));
+  max-width: var(--aeo-content-max);
   margin-inline: auto;
 }
 
