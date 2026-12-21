@@ -686,18 +686,34 @@
   }
 }
 
-.aeo-close-panel {
-  padding-block-end: 0;
-  border-bottom: 0;
+.aeo-section.aeo-close-panel {
+  margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+  border: 1px solid transparent;
+  border-radius: clamp(1rem, 2vw, 1.375rem);
+  background:
+    linear-gradient(var(--aeo-panel), var(--aeo-panel)) padding-box,
+    linear-gradient(90deg, var(--aeo-line), transparent 8% 92%, var(--aeo-line)) top / 100% 1px no-repeat border-box,
+    var(--cta-gradient) top / 100% 1px no-repeat border-box var(--aeo-line);
+}
+
+.aeo-close-panel h2 {
+  max-width: none;
+  margin-bottom: clamp(1rem, 2vw, 1.625rem);
+  font-weight: 700;
 }
 
 .aeo-close-panel .aeo-primary {
-  margin-top: 1.5rem;
+  max-width: 100%;
+  margin-top: clamp(1.25rem, 2vw, 1.625rem);
+  text-align: center;
+  white-space: normal;
 }
 
-.aeo-page .aeo-legal {
-  margin-top: 1.5rem;
-  font-size: .78rem;
+.aeo-close-panel .aeo-legal {
+  max-width: 68ch;
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: .875rem;
   line-height: 1.65;
 }
 

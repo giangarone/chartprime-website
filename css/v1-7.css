@@ -25,6 +25,7 @@
   --gold-plan: #dd37b0;
   --popular-stroke: #2e394b;
   --grey-10: #1a1a1a;
+  --cta-gradient: linear-gradient(90deg, #6557ff, #aa3fff 33%, #fcaa4a 66%, #f8522e);
 }
 
 .w-layout-grid {
@@ -2135,7 +2136,7 @@ img {
 }
 
 .cta-btn {
-  background-image: linear-gradient(90deg, #6557ff, #aa3fff 33%, #fcaa4a 66%, #f8522e);
+  background-image: var(--cta-gradient);
   border-radius: 100px;
   padding: 1px;
   text-decoration: none;
@@ -2187,7 +2188,7 @@ img {
 .btn-glow-hover {
   opacity: 0;
   filter: blur(16px);
-  background-image: linear-gradient(90deg, #6557ff, #aa3fff 33%, #fcaa4a 66%, #f8522e);
+  background-image: var(--cta-gradient);
   position: absolute;
   inset: 0%;
 }

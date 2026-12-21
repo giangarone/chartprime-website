@@ -175,8 +175,8 @@ function renderEditorial(page) {
           ${page.closing.body.map(paragraph => `<p>${paragraph}</p>`).join('\n          ')}
           ${primaryLink('View ChartPrime Pricing')}
         </div>
+        <p class="aeo-legal"><strong>Disclaimer:</strong> ${escape(page.closing.legal)}</p>
       </section>
-      <p class="aeo-legal"><strong>Disclaimer:</strong> ${escape(page.closing.legal)}</p>
     </div>
   </div>
 </main>`;
