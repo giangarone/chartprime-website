@@ -10,7 +10,7 @@
     "image": "feature-signals.webp",
     "caption": "Buy and sell signals",
     "alt": "ChartPrime signals plotted alongside price action",
-    "aurora": "rose"
+    "aurora": "amber"
   },
   "intro": [
     "A buy or sell arrow is a starting point, not a complete strategy. Our signal indicators highlight potential bullish and bearish conditions on TradingView. Read each signal alongside trend, market structure, <a href=\"/products/support-resistance\">support and resistance</a>, and momentum.",

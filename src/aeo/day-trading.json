@@ -10,7 +10,7 @@
     "image": "market-oracle-1.webp",
     "caption": "Market Oracle",
     "alt": "Market Oracle chart with intraday trend and signal overlays",
-    "aurora": "violet"
+    "aurora": "crimson"
   },
   "intro": [
     "Read the market faster without crowding your chart. We built our day trading toolkit to bring <a href=\"/products/buy-sell-signals\">buy and sell signals</a>, <a href=\"/products/support-resistance\">automatic support and resistance</a>, market structure and momentum into your TradingView workspace.",

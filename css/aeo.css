@@ -150,15 +150,10 @@
   visibility: inherit;
 }
 
-/* The first four palettes come from the homepage showcases. */
-.aeo-hero-aurora[data-aurora="indigo"] {
-  --aurora-base: #6557ff;
-  --aurora-highlight: #9990ff;
-}
-
-.aeo-hero-aurora[data-aurora="violet"] {
-  --aurora-base: #aa3fff;
-  --aurora-highlight: #c479ff;
+/* Brand palettes from the homepage showcases. */
+.aeo-hero-aurora[data-aurora="amber"] {
+  --aurora-base: #fcaa4a;
+  --aurora-highlight: #fdc480;
 }
 
 .aeo-hero-aurora[data-aurora="crimson"] {
@@ -166,34 +161,14 @@
   --aurora-highlight: #ff5266;
 }
 
-.aeo-hero-aurora[data-aurora="amber"] {
-  --aurora-base: #fcaa4a;
-  --aurora-highlight: #fdc480;
+.aeo-hero-aurora[data-aurora="violet"] {
+  --aurora-base: #aa3fff;
+  --aurora-highlight: #c479ff;
 }
 
-.aeo-hero-aurora[data-aurora="gold"] {
-  --aurora-base: #ad8b20;
-  --aurora-highlight: #f7df7c;
-}
-
-.aeo-hero-aurora[data-aurora="emerald"] {
-  --aurora-base: #21834c;
-  --aurora-highlight: #6de7a2;
-}
-
-.aeo-hero-aurora[data-aurora="rose"] {
-  --aurora-base: #c82579;
-  --aurora-highlight: #ff81bd;
-}
-
-.aeo-hero-aurora[data-aurora="teal"] {
-  --aurora-base: #168890;
-  --aurora-highlight: #70e6ec;
-}
-
-.aeo-hero-aurora[data-aurora="azure"] {
-  --aurora-base: #2475bb;
-  --aurora-highlight: #72bbf8;
+.aeo-hero-aurora[data-aurora="indigo"] {
+  --aurora-base: #6557ff;
+  --aurora-highlight: #9990ff;
 }
 
 .aeo-hero-copy .aeo-tagline {
